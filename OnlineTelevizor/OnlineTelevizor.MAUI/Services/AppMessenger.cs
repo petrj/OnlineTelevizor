@@ -43,7 +43,7 @@ namespace OnlineTelevizor.Services
                 (_, msg) => handler(msg.Payload));
         }
 
-        public static void Send<TPayload>(string key, TPayload payload, object sender = null)
+        public static void Send<TPayload>(string key, TPayload payload, object sender)
         {
             WeakReferenceMessenger.Default.Send(new AppMessage<TPayload>(sender, payload), key);
         }
