@@ -126,8 +126,11 @@
                 <ColumnDefinition Width="50*" />
             </Grid.ColumnDefinitions>
 
-            <RefreshView Grid.Column="0"
+            <RefreshView x:Name="ChannelsRefreshView"
+                         Grid.Column="0"
                          Grid.Row="0"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Fill"
                          Command="{Binding RefreshCommandWithNotification}"
                          IsRefreshing="{Binding IsPullRefreshing, Mode=TwoWay}"
                          BackgroundColor="Black">

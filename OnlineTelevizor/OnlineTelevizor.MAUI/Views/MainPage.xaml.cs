@@ -376,6 +376,7 @@ namespace OnlineTelevizor.Views
                     {
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
                         LayoutGrid.ColumnDefinitions[1].Width = new GridLength(0, GridUnitType.Absolute);
+                        Grid.SetColumnSpan(ChannelsRefreshView, 2);
                         StackLayoutEPGDetail.IsVisible = false;
 
                         StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(80, GridUnitType.Star);
@@ -385,6 +386,7 @@ namespace OnlineTelevizor.Views
                     {
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
                         LayoutGrid.ColumnDefinitions[1].Width = new GridLength(1, GridUnitType.Star);
+                        Grid.SetColumnSpan(ChannelsRefreshView, 1);
                         StackLayoutEPGDetail.IsVisible = true;
 
                         StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(30, GridUnitType.Star);
@@ -394,6 +396,8 @@ namespace OnlineTelevizor.Views
                     AbsoluteLayout.SetLayoutFlags(LayoutGrid, AbsoluteLayoutFlags.All);
                     AbsoluteLayout.SetLayoutBounds(LayoutGrid, new Rect(0, 0, 1, 1));
                     LayoutGrid.InvalidateMeasure();
+                    ChannelsRefreshView.InvalidateMeasure();
+                    ChannelsListView.InvalidateMeasure();
 
                     AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
                     AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(1, 1, 0.5, 0.35));
@@ -424,12 +428,14 @@ namespace OnlineTelevizor.Views
                     {
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
                         LayoutGrid.ColumnDefinitions[1].Width = new GridLength(0, GridUnitType.Absolute);
+                        Grid.SetColumnSpan(ChannelsRefreshView, 2);
                         StackLayoutEPGDetail.IsVisible = false;
                     }
                     else
                     {
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
                         LayoutGrid.ColumnDefinitions[1].Width = new GridLength(1, GridUnitType.Star);
+                        Grid.SetColumnSpan(ChannelsRefreshView, 1);
                         StackLayoutEPGDetail.IsVisible = true;
                     }
 
@@ -439,6 +445,8 @@ namespace OnlineTelevizor.Views
                     AbsoluteLayout.SetLayoutFlags(LayoutGrid, AbsoluteLayoutFlags.All);
                     AbsoluteLayout.SetLayoutBounds(LayoutGrid, new Rect(0, 0, 1, 1));
                     LayoutGrid.InvalidateMeasure();
+                    ChannelsRefreshView.InvalidateMeasure();
+                    ChannelsListView.InvalidateMeasure();
                     absoluteLayout.InvalidateMeasure();
 
                     if (videoView != null)
@@ -586,6 +594,50 @@ namespace OnlineTelevizor.Views
             }
         }
 
+        private void EnsureChannelsListItemWidths()
+        {
+            ChannelsRefreshView?.InvalidateMeasure();
+            ChannelsListView?.InvalidateMeasure();
+
+#if ANDROID
+            if (ChannelsListView?.Handler?.PlatformView is AndroidX.RecyclerView.Widget.RecyclerView recyclerView)
+            {
+                recyclerView.Post(() =>
+                {
+                    try
+                    {
+                        var targetWidth = recyclerView.Width;
+                        if (targetWidth <= 0)
+                            return;
+
+                        var needsRebind = false;
+                        for (int i = 0; i < recyclerView.ChildCount; i++)
+                        {
+                            var child = recyclerView.GetChildAt(i);
+                            if (child != null && child.Width != targetWidth)
+                            {
+                                needsRebind = true;
+                                break;
+                            }
+                        }
+
+                        if (needsRebind)
+                        {
+                            recyclerView.GetRecycledViewPool()?.Clear();
+                            recyclerView.GetAdapter()?.NotifyDataSetChanged();
+                        }
+
+                        recyclerView.RequestLayout();
+                    }
+                    catch (Exception ex)
+                    {
+                        _loggingService.Error(ex, "Error refreshing RecyclerView item widths");
+                    }
+                });
+            }
+#endif
+        }
+
         protected override void OnSizeAllocated(double width, double height)
         {
             _loggingService.Info($"OnSizeAllocated: {width}/{height}");
@@ -593,29 +645,39 @@ namespace OnlineTelevizor.Views
             if (_viewModel == null)
                 return;
 
-            base.OnSizeAllocated(width, height);
+            if (width <= 0 || height <= 0)
+            {
+                base.OnSizeAllocated(width, height);
+                return;
+            }
 
             if (_lastAllocatedSize.Width == width &&
                 _lastAllocatedSize.Height == height)
             {
                 // no size changed
+                base.OnSizeAllocated(width, height);
                 return;
             }
 
-            if (width>height)
-            {
-                _viewModel.IsPortrait = false;
-            } else
-            {
-                _viewModel.IsPortrait = true;
-            }
+            _viewModel.IsPortrait = width <= height;
 
             _lastAllocatedSize.Width = width;
             _lastAllocatedSize.Height = height;
 
+            if (MainThread.IsMainThread)
+            {
+                ApplyGUI();
+            }
+            else
+            {
+                RefreshGUI();
+            }
+
+            base.OnSizeAllocated(width, height);
+
             _viewModel.NotifyToolBarChange();
 
-            RefreshGUI();
+            MainThread.BeginInvokeOnMainThread(EnsureChannelsListItemWidths);
         }
 
         private void ChannelsListView_Scrolled(object sender, ItemsViewScrolledEventArgs e)

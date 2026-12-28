@@ -11,6 +11,15 @@
       "configuration": "Debug"
     },
     {
+      "name": "OnlineTelevizor.MAUI (Android - RZCY10H381A)",
+      "type": "maui",
+      "request": "launch",
+      "preLaunchTask": "maui: Build",
+      "project": "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj",
+      "targetFramework": "net10.0-android",
+      "configuration": "Debug"
+    },
+    {
       "name": "OnlineTelevizor.MAUI (Android - Release)",
       "type": "maui",
       "request": "launch",

@@ -32,6 +32,24 @@
       "problemMatcher": "$msCompile"
     },
     {
+      "label": "run-android-RZCY10H381A",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj",
+        "-t:Run",
+        "-f",
+        "net10.0-android",
+        "-c",
+        "Debug",
+        "-p:Device=RZCY10H381A",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
       "label": "build-android-release",
       "command": "dotnet",
       "type": "process",
