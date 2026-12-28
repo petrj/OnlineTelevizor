@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "OnlineTelevizor.MAUI (Android)",
+      "type": "maui",
+      "request": "launch",
+      "preLaunchTask": "maui: Build",
+      "project": "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj",
+      "targetFramework": "net10.0-android",
+      "configuration": "Debug"
+    },
+    {
+      "name": "OnlineTelevizor.MAUI (Android - Release)",
+      "type": "maui",
+      "request": "launch",
+      "preLaunchTask": "maui: Build",
+      "project": "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj",
+      "targetFramework": "net10.0-android",
+      "configuration": "Release"
+    },
+    {
+      "name": "OnlineTelevizor.MAUI (Windows)",
+      "type": "maui",
+      "request": "launch",
+      "preLaunchTask": "build-windows",
+      "configuration": "Debug"
+    },
+    {
+      "name": "OnlineTelevizor.MAUI (Default Target)",
+      "type": "maui",
+      "request": "launch",
+      "preLaunchTask": "maui: Build",
+      "configuration": "Debug"
+    }
+  ]
+}

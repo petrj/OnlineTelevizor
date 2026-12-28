@@ -1,0 +1,79 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "restore",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "restore",
+        "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-android",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj",
+        "-f",
+        "net10.0-android",
+        "-c",
+        "Debug",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-android-release",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj",
+        "-f",
+        "net10.0-android",
+        "-c",
+        "Release",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-windows",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj",
+        "-f",
+        "net10.0-windows10.0.26100.0",
+        "-c",
+        "Debug",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "clean",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "clean",
+        "${workspaceFolder}/OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

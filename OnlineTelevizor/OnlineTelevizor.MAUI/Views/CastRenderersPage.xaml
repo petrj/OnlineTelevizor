@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OnlineTelevizor.Views.CastRenderersPage"
+             BackgroundColor="Black"
+             Title="Odeslat do zařízení">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <Style x:Key="ListItemLabelStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="#41b3ff"/>
+                <Setter Property="Margin" Value="15,5,5,5"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="CaptionStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="NoteStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+                <Setter Property="HorizontalOptions" Value="Center"/>
+            </Style>
+
+            <Style x:Key="IconStyle" TargetType="Image">
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="Margin" Value="5,0,10,0"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid Margin="10,10,10,2" RowDefinitions="Auto,*,Auto,Auto">
+
+        <Label Grid.Row="0" Text="Dostupná zařízení:" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForText}"/>
+
+        <CollectionView Grid.Row="1"
+                        x:Name="RenderersView"
+                        ItemsSource="{Binding Renderers}"
+                        SelectionMode="Single"
+                        SelectionChanged="Renderer_SelectionChanged"
+                        SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                        BackgroundColor="Black">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid RowDefinitions="50" ColumnDefinitions="*,50">
+                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" Style="{DynamicResource ListItemLabelStyle}" FontSize="{Binding Source={x:Reference RenderersView}, Path=BindingContext.FontSizeForRendererItem}" />
+                        <Image Grid.Row="0" Grid.Column="1" Source="{Binding IconUri}" Style="{DynamicResource IconStyle}"/>
+                        <BoxView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HeightRequest="1" VerticalOptions="End" BackgroundColor="White" Opacity="0.3"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="2" Text="Hledání dostupných zařízení ..." Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForNote}"/>
+        <ActivityIndicator Grid.Row="3" IsRunning="True" Color="White"/>
+
+    </Grid>
+
+</ContentPage>

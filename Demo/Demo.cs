@@ -33,7 +33,7 @@ namespace DemoTVAPI
                              status = null,
                              SubTitles = null,
                              Type = "Video",
-                             Url = "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                             Url = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
                         },
                         new Channel()
                         {

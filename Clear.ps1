@@ -4,40 +4,27 @@ cd $PSScriptRoot
 foreach ($folder in `
     @(
         ".vs",
-        "LoggerService\bin",
-        "LoggerService\obj",
         "packages",
+        "Demo\bin",
+        "Demo\obj",
         "SledovaniTVApi\bin",
         "SledovaniTVApi\obj",
-		"KUKITVAPI\bin",
+        "KUKITVAPI\bin",
         "KUKITVAPI\obj",
-		"TVAPI\bin",
+        "TVAPI\bin",
         "TVAPI\obj",
-        "OnlineTelevizor\OnlineTelevizor\bin",
-        "OnlineTelevizor\OnlineTelevizor\obj",
-        "OnlineTelevizor\OnlineTelevizor.Android\bin",
-        "OnlineTelevizor\OnlineTelevizor.Android\obj",
-		"OnlineTelevizor\OnlineTelevizor.UWP\bin",
-		"OnlineTelevizor\OnlineTelevizor.UWP\obj",
-		"OnlineTelevizor\OnlineTelevizor.UWP\AppPackages",
-		"OnlineTelevizor\OnlineTelevizor.UWP\BundleArtifacts",
-		"OnlineTelevizor\OnlineTelevizor.iOS\bin",
-		"OnlineTelevizor\OnlineTelevizor.iOS\obj",
-        ".\TestConsole\bin",
-		".\TestConsole\obj",
-        "SledovaniTV.DownloadEvent\bin",
-        "SledovaniTV.DownloadEvent\obj",
         "O2TVAPI\bin",
         "O2TVAPI\obj",
+        "OnlineTelevizor\OnlineTelevizor.MAUI\bin",
+        "OnlineTelevizor\OnlineTelevizor.MAUI\obj",
+        "TestConsole\bin",
+        "TestConsole\obj",
+        "SledovaniTV.DownloadEvent\bin",
+        "SledovaniTV.DownloadEvent\obj",
         "SledovaniTV.DownloadEvent\.vs"
      ))
 {
-    $fullPath = [System.IO.Path]::Combine($scriptPath,$folder)
-    if (-not $fullPath.EndsWith("\"))
-    {
-            $fullPath += "\"
-    }
-
+    $fullPath = [System.IO.Path]::Combine($scriptPath, $folder)
     if (Test-Path -Path $fullPath)
     {
         Remove-Item -Path $fullPath -Recurse -Force -Verbose
