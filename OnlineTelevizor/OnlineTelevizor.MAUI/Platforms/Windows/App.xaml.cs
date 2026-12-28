@@ -101,10 +101,7 @@ namespace OnlineTelevizor.WinUI
 
             AppMessenger.Subscribe<string>(this, BaseViewModel.MSG_StopPlayInternalNotificationAndQuit, (_) =>
             {
-                MainThread.BeginInvokeOnMainThread(() =>
-                {
-                    IPlatformApplication.Current?.Application?.Quit();
-                });
+                Microsoft.UI.Xaml.Application.Current?.Exit();
             });
         }
 
