@@ -222,33 +222,31 @@
         </Grid>
 
         <Grid x:Name="VideoStackLayout" IsVisible="True" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
-            <Grid.Behaviors>
-                <toolkit:TouchBehavior LongPressCommand="{Binding VideoLongPressCommand}" />
-            </Grid.Behaviors>
-            <vlc:VideoView IsVisible="True" HorizontalOptions="Fill" VerticalOptions="Fill" x:Name="videoView" Margin="0,0,0,0"/>
-            <Grid.GestureRecognizers>
-                <TapGestureRecognizer Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
-                <TapGestureRecognizer Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
-                <SwipeGestureRecognizer Direction="Left" Swiped="SwipeGestureRecognizer_Swiped"/>
-                <SwipeGestureRecognizer Direction="Right" Swiped="SwipeGestureRecognizer_Swiped"/>
-                <SwipeGestureRecognizer Direction="Up" Swiped="SwipeGestureRecognizer_Up"/>
-                <SwipeGestureRecognizer Direction="Down" Swiped="SwipeGestureRecognizer_Down"/>
-            </Grid.GestureRecognizers>
+            <vlc:VideoView IsVisible="True" HorizontalOptions="Fill" VerticalOptions="Fill" InputTransparent="True" x:Name="videoView" Margin="0,0,0,0"/>
+            <BoxView Color="Transparent" HorizontalOptions="Fill" VerticalOptions="Fill">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
+                    <TapGestureRecognizer Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
+                    <SwipeGestureRecognizer Direction="Left" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
+                    <SwipeGestureRecognizer Direction="Right" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
+                    <SwipeGestureRecognizer Direction="Up" Threshold="50" Swiped="SwipeGestureRecognizer_Up"/>
+                    <SwipeGestureRecognizer Direction="Down" Threshold="50" Swiped="SwipeGestureRecognizer_Down"/>
+                </BoxView.GestureRecognizers>
+            </BoxView>
         </Grid>
 
         <Grid x:Name="NoVideoStackLayout" IsVisible="False" AbsoluteLayout.LayoutBounds="0,1.0,1,0.35" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Black">
-            <Grid.Behaviors>
-                <toolkit:TouchBehavior LongPressCommand="{Binding VideoLongPressCommand}" />
-            </Grid.Behaviors>
-            <Image Source="{Binding PlayingChannelLogoIcon}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill"/>
-            <Grid.GestureRecognizers>
-                <TapGestureRecognizer Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
-                <TapGestureRecognizer Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
-                <SwipeGestureRecognizer Direction="Left" Swiped="SwipeGestureRecognizer_Swiped"/>
-                <SwipeGestureRecognizer Direction="Right" Swiped="SwipeGestureRecognizer_Swiped"/>
-                <SwipeGestureRecognizer Direction="Up" Swiped="SwipeGestureRecognizer_Up"/>
-                <SwipeGestureRecognizer Direction="Down" Swiped="SwipeGestureRecognizer_Down"/>
-            </Grid.GestureRecognizers>
+            <Image Source="{Binding PlayingChannelLogoIcon}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" InputTransparent="True"/>
+            <BoxView Color="Transparent" HorizontalOptions="Fill" VerticalOptions="Fill">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
+                    <TapGestureRecognizer Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
+                    <SwipeGestureRecognizer Direction="Left" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
+                    <SwipeGestureRecognizer Direction="Right" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
+                    <SwipeGestureRecognizer Direction="Up" Threshold="50" Swiped="SwipeGestureRecognizer_Up"/>
+                    <SwipeGestureRecognizer Direction="Down" Threshold="50" Swiped="SwipeGestureRecognizer_Down"/>
+                </BoxView.GestureRecognizers>
+            </BoxView>
         </Grid>
 
         <Image x:Name="CloseVideoImage" Source="quit.png" IsVisible="False" AbsoluteLayout.LayoutBounds="1.0,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent">

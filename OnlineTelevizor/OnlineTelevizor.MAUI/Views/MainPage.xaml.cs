@@ -44,6 +44,10 @@ namespace OnlineTelevizor.Views
         private LibVLC _libVLC = null;
         private MediaPlayer _mediaPlayer;
         private Media _media = null;
+        private readonly object _mediaPlayerLock = new object();
+        private CancellationTokenSource _playbackCts = null;
+        private long _playSessionId = 0;
+        private volatile bool _isStartingPlayback = false;
 
         private Size _lastAllocatedSize = new Size(-1, -1);
 
@@ -296,114 +300,159 @@ namespace OnlineTelevizor.Views
             }
         }
 
+        private bool IsCurrentChannelRadio()
+        {
+            return _viewModel.PlayingChannel != null
+                && !string.IsNullOrEmpty(_viewModel.PlayingChannel.Type)
+                && string.Equals(_viewModel.PlayingChannel.Type, "radio", StringComparison.OrdinalIgnoreCase);
+        }
+
         public void RefreshGUI()
         {
             _loggingService.Info($"RefreshGUI");
 
-            MainThread.BeginInvokeOnMainThread(() =>
+            MainThread.BeginInvokeOnMainThread(ApplyGUI);
+        }
+
+        private void ApplyGUI()
+        {
+            var isRadio = IsCurrentChannelRadio();
+
+            switch (PlayingState)
             {
-                switch (PlayingState)
-                {
-                    case PlayingStateEnum.PlayingInternal:
+                case PlayingStateEnum.PlayingInternal:
 
-                        // turn off tool bar
-                        NavigationPage.SetHasNavigationBar(this, false);
+                    // turn off tool bar
+                    NavigationPage.SetHasNavigationBar(this, false);
 
-                        AppMessenger.Send(BaseViewModel.MSG_EnableFullScreen, this);
+                    AppMessenger.Send(BaseViewModel.MSG_EnableFullScreen, this);
 
-                        StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(30, GridUnitType.Star);
-                        StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(50, GridUnitType.Star);
+                    LayoutGrid.IsVisible = false;
 
-                        LayoutGrid.ColumnDefinitions[0].Width = new GridLength(0, GridUnitType.Absolute);
-                        LayoutGrid.ColumnDefinitions[1].Width = new GridLength(100, GridUnitType.Star);
+                    AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0, 0, 1, 1));
 
-                        // VideoStackLayout must be visible before changing Layout
-                        var isVideoStackLayoutVisible = VideoStackLayout.IsVisible;
+                    AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0, 1, 1, 0.35));
+
+                    if (isRadio)
+                    {
+                        if (videoView != null)
+                        {
+                            videoView.IsVisible = false;
+                        }
+                        VideoStackLayout.IsVisible = false;
+                        NoVideoStackLayout.IsVisible = true;
+                        AudioPlayingImage.IsVisible = true;
+                    }
+                    else
+                    {
+                        NoVideoStackLayout.IsVisible = false;
                         VideoStackLayout.IsVisible = true;
-                        AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0, 0, 1, 1));
-                        VideoStackLayout.IsVisible = isVideoStackLayoutVisible;
-
-                        AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0, 1, 1, 0.35));
-
-                        ClosePreviewVideoImage.IsVisible = false;
-                        CloseVideoImage.IsVisible = false;
-                        MinimizeVideoImage.IsVisible = false;
-
-                        break;
-                    case PlayingStateEnum.PlayingInPreview:
-
-                        NavigationPage.SetHasNavigationBar(this, true);
-
-                        if (!_config.Fullscreen)
+                        if (videoView != null)
                         {
-                            AppMessenger.Send(BaseViewModel.MSG_DisableFullScreen, this);
+                            videoView.IsVisible = true;
                         }
+                        AudioPlayingImage.IsVisible = false;
+                    }
 
-                        if (_viewModel.IsPortrait)
-                        {
-                            LayoutGrid.ColumnDefinitions[0].Width = new GridLength(100, GridUnitType.Star);
-                            LayoutGrid.ColumnDefinitions[1].Width = new GridLength(0, GridUnitType.Absolute);
+                    ClosePreviewVideoImage.IsVisible = false;
+                    CloseVideoImage.IsVisible = false;
+                    MinimizeVideoImage.IsVisible = false;
 
-                            StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(80, GridUnitType.Star);
-                            StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(0, GridUnitType.Absolute);
-                        }
-                        else
-                        {
-                            LayoutGrid.ColumnDefinitions[0].Width = new GridLength(50, GridUnitType.Star);
-                            LayoutGrid.ColumnDefinitions[1].Width = new GridLength(50, GridUnitType.Star);
+                    break;
+                case PlayingStateEnum.PlayingInPreview:
 
-                            StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(30, GridUnitType.Star);
-                            StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(50, GridUnitType.Star);
-                        }
+                    NavigationPage.SetHasNavigationBar(this, true);
 
-                        AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(1, 1, 0.5, 0.35));
+                    if (!_config.Fullscreen)
+                    {
+                        AppMessenger.Send(BaseViewModel.MSG_DisableFullScreen, this);
+                    }
 
-                        AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(1, 1, 0.5, 0.35));
+                    LayoutGrid.IsVisible = true;
 
-                        CheckStreamCommand.Execute(null);
-
-                        ClosePreviewVideoImage.IsVisible = false;
-                        CloseVideoImage.IsVisible = false;
-                        MinimizeVideoImage.IsVisible = false;
-
-                        break;
-                    case PlayingStateEnum.Stopped:
-                    case PlayingStateEnum.Casting:
-
-                        NavigationPage.SetHasNavigationBar(this, true);
-
-                        if (!_config.Fullscreen)
-                        {
-                            AppMessenger.Send(BaseViewModel.MSG_DisableFullScreen, this);
-                        }
-
-                        if (_viewModel.IsPortrait)
-                        {
-                            LayoutGrid.ColumnDefinitions[0].Width = new GridLength(100, GridUnitType.Star);
-                            LayoutGrid.ColumnDefinitions[1].Width = new GridLength(0, GridUnitType.Absolute);
-                        }
-                        else
-                        {
-                            LayoutGrid.ColumnDefinitions[0].Width = new GridLength(50, GridUnitType.Star);
-                            LayoutGrid.ColumnDefinitions[1].Width = new GridLength(50, GridUnitType.Star);
-                        }
+                    if (_viewModel.IsPortrait)
+                    {
+                        LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+                        LayoutGrid.ColumnDefinitions[1].Width = new GridLength(0, GridUnitType.Absolute);
+                        StackLayoutEPGDetail.IsVisible = false;
 
                         StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(80, GridUnitType.Star);
                         StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(0, GridUnitType.Absolute);
+                    }
+                    else
+                    {
+                        LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+                        LayoutGrid.ColumnDefinitions[1].Width = new GridLength(1, GridUnitType.Star);
+                        StackLayoutEPGDetail.IsVisible = true;
 
-                        VideoStackLayout.IsVisible = false;
-                        NoVideoStackLayout.IsVisible = false;
-                        ClosePreviewVideoImage.IsVisible = false;
-                        CloseVideoImage.IsVisible = false;
-                        MinimizeVideoImage.IsVisible = false;
+                        StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(30, GridUnitType.Star);
+                        StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(50, GridUnitType.Star);
+                    }
 
-                        break;
-                }
-            });
+                    AbsoluteLayout.SetLayoutFlags(LayoutGrid, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(LayoutGrid, new Rect(0, 0, 1, 1));
+                    LayoutGrid.InvalidateMeasure();
+
+                    AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(1, 1, 0.5, 0.35));
+
+                    AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(1, 1, 0.5, 0.35));
+
+                    CheckStreamCommand.Execute(null);
+
+                    ClosePreviewVideoImage.IsVisible = false;
+                    CloseVideoImage.IsVisible = false;
+                    MinimizeVideoImage.IsVisible = false;
+
+                    break;
+                case PlayingStateEnum.Stopped:
+                case PlayingStateEnum.Casting:
+
+                    NavigationPage.SetHasNavigationBar(this, true);
+
+                    if (!_config.Fullscreen)
+                    {
+                        AppMessenger.Send(BaseViewModel.MSG_DisableFullScreen, this);
+                    }
+
+                    LayoutGrid.IsVisible = true;
+
+                    if (_viewModel.IsPortrait)
+                    {
+                        LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+                        LayoutGrid.ColumnDefinitions[1].Width = new GridLength(0, GridUnitType.Absolute);
+                        StackLayoutEPGDetail.IsVisible = false;
+                    }
+                    else
+                    {
+                        LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+                        LayoutGrid.ColumnDefinitions[1].Width = new GridLength(1, GridUnitType.Star);
+                        StackLayoutEPGDetail.IsVisible = true;
+                    }
+
+                    StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(80, GridUnitType.Star);
+                    StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(0, GridUnitType.Absolute);
+
+                    AbsoluteLayout.SetLayoutFlags(LayoutGrid, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(LayoutGrid, new Rect(0, 0, 1, 1));
+                    LayoutGrid.InvalidateMeasure();
+                    absoluteLayout.InvalidateMeasure();
+
+                    if (videoView != null)
+                    {
+                        videoView.IsVisible = false;
+                    }
+                    VideoStackLayout.IsVisible = false;
+                    NoVideoStackLayout.IsVisible = false;
+                    ClosePreviewVideoImage.IsVisible = false;
+                    CloseVideoImage.IsVisible = false;
+                    MinimizeVideoImage.IsVisible = false;
+
+                    break;
+            }
         }
 
         private void MainPage_Disappearing(object sender, EventArgs e)
@@ -413,7 +462,10 @@ namespace OnlineTelevizor.Views
             // workaround for turned off TV when playing
             try
             {
-                VideoStackLayout.Children.Remove(videoView);
+                if (videoView != null)
+                {
+                    VideoStackLayout.Children.Remove(videoView);
+                }
             }
             catch (Exception ex)
             {
@@ -1042,39 +1094,21 @@ namespace OnlineTelevizor.Views
             }
 
             // workaround for black screen after resume
-
-            var radio = _viewModel.PlayingChannel != null
-                                           && !string.IsNullOrEmpty(_viewModel.PlayingChannel.Type)
-                                           && (_viewModel.PlayingChannel.Type.ToLower() == "radio")
-                                           ? true
-                                           : false;
-
+            var radio = IsCurrentChannelRadio();
             if (radio)
             {
                 _resumedWithoutReinitializingVideo = true;
                 return;
             }
 
-            MainThread.BeginInvokeOnMainThread(() =>
+            if ((PlayingState == PlayingStateEnum.PlayingInPreview ||
+                 PlayingState == PlayingStateEnum.PlayingInternal) &&
+                _viewModel.PlayingChannel != null)
             {
-                float pos = 0;
-                if ((PlayingState == PlayingStateEnum.PlayingInPreview ||
-                    PlayingState == PlayingStateEnum.PlayingInternal) && videoView.MediaPlayer != null)
-                {
-                    pos = videoView.MediaPlayer.Position;
-                    videoView.MediaPlayer.Stop();
-                }
-
-                VideoStackLayout.Children.Remove(videoView);
-                VideoStackLayout.Children.Add(videoView);
-
-                if ((PlayingState == PlayingStateEnum.PlayingInPreview ||
-                    PlayingState == PlayingStateEnum.PlayingInternal) && videoView.MediaPlayer != null)
-                {
-                    videoView.MediaPlayer.Play();
-                    videoView.MediaPlayer.Position = pos;
-                }
-            });
+                var channel = _viewModel.PlayingChannel;
+                var targetState = PlayingState;
+                ActionPlay(channel, targetState);
+            }
         }
 
         public void Refresh()
@@ -1146,7 +1180,236 @@ namespace OnlineTelevizor.Views
             AppMessenger.Send(BaseViewModel.MSG_ToastMessage, msg, this);
         }
 
+        private MediaPlayer CreateMediaPlayer()
+        {
+            var player = new MediaPlayer(_libVLC) { EnableHardwareDecoding = true };
+            player.Opening += _mediaPlayer_Opening;
+            player.Buffering += _mediaPlayer_Buffering;
+            return player;
+        }
+
+        private void DetachAndRemoveVideoView(LibVLCSharp.MAUI.VideoView view)
+        {
+            if (view == null)
+                return;
+
+            try
+            {
+                view.MediaPlayer = null;
+            }
+            catch (Exception ex)
+            {
+                _loggingService.Error(ex, "Error detaching MediaPlayer from VideoView");
+            }
+
+            try
+            {
+                VideoStackLayout.Children.Remove(view);
+            }
+            catch (Exception ex)
+            {
+                _loggingService.Error(ex, "Error removing VideoView from layout");
+            }
+
+            try
+            {
+                view.Handler?.DisconnectHandler();
+            }
+            catch (Exception ex)
+            {
+                _loggingService.Error(ex, "Error disconnecting VideoView handler");
+            }
+        }
+
+        private LibVLCSharp.MAUI.VideoView CreateFreshVideoView()
+        {
+            var newView = new LibVLCSharp.MAUI.VideoView
+            {
+                IsVisible = true,
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.Fill,
+                InputTransparent = true,
+                Margin = new Thickness(0)
+            };
+
+            VideoStackLayout.Children.Insert(0, newView);
+            videoView = newView;
+            return newView;
+        }
+
+        private void StopPlayerSafe(MediaPlayer player)
+        {
+            if (player == null)
+                return;
+
+            try
+            {
+                player.Stop();
+            }
+            catch (Exception ex)
+            {
+                _loggingService.Error(ex, "Error stopping MediaPlayer");
+            }
+        }
+
+        private void DisposePlayerAndMedia(MediaPlayer player, Media media)
+        {
+            if (player != null)
+            {
+                player.Opening -= _mediaPlayer_Opening;
+                player.Buffering -= _mediaPlayer_Buffering;
+                try
+                {
+                    player.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    _loggingService.Error(ex, "Error disposing MediaPlayer");
+                }
+            }
+
+            try
+            {
+                media?.Dispose();
+            }
+            catch (Exception ex)
+            {
+                _loggingService.Error(ex, "Error disposing Media");
+            }
+        }
+
+#if ANDROID
+        private sealed class SurfaceReadyCallback : Java.Lang.Object, Android.Views.ISurfaceHolderCallback
+        {
+            private readonly TaskCompletionSource<bool> _tcs;
+
+            public SurfaceReadyCallback(TaskCompletionSource<bool> tcs)
+            {
+                _tcs = tcs;
+            }
+
+            public void SurfaceChanged(Android.Views.ISurfaceHolder holder, Android.Graphics.Format format, int width, int height)
+            {
+                if (width > 0 && height > 0 && holder?.Surface?.IsValid == true)
+                {
+                    _tcs.TrySetResult(true);
+                }
+            }
+
+            public void SurfaceCreated(Android.Views.ISurfaceHolder holder)
+            {
+                if (holder?.Surface?.IsValid == true)
+                {
+                    var frame = holder.SurfaceFrame;
+                    if (frame != null && frame.Width() > 0 && frame.Height() > 0)
+                    {
+                        _tcs.TrySetResult(true);
+                    }
+                }
+            }
+
+            public void SurfaceDestroyed(Android.Views.ISurfaceHolder holder)
+            {
+            }
+        }
+#endif
+
+        private async Task WaitForVideoSurfaceReadyAsync(LibVLCSharp.MAUI.VideoView view, CancellationToken cancellationToken)
+        {
+            if (view == null)
+                return;
+
+#if ANDROID
+            Android.Views.SurfaceView surfaceView = null;
+            var waitStart = DateTime.UtcNow;
+
+            while (surfaceView == null && !cancellationToken.IsCancellationRequested && (DateTime.UtcNow - waitStart).TotalMilliseconds < 1000)
+            {
+                surfaceView = await MainThread.InvokeOnMainThreadAsync(() => view.Handler?.PlatformView as Android.Views.SurfaceView);
+                if (surfaceView == null)
+                {
+                    await Task.Delay(16, cancellationToken);
+                }
+            }
+
+            if (surfaceView == null || cancellationToken.IsCancellationRequested)
+                return;
+
+            var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var callback = new SurfaceReadyCallback(tcs);
+            Android.Views.ISurfaceHolder holder = null;
+
+            var alreadyReady = await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                holder = surfaceView.Holder;
+                if (holder == null)
+                    return false;
+
+                if (holder.Surface?.IsValid == true && surfaceView.Width > 0 && surfaceView.Height > 0)
+                    return true;
+
+                holder.AddCallback(callback);
+                return false;
+            });
+
+            if (alreadyReady)
+                return;
+
+            try
+            {
+                using (cancellationToken.Register(() => tcs.TrySetCanceled()))
+                {
+                    var timeoutTask = Task.Delay(1500, cancellationToken);
+                    await Task.WhenAny(tcs.Task, timeoutTask);
+                }
+            }
+            finally
+            {
+                if (holder != null)
+                {
+                    await MainThread.InvokeOnMainThreadAsync(() =>
+                    {
+                        try
+                        {
+                            holder.RemoveCallback(callback);
+                        }
+                        catch (Exception ex)
+                        {
+                            _loggingService.Error(ex, "Error removing SurfaceHolder callback");
+                        }
+                    });
+                }
+            }
+#else
+            await Task.Delay(50, cancellationToken);
+#endif
+        }
+
+        private CancellationToken ResetPlaybackCts()
+        {
+            var oldCts = _playbackCts;
+            var newCts = new CancellationTokenSource();
+            _playbackCts = newCts;
+
+            if (oldCts != null)
+            {
+                try
+                {
+                    oldCts.Cancel();
+                    oldCts.Dispose();
+                }
+                catch { }
+            }
+
+            return newCts.Token;
+        }
+
         public void ActionPlay(ChannelItem channel)
+        {
+            ActionPlay(channel, PlayingStateEnum.PlayingInternal);
+        }
+
+        private void ActionPlay(ChannelItem channel, PlayingStateEnum targetState)
         {
             if (channel == null)
                 return;
@@ -1168,47 +1431,155 @@ namespace OnlineTelevizor.Views
                     {
                         try
                         {
-                            if (PlayingState == PlayingStateEnum.PlayingInPreview && _viewModel.PlayingChannel == channel)
+                            if (targetState == PlayingStateEnum.PlayingInternal &&
+                                PlayingState == PlayingStateEnum.PlayingInPreview &&
+                                _viewModel.PlayingChannel == channel &&
+                                _mediaPlayer != null &&
+                                videoView != null)
                             {
                                 PlayingState = PlayingStateEnum.PlayingInternal;
                                 return;
                             }
 
-                            if (PlayingState == PlayingStateEnum.PlayingInternal || PlayingState == PlayingStateEnum.PlayingInPreview)
-                            {
-                                videoView.MediaPlayer.Stop();
-                            }
+                            var ct = ResetPlaybackCts();
+                            var sessionId = Interlocked.Increment(ref _playSessionId);
+                            _isStartingPlayback = true;
 
-                            _media = new Media(_libVLC, channel.Url, FromType.FromLocation);
+                            var oldPlayer = _mediaPlayer;
+                            var oldMedia = _media;
+                            var oldView = videoView;
 
-                            videoView.MediaPlayer = _mediaPlayer;
+                            _mediaPlayer = null;
+                            _media = null;
+                            videoView = null;
 
-                            if (_resumedWithoutReinitializingVideo)
-                            {
-                                VideoStackLayout.Children.Remove(videoView);
-                                VideoStackLayout.Children.Add(videoView);
-                            }
-
-                            NoVideoStackLayout.IsVisible = true;
-                            VideoStackLayout.IsVisible = false;
-                            AudioPlayingImage.IsVisible = true;
-
-                            _mediaPlayer.Play(_media);
+                            var isRadio = !string.IsNullOrEmpty(channel.Type)
+                                && string.Equals(channel.Type, "radio", StringComparison.OrdinalIgnoreCase);
 
                             _viewModel.PlayingChannel = channel;
+                            _viewModel.PlayingState = targetState;
+                            ApplyGUI();
 
-                            Task.Run(async () =>
+                            if (oldView != null)
                             {
-                                await Task.Delay(500);
-                                ShowJustPlayingNotification();
-                            });
+                                oldView.IsVisible = false;
+                            }
 
                             if (_config.PlayOnBackground)
                             {
                                 AppMessenger.Send(BaseViewModel.MSG_PlayInternalNotification, channel, this);
                             }
 
-                            PlayingState = PlayingStateEnum.PlayingInternal;
+                            Task.Run(async () =>
+                            {
+                                try
+                                {
+                                    // 1. Stop previous player while its view/AWindow is still valid.
+                                    if (oldPlayer != null)
+                                    {
+                                        lock (_mediaPlayerLock)
+                                        {
+                                            StopPlayerSafe(oldPlayer);
+                                        }
+                                    }
+
+                                    // 2. Detach and disconnect old VideoView on main thread.
+                                    if (oldView != null)
+                                    {
+                                        await MainThread.InvokeOnMainThreadAsync(() => DetachAndRemoveVideoView(oldView));
+                                    }
+
+                                    // 3. Dispose old player and media so hardware codecs are fully released.
+                                    if (oldPlayer != null || oldMedia != null)
+                                    {
+                                        lock (_mediaPlayerLock)
+                                        {
+                                            DisposePlayerAndMedia(oldPlayer, oldMedia);
+                                        }
+                                    }
+
+                                    if (ct.IsCancellationRequested || sessionId != Interlocked.Read(ref _playSessionId))
+                                        return;
+
+                                    // 4. Create new player and media, attach to a fresh VideoView.
+                                    var newPlayer = CreateMediaPlayer();
+                                    var newMedia = new Media(_libVLC, channel.Url, FromType.FromLocation);
+                                    LibVLCSharp.MAUI.VideoView newView = null;
+
+                                    await MainThread.InvokeOnMainThreadAsync(() =>
+                                    {
+                                        if (ct.IsCancellationRequested || sessionId != Interlocked.Read(ref _playSessionId))
+                                        {
+                                            DisposePlayerAndMedia(newPlayer, newMedia);
+                                            return;
+                                        }
+
+                                        _mediaPlayer = newPlayer;
+                                        _media = newMedia;
+
+                                        if (isRadio)
+                                        {
+                                            NoVideoStackLayout.IsVisible = true;
+                                            VideoStackLayout.IsVisible = false;
+                                            AudioPlayingImage.IsVisible = true;
+                                        }
+                                        else
+                                        {
+                                            NoVideoStackLayout.IsVisible = false;
+                                            VideoStackLayout.IsVisible = true;
+                                            AudioPlayingImage.IsVisible = false;
+
+                                            newView = CreateFreshVideoView();
+                                            newView.MediaPlayer = newPlayer;
+                                        }
+                                    });
+
+                                    if (ct.IsCancellationRequested || sessionId != Interlocked.Read(ref _playSessionId))
+                                        return;
+
+                                    // 5. Wait for Android SurfaceView surface to be valid and sized before Play().
+                                    if (!isRadio && newView != null)
+                                    {
+                                        await WaitForVideoSurfaceReadyAsync(newView, ct);
+                                    }
+
+                                    if (ct.IsCancellationRequested || sessionId != Interlocked.Read(ref _playSessionId))
+                                        return;
+
+                                    // 6. Start playback on background thread.
+                                    lock (_mediaPlayerLock)
+                                    {
+                                        if (!ct.IsCancellationRequested &&
+                                            sessionId == Interlocked.Read(ref _playSessionId) &&
+                                            _media == newMedia &&
+                                            _mediaPlayer == newPlayer)
+                                        {
+                                            newPlayer.Play(newMedia);
+                                        }
+                                    }
+
+                                    await Task.Delay(500, ct);
+                                    if (!ct.IsCancellationRequested && sessionId == Interlocked.Read(ref _playSessionId))
+                                    {
+                                        ShowJustPlayingNotification();
+                                    }
+                                }
+                                catch (OperationCanceledException)
+                                {
+                                    // Superseded by a newer play/stop request.
+                                }
+                                catch (Exception ex)
+                                {
+                                    _loggingService.Error(ex, "PlayStream async error");
+                                }
+                                finally
+                                {
+                                    if (sessionId == Interlocked.Read(ref _playSessionId))
+                                    {
+                                        _isStartingPlayback = false;
+                                    }
+                                }
+                            });
                         }
                         catch (Exception ex)
                         {
@@ -1301,8 +1672,26 @@ namespace OnlineTelevizor.Views
                         try
                         {
 
-                            if (_media == null || videoView == null || videoView.MediaPlayer == null)
+                            if (_media == null || _mediaPlayer == null)
+                            {
+                                if (force && _isStartingPlayback)
+                                {
+                                    ResetPlaybackCts();
+                                    Interlocked.Increment(ref _playSessionId);
+                                    _isStartingPlayback = false;
+                                    var pendingView = videoView;
+                                    videoView = null;
+                                    if (pendingView != null)
+                                    {
+                                        DetachAndRemoveVideoView(pendingView);
+                                    }
+                                    _viewModel.PlayingChannel = null;
+                                    _viewModel.PlayingState = PlayingStateEnum.Stopped;
+                                    ApplyGUI();
+                                    AppMessenger.Send(BaseViewModel.MSG_StopPlayInternalNotification, this);
+                                }
                                 return;
+                            }
 
                             if (!force && (PlayingState == PlayingStateEnum.PlayingInternal))
                             {
@@ -1311,11 +1700,44 @@ namespace OnlineTelevizor.Views
                             else
                             if (force || (PlayingState == PlayingStateEnum.PlayingInPreview))
                             {
-                                videoView.MediaPlayer.Stop();
-                                PlayingState = PlayingStateEnum.Stopped;
+                                ResetPlaybackCts();
+                                Interlocked.Increment(ref _playSessionId);
+                                _isStartingPlayback = false;
+
+                                var playerToStop = _mediaPlayer;
+                                var mediaToDispose = _media;
+                                var viewToDetach = videoView;
+                                _mediaPlayer = null;
+                                _media = null;
+                                videoView = null;
+
+                                if (viewToDetach != null)
+                                {
+                                    viewToDetach.IsVisible = false;
+                                }
                                 _viewModel.PlayingChannel = null;
+                                _viewModel.PlayingState = PlayingStateEnum.Stopped;
+                                ApplyGUI();
 
                                 AppMessenger.Send(BaseViewModel.MSG_StopPlayInternalNotification, this);
+
+                                Task.Run(async () =>
+                                {
+                                    lock (_mediaPlayerLock)
+                                    {
+                                        StopPlayerSafe(playerToStop);
+                                    }
+
+                                    if (viewToDetach != null)
+                                    {
+                                        await MainThread.InvokeOnMainThreadAsync(() => DetachAndRemoveVideoView(viewToDetach));
+                                    }
+
+                                    lock (_mediaPlayerLock)
+                                    {
+                                        DisposePlayerAndMedia(playerToStop, mediaToDispose);
+                                    }
+                                });
                             }
                         }
                         catch (Exception ex)
@@ -1890,24 +2312,56 @@ namespace OnlineTelevizor.Views
                     if (PlayingState == PlayingStateEnum.Stopped)
                     {
                         NoVideoStackLayout.IsVisible = false;
+                        if (videoView != null)
+                        {
+                            videoView.IsVisible = false;
+                        }
                         VideoStackLayout.IsVisible = false;
 
                         return;
                     }
 
-                    if (!_mediaPlayer.IsPlaying)
+                    if (_isStartingPlayback)
+                        return;
+
+                    var currentMedia = _media;
+                    var currentPlayer = _mediaPlayer;
+                    if (currentPlayer == null)
+                        return;
+
+                    var state = currentPlayer.State;
+                    if (currentMedia != null &&
+                        (state == VLCState.NothingSpecial || state == VLCState.Stopped || state == VLCState.Error))
                     {
-                        _mediaPlayer.Play(_media);
+                        var sessionId = Interlocked.Read(ref _playSessionId);
+                        Task.Run(() =>
+                        {
+                            lock (_mediaPlayerLock)
+                            {
+                                if (!_isStartingPlayback &&
+                                    sessionId == Interlocked.Read(ref _playSessionId) &&
+                                    _media == currentMedia &&
+                                    _mediaPlayer == currentPlayer &&
+                                    (currentPlayer.State == VLCState.NothingSpecial ||
+                                     currentPlayer.State == VLCState.Stopped ||
+                                     currentPlayer.State == VLCState.Error))
+                                {
+                                    currentPlayer.Play(currentMedia);
+                                }
+                            }
+                        });
                     }
 
-                    var radio = _viewModel.PlayingChannel != null
-                                && !string.IsNullOrEmpty(_viewModel.PlayingChannel.Type)
-                                && (_viewModel.PlayingChannel.Type.ToLower() == "radio")
-                                ? true
-                                : false;
-                    if ((_mediaPlayer.VideoTrackCount == 0) || radio)
+                    var radio = IsCurrentChannelRadio();
+                    // Only switch away from VideoView for actual radio channels or after playback has been running
+                    // long enough that a transient 0 video track count during stream startup won't destroy SurfaceView.
+                    if (radio || (currentPlayer.IsPlaying && currentPlayer.Time > 5000 && currentPlayer.VideoTrackCount == 0))
                     {
                         NoVideoStackLayout.IsVisible = true;
+                        if (videoView != null)
+                        {
+                            videoView.IsVisible = false;
+                        }
                         VideoStackLayout.IsVisible = false;
                         AudioPlayingImage.IsVisible = true;
                     }
@@ -1916,10 +2370,14 @@ namespace OnlineTelevizor.Views
                         PreviewVideoBordersFix();
 
                         NoVideoStackLayout.IsVisible = false;
+                        if (videoView != null)
+                        {
+                            videoView.IsVisible = true;
+                        }
                         VideoStackLayout.IsVisible = true;
                     }
 
-                    if (_mediaPlayer.IsPlaying &&
+                    if (currentPlayer.IsPlaying &&
                         _viewModel.PlayingChannel != null)
                     {
 
@@ -1928,12 +2386,15 @@ namespace OnlineTelevizor.Views
 
                         var height = (uint)0;
 
-                        foreach (var track in _mediaPlayer.Media.Tracks)
+                        if (currentPlayer.Media?.Tracks != null)
                         {
-                            if (track.TrackType == TrackType.Video && track.Data.Video.Height > height)
+                            foreach (var track in currentPlayer.Media.Tracks)
                             {
-                                _viewModel.PlayingChannel.VideoTrackDescription = $"{track.Data.Video.Width}x{track.Data.Video.Height}   ";
-                                height = track.Data.Video.Height;
+                                if (track.TrackType == TrackType.Video && track.Data.Video.Height > height)
+                                {
+                                    _viewModel.PlayingChannel.VideoTrackDescription = $"{track.Data.Video.Width}x{track.Data.Video.Height}   ";
+                                    height = track.Data.Video.Height;
+                                }
                             }
                         }
 
@@ -1944,11 +2405,14 @@ namespace OnlineTelevizor.Views
                         }
 
 
-                        foreach (var desc in _mediaPlayer.SpuDescription)
+                        if (currentPlayer.SpuDescription != null)
                         {
-                            if (desc.Id >= 0)
+                            foreach (var desc in currentPlayer.SpuDescription)
                             {
+                                if (desc.Id >= 0)
+                                {
 
+                                }
                             }
                         }
 
@@ -1966,8 +2430,9 @@ namespace OnlineTelevizor.Views
             try
             {
                 if (PlayingState == PlayingStateEnum.PlayingInPreview && _viewModel.IsPortrait &&
-                    _media.Tracks != null &&
+                    _media?.Tracks != null &&
                     _media.Tracks.Length > 0 &&
+                    _mediaPlayer != null &&
                     _mediaPlayer.VideoTrackCount > 0 &&
                     _mediaPlayer.VideoTrack != -1
                     )
