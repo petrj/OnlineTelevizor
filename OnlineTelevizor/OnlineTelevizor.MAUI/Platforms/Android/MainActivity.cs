@@ -689,7 +689,7 @@ namespace OnlineTelevizor
                     if (textView != null)
                     {
                         var minTextSize = textView.TextSize;
-                        textView.SetTextColor(Android.Graphics.Color.White);
+                        textView.SetTextColor(Android.Graphics.Color.Black);
 
                         int screenHeightRate = DeviceDisplay.MainDisplayInfo.Height < DeviceDisplay.MainDisplayInfo.Width
                             ? Convert.ToInt32(DeviceDisplay.MainDisplayInfo.Height / 16.0)
