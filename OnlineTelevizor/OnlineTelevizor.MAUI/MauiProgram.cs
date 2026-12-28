@@ -20,6 +20,13 @@ namespace OnlineTelevizor
                 .UseMauiCommunityToolkit()
                 .UseLibVLCSharp();
 
+#if WINDOWS
+            builder.ConfigureMauiHandlers(handlers =>
+            {
+                handlers.AddHandler(typeof(LibVLCSharp.MAUI.VideoView), typeof(Platforms.Windows.VideoViewHandler));
+            });
+#endif
+
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

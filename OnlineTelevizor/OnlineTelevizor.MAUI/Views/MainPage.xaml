@@ -240,10 +240,11 @@
 
         <Grid x:Name="VideoStackLayout" IsVisible="True" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
             <vlc:VideoView IsVisible="True" HorizontalOptions="Fill" VerticalOptions="Fill" InputTransparent="True" x:Name="videoView" Margin="0,0,0,0"/>
-            <BoxView Color="Transparent" HorizontalOptions="Fill" VerticalOptions="Fill">
+            <BoxView Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
                 <BoxView.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
-                    <TapGestureRecognizer Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
+                    <TapGestureRecognizer Buttons="Primary" Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
+                    <TapGestureRecognizer Buttons="Primary" Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
+                    <TapGestureRecognizer Buttons="Secondary" Tapped="OnRightTapped" NumberOfTapsRequired="1" />
                     <SwipeGestureRecognizer Direction="Left" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
                     <SwipeGestureRecognizer Direction="Right" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
                     <SwipeGestureRecognizer Direction="Up" Threshold="50" Swiped="SwipeGestureRecognizer_Up"/>
@@ -254,10 +255,11 @@
 
         <Grid x:Name="NoVideoStackLayout" IsVisible="False" AbsoluteLayout.LayoutBounds="0,1.0,1,0.35" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Black">
             <Image Source="{Binding PlayingChannelLogoIcon}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" InputTransparent="True"/>
-            <BoxView Color="Transparent" HorizontalOptions="Fill" VerticalOptions="Fill">
+            <BoxView Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
                 <BoxView.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
-                    <TapGestureRecognizer Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
+                    <TapGestureRecognizer Buttons="Primary" Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
+                    <TapGestureRecognizer Buttons="Primary" Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
+                    <TapGestureRecognizer Buttons="Secondary" Tapped="OnRightTapped" NumberOfTapsRequired="1" />
                     <SwipeGestureRecognizer Direction="Left" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
                     <SwipeGestureRecognizer Direction="Right" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
                     <SwipeGestureRecognizer Direction="Up" Threshold="50" Swiped="SwipeGestureRecognizer_Up"/>

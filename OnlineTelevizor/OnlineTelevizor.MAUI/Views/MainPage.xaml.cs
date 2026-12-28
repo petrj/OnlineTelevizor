@@ -1,4 +1,6 @@
-﻿using LoggerService;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using LoggerService;
+using OnlineTelevizor.Messages;
 using OnlineTelevizor.Models;
 using OnlineTelevizor.Services;
 using OnlineTelevizor.ViewModels;
@@ -88,6 +90,45 @@ namespace OnlineTelevizor.Views
 
             
             ChannelsListView.Scrolled += ChannelsListView_Scrolled;
+            VideoStackLayout.SizeChanged += (_, _) =>
+            {
+                UpdateVideoWindowPosition();
+                Dispatcher.Dispatch(UpdateVideoWindowPosition);
+            };
+#if WINDOWS
+            VideoStackLayout.HandlerChanged += (_, _) =>
+            {
+                if (VideoStackLayout.Handler?.PlatformView is Microsoft.UI.Xaml.FrameworkElement fe)
+                {
+                    fe.LayoutUpdated += (_, _) => UpdateVideoWindowPosition();
+                }
+            };
+#endif
+
+            WeakReferenceMessenger.Default.Register<VideoGestureMessage>(this, (r, m) =>
+            {
+                MainThread.BeginInvokeOnMainThread(async () =>
+                {
+                    switch (m.Value)
+                    {
+                        case VideoGestureType.LeftSwipe:
+                            ActionStop(true);
+                            break;
+                        case VideoGestureType.RightSwipe:
+                            ActionStop(false);
+                            break;
+                        case VideoGestureType.Click:
+                            OnSingleTapped(this, EventArgs.Empty);
+                            break;
+                        case VideoGestureType.DoubleClick:
+                            OnDoubleTapped(this, EventArgs.Empty);
+                            break;
+                        case VideoGestureType.RightClick:
+                            await _viewModel.ShowPopupMenu();
+                            break;
+                    }
+                });
+            });
 
             PlayingState = PlayingStateEnum.Stopped;
 
@@ -344,6 +385,7 @@ namespace OnlineTelevizor.Views
                         VideoStackLayout.IsVisible = false;
                         NoVideoStackLayout.IsVisible = true;
                         AudioPlayingImage.IsVisible = true;
+                        UpdateVideoWindowVisibility(false);
                     }
                     else
                     {
@@ -354,6 +396,8 @@ namespace OnlineTelevizor.Views
                             videoView.IsVisible = true;
                         }
                         AudioPlayingImage.IsVisible = false;
+                        UpdateVideoWindowVisibility(true);
+                        UpdateVideoWindowPosition();
                     }
 
                     ClosePreviewVideoImage.IsVisible = false;
@@ -455,6 +499,7 @@ namespace OnlineTelevizor.Views
                     }
                     VideoStackLayout.IsVisible = false;
                     NoVideoStackLayout.IsVisible = false;
+                    UpdateVideoWindowVisibility(false);
                     ClosePreviewVideoImage.IsVisible = false;
                     CloseVideoImage.IsVisible = false;
                     MinimizeVideoImage.IsVisible = false;
@@ -463,10 +508,44 @@ namespace OnlineTelevizor.Views
             }
         }
 
+        private void UpdateVideoWindowPosition()
+        {
+#if WINDOWS
+            if (!VideoStackLayout.IsVisible || VideoStackLayout.Width <= 0 || VideoStackLayout.Height <= 0)
+                return;
+
+            Rect rect = VideoStackLayout.Bounds;
+            if (VideoStackLayout.Handler?.PlatformView is Microsoft.UI.Xaml.FrameworkElement fe &&
+                fe.ActualWidth > 0 && fe.ActualHeight > 0)
+            {
+                try
+                {
+                    var transform = fe.TransformToVisual(null);
+                    var pt = transform.TransformPoint(new global::Windows.Foundation.Point(0, 0));
+                    rect = new Rect(pt.X, pt.Y, fe.ActualWidth, fe.ActualHeight);
+                }
+                catch { }
+            }
+
+            WeakReferenceMessenger.Default.Send(new ChangedVideoPositionMessage(
+                new Rect(rect.X, rect.Y, Math.Max(1, rect.Width), Math.Max(1, rect.Height))));
+#endif
+        }
+
+        private void UpdateVideoWindowVisibility(bool visible)
+        {
+#if WINDOWS
+            WeakReferenceMessenger.Default.Send(new ChangedVideoVisibilityMessage(visible));
+#endif
+        }
+
         private void MainPage_Disappearing(object sender, EventArgs e)
         {
             _loggingService.Info($"MainPage_Disappearing");
 
+#if WINDOWS
+            UpdateVideoWindowVisibility(false);
+#else
             // workaround for turned off TV when playing
             try
             {
@@ -479,6 +558,7 @@ namespace OnlineTelevizor.Views
             {
                 _loggingService.Error(ex);
             }
+#endif
         }
 
         private void SwipeGestureRecognizer_Swiped(object sender, SwipedEventArgs e)
@@ -552,6 +632,14 @@ namespace OnlineTelevizor.Views
             ActionTap(2);
         }
 
+        private void OnRightTapped(object sender, TappedEventArgs e)
+        {
+            MainThread.BeginInvokeOnMainThread(async () =>
+            {
+                await _viewModel.ShowPopupMenu();
+            });
+        }
+
         private async void MainPage_Appearing(object sender, EventArgs e)
         {
             _loggingService.Info($"MainPage_Appearing");
@@ -577,6 +665,12 @@ namespace OnlineTelevizor.Views
                 {
                     ToolbarItems.Remove(ToolbarItemHelp);
                 }
+            }
+
+            if (PlayingState != PlayingStateEnum.Stopped && !IsCurrentChannelRadio() && VideoStackLayout.IsVisible)
+            {
+                UpdateVideoWindowVisibility(true);
+                UpdateVideoWindowPosition();
             }
 
             Resume();
@@ -1441,6 +1535,74 @@ namespace OnlineTelevizor.Views
                         }
                     });
                 }
+            }
+#elif WINDOWS
+            if (view == null)
+                return;
+
+            Microsoft.UI.Xaml.FrameworkElement platformView = null;
+            var waitStart = DateTime.UtcNow;
+
+            while (platformView == null && !cancellationToken.IsCancellationRequested && (DateTime.UtcNow - waitStart).TotalMilliseconds < 1000)
+            {
+                platformView = await MainThread.InvokeOnMainThreadAsync(() => view.Handler?.PlatformView as Microsoft.UI.Xaml.FrameworkElement);
+                if (platformView == null)
+                {
+                    await Task.Delay(16, cancellationToken);
+                }
+            }
+
+            if (platformView == null || cancellationToken.IsCancellationRequested)
+                return;
+
+            var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            void CheckReady()
+            {
+                if (platformView.IsLoaded && platformView.ActualWidth > 0 && platformView.ActualHeight > 0)
+                {
+                    tcs.TrySetResult(true);
+                }
+            }
+
+            void OnLoaded(object s, Microsoft.UI.Xaml.RoutedEventArgs e) => CheckReady();
+            void OnSizeChanged(object s, Microsoft.UI.Xaml.SizeChangedEventArgs e) => CheckReady();
+
+            var alreadyReady = await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                if (platformView.IsLoaded && platformView.ActualWidth > 0 && platformView.ActualHeight > 0)
+                    return true;
+
+                platformView.Loaded += OnLoaded;
+                platformView.SizeChanged += OnSizeChanged;
+                return false;
+            });
+
+            if (alreadyReady)
+                return;
+
+            try
+            {
+                using (cancellationToken.Register(() => tcs.TrySetCanceled()))
+                {
+                    var timeoutTask = Task.Delay(1500, cancellationToken);
+                    await Task.WhenAny(tcs.Task, timeoutTask);
+                }
+            }
+            finally
+            {
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    try
+                    {
+                        platformView.Loaded -= OnLoaded;
+                        platformView.SizeChanged -= OnSizeChanged;
+                    }
+                    catch (Exception ex)
+                    {
+                        _loggingService.Error(ex, "Error detaching WinUI VideoView readiness handlers");
+                    }
+                });
             }
 #else
             await Task.Delay(50, cancellationToken);
@@ -2379,6 +2541,7 @@ namespace OnlineTelevizor.Views
                             videoView.IsVisible = false;
                         }
                         VideoStackLayout.IsVisible = false;
+                        UpdateVideoWindowVisibility(false);
 
                         return;
                     }
@@ -2426,6 +2589,7 @@ namespace OnlineTelevizor.Views
                         }
                         VideoStackLayout.IsVisible = false;
                         AudioPlayingImage.IsVisible = true;
+                        UpdateVideoWindowVisibility(false);
                     }
                     else
                     {
@@ -2437,6 +2601,8 @@ namespace OnlineTelevizor.Views
                             videoView.IsVisible = true;
                         }
                         VideoStackLayout.IsVisible = true;
+                        UpdateVideoWindowVisibility(true);
+                        UpdateVideoWindowPosition();
                     }
 
                     if (currentPlayer.IsPlaying &&
