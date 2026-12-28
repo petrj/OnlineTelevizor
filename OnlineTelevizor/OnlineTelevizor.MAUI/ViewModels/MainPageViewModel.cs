@@ -400,7 +400,6 @@ namespace OnlineTelevizor.ViewModels
             string optionPlayInFullscreen = "Spustit na celou obrazovku";
             string optionCast = "Odeslat ..";
             string optionStopCast = "Zastavit odesílání";
-            string optionDetail = "Zobrazit detail ..";
             string optionShareUrl = "Otevřít odkaz";
             string optionClosePreview = "Stop";
 
@@ -427,7 +426,6 @@ namespace OnlineTelevizor.ViewModels
 
             if (item != null)
             {
-                actions.Add(optionDetail);
                 actions.Add(optionShareUrl);
             }
 
@@ -536,10 +534,6 @@ namespace OnlineTelevizor.ViewModels
             else if (selectedvalue == optionPlayInPreview)
             {
                 AppMessenger.Send(BaseViewModel.MSG_PlayInPreview, this);
-            }
-            else if (selectedvalue == optionDetail)
-            {
-                AppMessenger.Send(BaseViewModel.MSG_ShowDetailMessage, this, this);
             }
             else if (selectedvalue == optionShareUrl)
             {

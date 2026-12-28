@@ -215,14 +215,6 @@ namespace OnlineTelevizor.Views
                 OnKeyDown(key, longPress);
             });
 
-            AppMessenger.Subscribe<MainPageViewModel>(this, BaseViewModel.MSG_ShowDetailMessage, (sender) =>
-            {
-                var detailPage = new ChannelDetailPage(_loggingService, _config, _dialogService, _viewModel.TVService);
-                detailPage.Channel = _viewModel.SelectedItemSafe;
-
-                Navigation.PushAsync(detailPage);
-            });
-
             AppMessenger.Subscribe<MainPageViewModel>(this, BaseViewModel.MSG_ShowRenderers, (sender) =>
             {
                 var item = _viewModel.SelectedItemSafe;
