@@ -70,6 +70,19 @@ namespace OnlineTelevizor.Views
 
             InitializeComponent();
 
+#if WINDOWS
+            NavigationPage.SetTitleIconImageSource(this, null);
+            NavigationPage.SetTitleView(this, new Image
+            {
+                Source = "smallicon.png",
+                HeightRequest = 32,
+                WidthRequest = 32,
+                Aspect = Aspect.AspectFit,
+                HorizontalOptions = LayoutOptions.Start,
+                VerticalOptions = LayoutOptions.Center
+            });
+#endif
+
             _dialogService = new DialogService(this);
 
             Core.Initialize();
