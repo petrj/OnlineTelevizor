@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>清除所有筛选</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>画质</value>
   </data>

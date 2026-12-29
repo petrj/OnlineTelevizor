@@ -1,187 +1,220 @@
 <!DOCTYPE html>
 <html lang="cs">
-  <head>
-    <title>Online Televizor</title>
-    <meta charset="utf-8">
-    <meta name="description" content="Online Televizor">
-    <meta name="keywords" content="OnlineTelevizor">
-    <meta name="author" content="Petr Janoušek">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <link rel="stylesheet" type="text/css" href="files/styles.css" />
-    <link rel="shortcut icon" href="files/Icon.png"/>
-  </head>
-  <body>
+<head>
+  <meta charset="utf-8" />
+  <title>Online Televizor</title>
+  <meta name="description" content="Online Televizor — aplikace pro sledování digitální TV a rádia na zařízeních s Androidem." />
+  <meta name="keywords" content="OnlineTelevizor, IPTV, SledovaniTV, Kuki, Free-TV, IPTV.org, Android TV" />
+  <meta name="author" content="Petr Janoušek" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="files/styles.css" />
+  <link rel="shortcut icon" href="files/Icon.png" />
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-185QLG2QRM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-185QLG2QRM');
+  </script>
+</head>
+<body>
 
-    <header>
-        
-        <a href="index2.html" class="language"> 
-             <img src="files/en.gif" alt="english" />
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="files/Icon.png" alt="Online Televizor" />
+        <span>Online Televizor</span>
+      </a>
+      <div class="nav-links">
+        <a href="#providers">Podporované IPTV</a>
+        <a href="#features">Funkce</a>
+        <a href="#screenshots">Ukázky</a>
+        <a href="#support">Podpora</a>
+        <a href="index2.html" class="lang-switch">
+          <img src="files/en.gif" alt="English" />
+          <span>EN</span>
         </a>
-         <div style="clear:both;"></div>
+      </div>
+    </div>
+  </nav>
 
-        
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-185QLG2QRM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-185QLG2QRM');
-</script>
-
-		<h1 style="text-align:center;font-size:40px;">Online Televizor</h1>
-
-		<a href="https://play.google.com/store/apps/details?id=net.petrjanousek.OnlineTelevizor">
-			<img src="files/Icon.png" alt="Icon" style="margin-left:auto;margin-right:auto;width:25%;display:block;"/>
-		</a>
-
-    </header>	
-
-	<div>Android aplikace pro příjem digitálního TV a rádia v mobilu nebo jiném zařízení s Androidem (tablet, TV).</div>
-		<br/>
-		<br/>
-			<div>
-				 <div class="wrapDiv">
-					Podporované IPTV
-					 <ul>
-						<li><a href="http://www.sledovanitv.cz">SledovaniTV</a></li>
-						<li><a href="http://www.kuki.cz">Kuki</a></li>
-					 </ul>						
-				 </div>
-			</div>
-		<br/>
-		<br/>
-		
-	<div style="margin-left:auto;margin-right:auto;width:50%;display:block;">
-	</div>		
-
-	<a href="https://play.google.com/store/apps/details?id=net.petrjanousek.OnlineTelevizor">
-		<img src="files/play.png" alt="Goolge Play" style="margin-left:auto;margin-right:auto;width:25%;display:block;"/>		
-	</a>
-	
-	<br/>
-	<br/>  
-
-<div class="stripe">
-
-    <div class="wrapDiv">
-        <div class="innerLeftFloatDiv">
-            <ul>
-		<li>Nejedná se o oficiální aplikaci IPTV <a href="http://www.sledovanitv.cz">SledovaniTV</a> nebo <a href="http://www.kuki.cz">Kuki</a></li>
-                <li>Pro sledování vysílání je nutné být uživatelem alespoň jedné z podporovaných IPTV!</li>
-            </ul>
-            
-            <ul>                
-                <li>podpora klávesnic a dálkových ovladačů připojených jako klávesnice (usb, bluetooth)</li>
-                <li>automatické spuštění vybraného kanálu po startu</li>
-                <li>možnost nastavení velikosti písma pro lepší čitelnost na tabletu nebo TV</li>
-                <li>pro přehrávání je možné použít externí aplikaci nainstalovanou v Android zařízení</li>
-                <li>pouze živé vysílání</li>
-                <li>možnost nahrávání streamu do souboru</li>
-                <li>možnost odeslat obraz do Chromecastu nebo kompatibilního zařízení</li>
-                <li>pro Android 5.1 a vyšší</li>
-                <li>armeabi-v7a, x86, x86_x64, arm64-v8a</li>
-                <li>podpora Android TV</li>                
-                <li>volba zvukové stopy</li>
-                <li>uživatelsky definovatelné oblíbené kanály</li>
-                <li>aplikaci lze vzdáleně ovládat pomocí aplikace <a href="https://play.google.com/store/apps/details?id=net.petrjanousek.RemoteTelevizor">Remote Televizor</a></li>
-            </ul>
-            
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Android · Tablet · Android TV</span>
+          <h1>Televize a rádio online, jednoduše a přehledně</h1>
+          <p class="hero-subtitle">
+            Aplikace pro příjem digitálního TV a rozhlasového vysílání v mobilu, tabletu nebo na Android TV
+            s podporou dálkových ovladačů, EPG, nahrávání i Chromecastu.
+          </p>
+          <div class="hero-actions">
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=net.petrjanousek.OnlineTelevizor">
+              <img src="files/play.png" alt="Stáhnout na Google Play" />
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/petrj/onlineTelevizor" target="_blank" rel="noopener">
+              Zdrojový kód na GitHubu
+            </a>
+          </div>
         </div>
+        <div class="hero-visual">
+          <div class="hero-icon-card">
+            <img src="files/Icon.png" alt="Ikona aplikace Online Televizor" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="providers">
+      <div class="container">
+        <div class="section-header">
+          <h2>Podporované TV zdroje</h2>
+          <p>Vyberte si placenou IPTV službu nebo veřejně dostupné M3U playlisty.</p>
+        </div>
+
+        <div class="providers-grid">
+          <a class="card" href="http://www.sledovanitv.cz" target="_blank" rel="noopener">
+            <span class="card-tag">IPTV + EPG</span>
+            <h3 class="card-title">SledovaniTV</h3>
+            <p>Kompletní podpora živého vysílání, EPG programu, volby kvality, titulků a zvukových stop.</p>
+          </a>
+          <a class="card" href="http://www.kuki.cz" target="_blank" rel="noopener">
+            <span class="card-tag">IPTV + EPG</span>
+            <h3 class="card-title">Kuki</h3>
+            <p>Přehrávání živých kanálů a rádií včetně programového průvodce EPG.</p>
+          </a>
+          <a class="card" href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener">
+            <span class="card-tag">M3U Playlist</span>
+            <h3 class="card-title">Free-TV</h3>
+            <p>Veřejně dostupné televizní kanály z celého světa bez nutnosti registrace.</p>
+          </a>
+          <a class="card" href="https://iptv-org.github.io/" target="_blank" rel="noopener">
+            <span class="card-tag">M3U Playlist</span>
+            <h3 class="card-title">IPTV.org</h3>
+            <p>Tisíce veřejných kanálů s možností filtrování podle skupin a vlastní URL playlistu.</p>
+          </a>
+        </div>
+
+        <div class="notice-box">
+          <ul>
+            <li>Nejedná se o oficiální aplikaci služeb <a href="http://www.sledovanitv.cz">SledovaniTV</a> ani <a href="http://www.kuki.cz">Kuki</a>.</li>
+            <li>Pro sledování SledovaniTV nebo Kuki je nutné mít aktivní uživatelský účet dané služby.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Hlavní funkce</h2>
+          <p>Navrženo pro pohodlné ovládání na dotykové obrazovce i televizoru.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item"><span class="feature-dot"></span><span>Podpora Android TV, klávesnic a dálkových ovladačů (USB, Bluetooth)</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Automatické spuštění vybraného kanálu ihned po startu</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Nastavitelná velikost písma pro lepší čitelnost na tabletu či TV</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Možnost přehrávání v externí aplikaci nainstalované v Androidu</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Nahrávání právě sledovaného živého streamu do souboru</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Odesílání obrazu do Chromecastu nebo kompatibilního zařízení</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Volba zvukové stopy, filtrování a vlastní oblíbené kanály</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Vzdálené ovládání pomocí aplikace <a href="https://play.google.com/store/apps/details?id=net.petrjanousek.RemoteTelevizor">Remote Televizor</a></span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Pro Android 5.1 a vyšší (armeabi-v7a, x86, x86_64, arm64-v8a)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <h2>Ukázky z aplikace</h2>
+          <p>Kliknutím na obrázek zobrazíte náhled v plné velikosti.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <a href="files/Screenshot.png" class="screenshot-card"><img src="files/Screenshot.png" alt="Ukázka 1" loading="lazy" /></a>
+          <a href="files/Screenshot2.png" class="screenshot-card"><img src="files/Screenshot2.png" alt="Ukázka 2" loading="lazy" /></a>
+          <a href="files/Screenshot3.png" class="screenshot-card"><img src="files/Screenshot3.png" alt="Ukázka 3" loading="lazy" /></a>
+          <a href="files/Screenshot4.png" class="screenshot-card"><img src="files/Screenshot4.png" alt="Ukázka 4" loading="lazy" /></a>
+          <a href="files/Screenshot5.png" class="screenshot-card"><img src="files/Screenshot5.png" alt="Ukázka 5" loading="lazy" /></a>
+          <a href="files/Screenshot6.png" class="screenshot-card"><img src="files/Screenshot6.png" alt="Ukázka 6" loading="lazy" /></a>
+          <a href="files/Screenshot7.png" class="screenshot-card"><img src="files/Screenshot7.png" alt="Ukázka 7" loading="lazy" /></a>
+          <a href="files/Screenshot8.png" class="screenshot-card"><img src="files/Screenshot8.png" alt="Ukázka 8" loading="lazy" /></a>
+          <a href="files/Screenshot9.png" class="screenshot-card"><img src="files/Screenshot9.png" alt="Ukázka 9" loading="lazy" /></a>
+          <a href="files/Screenshot10.png" class="screenshot-card"><img src="files/Screenshot10.png" alt="Ukázka 10" loading="lazy" /></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <h2>Podpořte další vývoj</h2>
+            <p>
+              Aplikace Online Televizor je vyvíjena ve volném čase jako nadšenecký projekt bez komerčního záměru.
+              Je poskytována zdarma a jejím cílem je nabídnout jednoduchý a pohodlný způsob sledování televizního vysílání online.
+            </p>
+            <p>
+              Pokud se vám aplikace líbí, můžete její vývoj a údržbu podpořit drobným darem. Děkuji za podporu! 🙏
+            </p>
+          </div>
+          <div class="qr-wrap">
+            <img src="files/qr.jpg" alt="QR kód pro dar 25 Kč" />
+            <span class="qr-caption">QR platba ve výši 25 Kč</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="privacy.html">Zásady ochrany soukromí</a>
+        <a href="https://github.com/petrj/onlineTelevizor" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <a href="mailto:petrjanousek.net@gmail.com">Petr Janoušek</a>
     </div>
-    <div style="clear:both;"></div>
-	  
-    <br/>
-    <br/>
-    
-    <a href="https://github.com/petrj/onlineTelevizor">github.com/petrj/OnlineTelevizor</a>
-  
-  <br/>
-	<br/>  
-    
-</div>    
-        
-    <div class="wrapDiv">
-        
-            <a href="files/Screenshot.png" class="screenshot">
-                    <img src="files/Screenshot.png" alt="Screenshot" />
-            </a>
-            
-            <a href="files/Screenshot2.png" class="screenshot">
-                    <img src="files/Screenshot2.png" alt="Screenshot" />
-            </a>
-            
-            <a href="files/Screenshot3.png" class="screenshot">
-                    <img src="files/Screenshot3.png" alt="Screenshot" />
-            </a>
-            
-            <a href="files/Screenshot4.png" class="screenshot">
-                    <img src="files/Screenshot4.png" alt="Screenshot" />
-            </a>
-            
-            <a href="files/Screenshot5.png" class="screenshot">
-                    <img src="files/Screenshot5.png" alt="Screenshot" />                
-            </a>             
-        
-    </div>
-    <div style="clear:both;"></div>
-    
-    <div class="wrapDiv">
-        
-            <a href="files/Screenshot6.png" class="screenshot">
-                    <img src="files/Screenshot6.png" alt="Screenshot" />
-            </a>
-            
-            <a href="files/Screenshot7.png" class="screenshot">
-                    <img src="files/Screenshot7.png" alt="Screenshot" />
-            </a>
-            
-            <a href="files/Screenshot8.png" class="screenshot">
-                    <img src="files/Screenshot8.png" alt="Screenshot" />
-            </a>
-            
-            <a href="files/Screenshot9.png" class="screenshot">
-                    <img src="files/Screenshot9.png" alt="Screenshot" />
-            </a>
-            
-            <a href="files/Screenshot10.png" class="screenshot">
-                    <img src="files/Screenshot10.png" alt="Screenshot" />                
-            </a>             
-        
-    </div>
-    <div style="clear:both;"></div>
+  </footer>
 
-	<div class="stripe">
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Zavřít">&times;</button>
+    <img src="" alt="Náhled" id="lightboxImg" />
+  </div>
 
-		<div class="wrapDiv">
+  <script>
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
 
-			<div class="text">
-				Aplikace Online Televizor je vyvíjena ve volném čase jako nadšenecký projekt bez komerčního záměru.<br/>
-				Je poskytována zdarma a jejím cílem je nabídnout uživatelům jednoduchý a pohodlný způsob sledování televizního vysílání online.<br/>
-				Pokud se vám aplikace líbí, můžete její vývoj podpořit drobným darem. Každý příspěvek pomáhá s dalším rozvojem a údržbou aplikace.<br/>
-				Děkuji za podporu! 🙏<br/>
-				Níže naleznete QR kód pro platbu ve výši 25 Kč:<br/>
-				<br/>
-				<br/>
-			</div>
-			<br/>
-			<br/>
-			<br/>
-		</div>
+      document.querySelectorAll('.screenshot-card').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          lightboxImg.src = link.getAttribute('href');
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden', 'false');
+        });
+      });
 
-		<img src="files/qr.jpg" alt="QR" style="margin-left:auto;margin-right:auto;width:25%;display:block;"/>
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+      }
 
-	</div>
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
 
-    <br/>
-    <br/>
-    
-    <footer>
-        <a href="mailto:petrjanousek.net@gmail.com" style="float:right;">Petr Janoušek</a>
-        <a href="privacy.html" style="float:left;">Zásady ochrany soukromí</a>
-        <div style="clear:both;"></div>
-    </footer> 
-	
-  </body>
+</body>
 </html>

@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>تمام فلٹرز صاف کریں</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>سب</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>کوالٹی</value>
   </data>

@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>مسح جميع الفلاتر</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>الكل</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>الجودة</value>
   </data>

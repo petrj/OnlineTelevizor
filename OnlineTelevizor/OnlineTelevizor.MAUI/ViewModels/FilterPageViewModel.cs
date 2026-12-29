@@ -5,6 +5,7 @@ using OnlineTelevizor.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Maui.Controls;
@@ -186,8 +187,8 @@ namespace OnlineTelevizor.ViewModels
                 FirstGroup.Count = 0;
                 FirstType.Count = 0;
 
-                var groupToItem = new Dictionary<string, GroupFilterItem>();
-                var typeToItem = new Dictionary<string, TypeFilterItem>();
+                var groupToItem = new Dictionary<string, GroupFilterItem>(StringComparer.OrdinalIgnoreCase);
+                var typeToItem = new Dictionary<string, TypeFilterItem>(StringComparer.OrdinalIgnoreCase);
 
                 var channels = await _service.GetChannels();
 
@@ -196,46 +197,59 @@ namespace OnlineTelevizor.ViewModels
                     FirstGroup.Count++;
                     FirstType.Count++;
 
-                    if (!groupToItem.ContainsKey(ch.Group))
+                    if (string.IsNullOrWhiteSpace(ch.Group))
                     {
-                        var g = new GroupFilterItem()
-                        {
-                            Name = ch.Group,
-                            Count = 1
-                        };
-
-                        groupToItem.Add(ch.Group,g);
-                    } else
-                    {
-                        groupToItem[ch.Group].Count++;
-                    }
-
-                    if (!typeToItem.ContainsKey(ch.Type))
-                    {
-                        var tp = new TypeFilterItem()
-                        {
-                            Name = ch.Type,
-                            Count = 1
-                        };
-
-                        typeToItem.Add(ch.Type, tp);
+                        AddOrIncrementGroup(groupToItem, string.Empty);
                     }
                     else
                     {
-                        typeToItem[ch.Type].Count++;
+                        var seenGroups = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                        foreach (var rawGroup in ch.Group.Split(';', StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            var grpName = rawGroup.Trim();
+                            if (!string.IsNullOrEmpty(grpName) && seenGroups.Add(grpName))
+                            {
+                                AddOrIncrementGroup(groupToItem, grpName);
+                            }
+                        }
+
+                        if (seenGroups.Count == 0)
+                        {
+                            AddOrIncrementGroup(groupToItem, string.Empty);
+                        }
+                    }
+
+                    var channelType = string.IsNullOrWhiteSpace(ch.Type) ? string.Empty : ch.Type.Trim();
+                    if (!typeToItem.TryGetValue(channelType, out var tp))
+                    {
+                        tp = new TypeFilterItem()
+                        {
+                            Name = channelType,
+                            Count = 1
+                        };
+
+                        typeToItem.Add(channelType, tp);
+                    }
+                    else
+                    {
+                        tp.Count++;
                     }
                 }
 
                 Groups.Add(FirstGroup);
-                foreach (var kvp in groupToItem)
-                    Groups.Add(kvp.Value);
+                foreach (var grp in groupToItem.Values
+                    .OrderBy(g => string.IsNullOrEmpty(g.Name) ? 1 : 0)
+                    .ThenBy(g => g.GUIName, StringComparer.OrdinalIgnoreCase))
+                {
+                    Groups.Add(grp);
+                }
 
                 // selecting available after create ALL Groups
-                if (!string.IsNullOrEmpty(selectedGroupConfig))
+                if (selectedGroupConfig != null)
                 {
                     foreach (var grp in Groups)
                     {
-                        if (grp.Name == selectedGroupConfig)
+                        if (string.Equals(grp.Name, selectedGroupConfig, StringComparison.OrdinalIgnoreCase))
                         {
                             SelectedGroupItem = grp;
                             break;
@@ -244,14 +258,14 @@ namespace OnlineTelevizor.ViewModels
                 }
 
                 Types.Add(FirstType);
-                foreach (var kvp in typeToItem)
-                    Types.Add(kvp.Value);
+                foreach (var tp in typeToItem.Values.OrderBy(t => t.GUIName, StringComparer.OrdinalIgnoreCase))
+                    Types.Add(tp);
 
-                if (!string.IsNullOrEmpty(selectedTypeConfig))
+                if (selectedTypeConfig != null)
                 {
                     foreach (var kvp in typeToItem)
                     {
-                        if (kvp.Key == selectedTypeConfig)
+                        if (string.Equals(kvp.Key, selectedTypeConfig, StringComparison.OrdinalIgnoreCase))
                         {
                             SelectedTypeItem = kvp.Value;
                             break;
@@ -275,6 +289,23 @@ namespace OnlineTelevizor.ViewModels
                     SelectedGroupItem = FirstGroup;
 
                 _semaphoreSlim.Release();
+            }
+        }
+
+        private static void AddOrIncrementGroup(Dictionary<string, GroupFilterItem> groupToItem, string groupName)
+        {
+            if (!groupToItem.TryGetValue(groupName, out var item))
+            {
+                item = new GroupFilterItem()
+                {
+                    Name = groupName,
+                    Count = 1
+                };
+                groupToItem.Add(groupName, item);
+            }
+            else
+            {
+                item.Count++;
             }
         }
     }

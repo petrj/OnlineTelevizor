@@ -106,6 +106,7 @@ namespace OnlineTelevizor.Resources.Strings
         public static string FilterName => GetString("FilterName");
         public static string FilterNamePlaceholder => GetString("FilterNamePlaceholder");
         public static string FilterClearAll => GetString("FilterClearAll");
+        public static string FilterAll => GetString("FilterAll");
         public static string QualitiesPageTitle => GetString("QualitiesPageTitle");
         public static string TimerPageTitle => GetString("TimerPageTitle");
         public static string TimerDisabled => GetString("TimerDisabled");

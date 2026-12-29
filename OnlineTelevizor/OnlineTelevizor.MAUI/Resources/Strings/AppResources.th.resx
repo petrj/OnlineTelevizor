@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>ล้างตัวกรองทั้งหมด</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>คุณภาพ</value>
   </data>

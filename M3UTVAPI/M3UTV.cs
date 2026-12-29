@@ -194,8 +194,8 @@ namespace M3UTVAPI
                 Name = name,
                 Url = streamUrl,
                 LogoUrl = string.IsNullOrEmpty(tvgLogo) ? null : tvgLogo,
-                Group = string.IsNullOrEmpty(groupTitle) ? null : groupTitle,
-                Type = isRadio ? "Radio" : "Video",
+                Group = string.IsNullOrEmpty(groupTitle) ? string.Empty : groupTitle,
+                Type = isRadio ? "radio" : "tv",
                 Locked = "none"
             };
         }

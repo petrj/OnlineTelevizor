@@ -62,6 +62,7 @@
                             SelectedItem="{Binding SelectedTypeItem, Mode=TwoWay}"
                             Style="{StaticResource CommonPickerTextStyle}"
                             ItemsSource="{Binding Types}"
+                            ItemDisplayBinding="{Binding GUIName}"
                             Title="{x:Static strings:AppResources.FilterTvRadio}"/>
                 </Grid>
 

@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>সব ফিল্টার মুছুন</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>সব</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>মান</value>
   </data>

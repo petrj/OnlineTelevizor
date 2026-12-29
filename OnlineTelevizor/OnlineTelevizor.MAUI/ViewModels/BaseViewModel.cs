@@ -52,6 +52,7 @@ namespace OnlineTelevizor.ViewModels
         public const string MSG_EnableDispatchKeyEvent = "EnableDispatchKeyEvent";
         public const string MSG_RequestSDCardPermissions = "RequestSDCardPermissions";
         public const string MSG_SDCardPermissionsGranted = "SDCardPermissionsGranted";
+        public const string MSG_RefreshGUI = "RefreshGUI";
 
         public IOnlineTelevizorConfiguration Config { get; set; }
 

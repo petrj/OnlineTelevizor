@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>Bütün filtrləri təmizlə</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>Hamısı</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>Keyfiyyət</value>
   </data>

@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>Limpar todos os filtros</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>Tudo</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>Qualidade</value>
   </data>

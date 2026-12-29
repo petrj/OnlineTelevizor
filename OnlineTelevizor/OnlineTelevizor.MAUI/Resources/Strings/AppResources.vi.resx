@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>Xóa tất cả bộ lọc</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>Chất lượng</value>
   </data>

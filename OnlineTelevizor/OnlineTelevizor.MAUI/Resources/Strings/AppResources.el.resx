@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>Καθαρισμός όλων των φίλτρων</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>Ποιότητα</value>
   </data>

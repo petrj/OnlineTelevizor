@@ -292,6 +292,9 @@
   <data name="FilterClearAll" xml:space="preserve">
     <value>すべてのフィルターをクリア</value>
   </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
   <data name="QualitiesPageTitle" xml:space="preserve">
     <value>画質</value>
   </data>

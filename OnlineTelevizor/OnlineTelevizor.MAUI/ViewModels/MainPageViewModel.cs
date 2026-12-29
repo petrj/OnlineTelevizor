@@ -43,6 +43,8 @@ namespace OnlineTelevizor.ViewModels
         private readonly object _selectedItemLock = new object();
         private bool _isPullRefreshing = false;
         private int _isRefreshingGuard = 0;
+        private TVAPIEnum _lastTVApi;
+        private bool _selectFirstChannelOnNextRefresh = false;
 
         public bool IsPullRefreshing
         {
@@ -116,6 +118,7 @@ namespace OnlineTelevizor.ViewModels
             _loggingService = loggingService;
             _dialogService = dialogService;
             Config = config;
+            _lastTVApi = config.TVApi;
 
             _recordingBackgroundWorker.DoWork += _recordingBackgroundWorker_DoWork;
 
@@ -1622,8 +1625,10 @@ namespace OnlineTelevizor.ViewModels
             string selectedChannelNumber = null;
             string firstVisibleChannelNumber = null;
             bool selectedChannelNumberVisible = false;
+            bool selectFirstChannel = _selectFirstChannelOnNextRefresh;
+            _selectFirstChannelOnNextRefresh = false;
 
-            if (!_firstRefresh)
+            if (!_firstRefresh && !selectFirstChannel)
                 DoNotScrollToChannel = true;
 
             bool semaphoreAcquired = false;
@@ -1666,12 +1671,12 @@ namespace OnlineTelevizor.ViewModels
 
                         if (Config.ChannelFilterGroup != "*" &&
                             Config.ChannelFilterGroup != null &&
-                            Config.ChannelFilterGroup != ch.Group)
+                            !ChannelMatchesGroupFilter(ch.Group, Config.ChannelFilterGroup))
                             continue;
 
                         if (Config.ChannelFilterType != "*" &&
                             Config.ChannelFilterType != null &&
-                            Config.ChannelFilterType != ch.Type)
+                            !string.Equals(Config.ChannelFilterType, ch.Type, StringComparison.OrdinalIgnoreCase))
                             continue;
 
                         if ((!String.IsNullOrEmpty(Config.ChannelFilterName)) &&
@@ -1761,7 +1766,19 @@ namespace OnlineTelevizor.ViewModels
                     OnPropertyChanged(nameof(SelectedChannelEPGTimeStart));
                     OnPropertyChanged(nameof(SelectedChannelEPGTimeFinish));
 
-                    if (selectedChannelNumber != null)
+                    if (selectFirstChannel)
+                    {
+                        DoNotScrollToChannel = false;
+                        if (firstVisibleChannelNumber != null)
+                        {
+                            await SelectChannelByNumber(firstVisibleChannelNumber);
+                        }
+                        else
+                        {
+                            SelectedItemSafe = null;
+                        }
+                    }
+                    else if (selectedChannelNumber != null)
                     {
                         if (selectedChannelNumberVisible)
                         {
@@ -1783,6 +1800,23 @@ namespace OnlineTelevizor.ViewModels
             }
 
             _loggingService.Info($"RefreshChannels finished");
+        }
+
+        private static bool ChannelMatchesGroupFilter(string channelGroup, string filterGroup)
+        {
+            if (string.IsNullOrWhiteSpace(filterGroup))
+                return string.IsNullOrWhiteSpace(channelGroup);
+
+            if (string.IsNullOrWhiteSpace(channelGroup))
+                return false;
+
+            foreach (var part in channelGroup.Split(';'))
+            {
+                if (string.Equals(part.Trim(), filterGroup, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+
+            return false;
         }
 
         private async Task<int> RefreshEPG()
@@ -1908,6 +1942,19 @@ namespace OnlineTelevizor.ViewModels
 
             try
             {
+                if (_lastTVApi != Config.TVApi)
+                {
+                    _lastTVApi = Config.TVApi;
+                    Config.ChannelFilterGroup = "*";
+                    Config.ChannelFilterType = "*";
+                    Config.ChannelFilterName = "";
+                    Config.ShowOnlyFavouriteChannels = false;
+                    Config.LastChannelNumber = null;
+                    SelectedItemSafe = null;
+                    _selectFirstChannelOnNextRefresh = true;
+                    NotifyToolBarChange();
+                }
+
                 await _service.ResetConnection();
             }
             finally
@@ -1917,6 +1964,8 @@ namespace OnlineTelevizor.ViewModels
                 _semaphoreSlim.Release();
 
                 NotifyFontSizeChange();
+
+                AppMessenger.Send(BaseViewModel.MSG_RefreshGUI, this);
             }
         }
 

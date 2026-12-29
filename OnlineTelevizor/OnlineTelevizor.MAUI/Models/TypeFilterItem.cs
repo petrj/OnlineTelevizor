@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using OnlineTelevizor.Resources.Strings;
 
 namespace OnlineTelevizor.Models
 {
@@ -14,7 +15,7 @@ namespace OnlineTelevizor.Models
 
                 switch (Name)
                 {
-                    case "*": res = "Vše"; break;
+                    case "*": res = AppResources.FilterAll; break;
                     case "tv": res = "Televizní kanály"; break;
                     case "radio": res = "Rádia"; break;
                 }
