@@ -1,5 +1,6 @@
 ﻿using LoggerService;
 using OnlineTelevizor.Models;
+using OnlineTelevizor.Resources.Strings;
 using OnlineTelevizor.Services;
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,8 @@ namespace OnlineTelevizor.ViewModels
         private bool _requestWriteToSDCardDisabled = false;
         private bool _showSledovaniPairedDevice = false;
         private TVService _service;
+        private List<LanguageOption> _languageOptions;
+        private LanguageOption _selectedLanguage;
 
         public Command StopStreamCommand { get; set; }
         public Command DeactivateSledovaniTVDeviceCommand { get; set; }
@@ -41,6 +44,11 @@ namespace OnlineTelevizor.ViewModels
             StopStreamCommand = new Command(async () => await StopStream());
             DeactivateSledovaniTVDeviceCommand = new Command(async () => await DeactivateSledovaniTVDevice());
             AboutCommand = new Command(async () => await About());
+
+            _languageOptions = LocalizationHelper.GetLanguageOptions();
+            var savedLang = config.AppLanguage ?? string.Empty;
+            _selectedLanguage = _languageOptions.Find(l => string.Equals(l.Code, savedLang, StringComparison.OrdinalIgnoreCase))
+                ?? _languageOptions[0];
         }
 
         public string AppVersion { get; set; } = String.Empty;
@@ -145,12 +153,12 @@ namespace OnlineTelevizor.ViewModels
 
             var first = new ChannelItem()
             {
-                Name = "Nespouštět žádný kanál",
+                Name = AppResources.SettingsAutoPlayNone,
                 ChannelNumber = "-1"
             };
             var second = new ChannelItem()
             {
-                Name = "Posledně vybraný kanál",
+                Name = AppResources.SettingsAutoPlayLast,
                 ChannelNumber = "0"
             };
 
@@ -192,7 +200,7 @@ namespace OnlineTelevizor.ViewModels
 
         protected async Task DeactivateSledovaniTVDevice()
         {
-            if (await _dialogService.Confirm("Opravdu si přejete deaktivovat toto zařízení? Zařízení se při příštím přihlášení aktivuje jako nové zařízení."))
+            if (await _dialogService.Confirm(AppResources.ConfirmDeactivateDevice))
             {
                 SledovaniTVDeviceID = string.Empty;
                 SledovaniTVDevicePassword = string.Empty;
@@ -282,6 +290,49 @@ namespace OnlineTelevizor.ViewModels
                 return Config.TVApi == TVAPIEnum.O2TV;
             }
         }
+
+        public List<LanguageOption> LanguageOptions => _languageOptions;
+
+        public LanguageOption SelectedLanguage
+        {
+            get => _selectedLanguage;
+            set
+            {
+                if (value == null || _selectedLanguage == value)
+                    return;
+
+                _selectedLanguage = value;
+                var newCode = value.Code ?? string.Empty;
+                var previousCode = Config.AppLanguage ?? string.Empty;
+
+                OnPropertyChanged(nameof(SelectedLanguage));
+
+                if (!string.Equals(newCode, previousCode, StringComparison.OrdinalIgnoreCase))
+                {
+                    Config.AppLanguage = newCode;
+                    LocalizationHelper.ApplyLanguage(newCode);
+                    _ = PromptRestartForLanguageChangeAsync();
+                }
+            }
+        }
+
+        private async Task PromptRestartForLanguageChangeAsync()
+        {
+            if (await _dialogService.Confirm(AppResources.ConfirmRestartAfterSettings))
+            {
+                AppMessenger.Send(BaseViewModel.MSG_StopPlayInternalNotificationAndQuit, this);
+            }
+        }
+
+        public List<string> FontSizeOptions => new List<string>
+        {
+            AppResources.FontSizeNormal,
+            AppResources.FontSizeIncreased,
+            AppResources.FontSizeLarge,
+            AppResources.FontSizeLargePlus,
+            AppResources.FontSizeHuge,
+            AppResources.FontSizeHugePlus
+        };
 
         public int AppFontSizeIndex
         {

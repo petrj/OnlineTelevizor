@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Online Televizor</value>
+  </data>
+  <data name="CommonOK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>Có</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>Không</value>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="CommonCancelAction" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="CommonStop" xml:space="preserve">
+    <value>Dừng</value>
+  </data>
+  <data name="CommonQuit" xml:space="preserve">
+    <value>Thoát</value>
+  </data>
+  <data name="DialogConfirmTitle" xml:space="preserve">
+    <value>Xác nhận</value>
+  </data>
+  <data name="DialogInfoTitle" xml:space="preserve">
+    <value>Thông tin</value>
+  </data>
+  <data name="DialogSelectTitle" xml:space="preserve">
+    <value>Lựa chọn</value>
+  </data>
+  <data name="ToolbarHelp" xml:space="preserve">
+    <value>Trợ giúp</value>
+  </data>
+  <data name="ToolbarFilter" xml:space="preserve">
+    <value>Bộ lọc</value>
+  </data>
+  <data name="ToolbarQuality" xml:space="preserve">
+    <value>Chất lượng</value>
+  </data>
+  <data name="ToolbarMenu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="MenuPlay" xml:space="preserve">
+    <value>Phát</value>
+  </data>
+  <data name="MenuPlayInPreview" xml:space="preserve">
+    <value>Phát trong xem trước</value>
+  </data>
+  <data name="MenuPlayInFullscreen" xml:space="preserve">
+    <value>Phát toàn màn hình</value>
+  </data>
+  <data name="MenuCast" xml:space="preserve">
+    <value>Truyền tới ..</value>
+  </data>
+  <data name="MenuStopCast" xml:space="preserve">
+    <value>Dừng truyền</value>
+  </data>
+  <data name="MenuOpenLink" xml:space="preserve">
+    <value>Mở liên kết</value>
+  </data>
+  <data name="MenuChangeAudioTrack" xml:space="preserve">
+    <value>Đổi kênh âm thanh</value>
+  </data>
+  <data name="MenuSubtitles" xml:space="preserve">
+    <value>Phụ đề</value>
+  </data>
+  <data name="MenuAddToFav" xml:space="preserve">
+    <value>Thêm vào yêu thích</value>
+  </data>
+  <data name="MenuRemoveFromFav" xml:space="preserve">
+    <value>Xóa khỏi yêu thích</value>
+  </data>
+  <data name="MenuRecordToFile" xml:space="preserve">
+    <value>Ghi ra tệp ..</value>
+  </data>
+  <data name="MenuStopRecord" xml:space="preserve">
+    <value>Dừng ghi</value>
+  </data>
+  <data name="MenuSetTimer" xml:space="preserve">
+    <value>Đặt hẹn giờ tắt ..</value>
+  </data>
+  <data name="MenuCancelTimer" xml:space="preserve">
+    <value>Hủy hẹn giờ tắt ..</value>
+  </data>
+  <data name="MenuExitApp" xml:space="preserve">
+    <value>Thoát ứng dụng</value>
+  </data>
+  <data name="ConfirmCancelTimer" xml:space="preserve">
+    <value>Hủy hẹn giờ tắt?</value>
+  </data>
+  <data name="ConfirmExitApp" xml:space="preserve">
+    <value>Thoát ứng dụng?</value>
+  </data>
+  <data name="ErrorInsufficientSpace" xml:space="preserve">
+    <value>Không đủ dung lượng trống</value>
+  </data>
+  <data name="SelectAudioTrackTitle" xml:space="preserve">
+    <value>Chọn kênh âm thanh</value>
+  </data>
+  <data name="ToastAddedToFav" xml:space="preserve">
+    <value>{0} - đã thêm vào yêu thích</value>
+  </data>
+  <data name="ToastRemovedFromFav" xml:space="preserve">
+    <value>{0} - đã xóa khỏi yêu thích</value>
+  </data>
+  <data name="RecordRequires1GB" xml:space="preserve">
+    <value>Không thể ghi, cần ít nhất 1 GB dung lượng trống</value>
+  </data>
+  <data name="RecordSaveFolder" xml:space="preserve">
+    <value>Tệp sẽ được lưu vào thư mục {0}</value>
+  </data>
+  <data name="RecordBackgroundWarning" xml:space="preserve">
+    <value>Cảnh báo: phát nền đang bị tắt trong cài đặt, quá trình phát sẽ dừng khi rời khỏi ứng dụng!</value>
+  </data>
+  <data name="RecordStartConfirm" xml:space="preserve">
+    <value>Bắt đầu ghi kênh {0}?</value>
+  </data>
+  <data name="ToastRecordStarted" xml:space="preserve">
+    <value>Đã bắt đầu ghi</value>
+  </data>
+  <data name="ToastRecordStopped" xml:space="preserve">
+    <value>Đã dừng ghi</value>
+  </data>
+  <data name="StatusUpdatingChannels" xml:space="preserve">
+    <value>Đang cập nhật kênh...</value>
+  </data>
+  <data name="StatusIPTVUnavailable" xml:space="preserve">
+    <value>IPTV không khả dụng</value>
+  </data>
+  <data name="StatusConnectionError" xml:space="preserve">
+    <value>Lỗi kết nối</value>
+  </data>
+  <data name="StatusEmptyCredentials" xml:space="preserve">
+    <value>Chưa điền thông tin đăng nhập</value>
+  </data>
+  <data name="StatusLoginError" xml:space="preserve">
+    <value>Lỗi đăng nhập IPTV</value>
+  </data>
+  <data name="StatusUserLoggedIn" xml:space="preserve">
+    <value>Người dùng đã đăng nhập</value>
+  </data>
+  <data name="StatusInvalidCredentials" xml:space="preserve">
+    <value>Thông tin đăng nhập không hợp lệ</value>
+  </data>
+  <data name="StatusBadPin" xml:space="preserve">
+    <value>Mã PIN không hợp lệ</value>
+  </data>
+  <data name="StatusNoChannels" xml:space="preserve">
+    <value>{0}Không có kênh nào khả dụng</value>
+  </data>
+  <data name="StatusFilteredChannels" xml:space="preserve">
+    <value>{0}Đang hiển thị {1} trên {2} kênh</value>
+  </data>
+  <data name="StatusLoaded1Channel" xml:space="preserve">
+    <value>{0}Đã tải 1 kênh</value>
+  </data>
+  <data name="StatusLoadedFewChannels" xml:space="preserve">
+    <value>{0}Đã tải {1} kênh</value>
+  </data>
+  <data name="StatusLoadedManyChannels" xml:space="preserve">
+    <value>{0}Đã tải {1} kênh</value>
+  </data>
+  <data name="EmptyCredentialsTitle" xml:space="preserve">
+    <value>Chưa điền thông tin đăng nhập</value>
+  </data>
+  <data name="EmptyCredentialsMessage" xml:space="preserve">
+    <value>Để xem TV trực tiếp, bạn phải là người dùng SledovaniTV hoặc Kuki và điền thông tin đăng nhập trong cài đặt.</value>
+  </data>
+  <data name="GoToSettings" xml:space="preserve">
+    <value>Đi tới cài đặt</value>
+  </data>
+  <data name="ToastRemoteStarted" xml:space="preserve">
+    <value>Đã bật điều khiển từ xa</value>
+  </data>
+  <data name="ToastNoAudioTrack" xml:space="preserve">
+    <value>Không tìm thấy kênh âm thanh</value>
+  </data>
+  <data name="ToastAudioTrackSelected" xml:space="preserve">
+    <value>Đã chọn kênh âm thanh: {0}</value>
+  </data>
+  <data name="ToastPressAgainToExit" xml:space="preserve">
+    <value>Nhấn lần nữa để thoát</value>
+  </data>
+  <data name="ShareLinkTitle" xml:space="preserve">
+    <value>Chia sẻ liên kết</value>
+  </data>
+  <data name="CastPageTitle" xml:space="preserve">
+    <value>Truyền tới thiết bị</value>
+  </data>
+  <data name="CastAvailableDevices" xml:space="preserve">
+    <value>Thiết bị khả dụng:</value>
+  </data>
+  <data name="CastSearchingDevices" xml:space="preserve">
+    <value>Đang tìm kiếm thiết bị khả dụng ...</value>
+  </data>
+  <data name="ToastCastStopped" xml:space="preserve">
+    <value>Đã dừng truyền</value>
+  </data>
+  <data name="ConfirmCastToDevice" xml:space="preserve">
+    <value>Truyền {0} tới thiết bị &quot;{1}&quot;?</value>
+  </data>
+  <data name="ToastCastStarted" xml:space="preserve">
+    <value>Đã bắt đầu truyền {0} tới thiết bị &quot;{1}&quot;</value>
+  </data>
+  <data name="FilterPageTitle" xml:space="preserve">
+    <value>Bộ lọc</value>
+  </data>
+  <data name="FilterOnlyFavorites" xml:space="preserve">
+    <value>Chỉ mục yêu thích</value>
+  </data>
+  <data name="FilterTvRadio" xml:space="preserve">
+    <value>TV/Radio</value>
+  </data>
+  <data name="FilterGroup" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="FilterName" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="FilterNamePlaceholder" xml:space="preserve">
+    <value>Nhập tên kênh hoặc một phần tên</value>
+  </data>
+  <data name="FilterClearAll" xml:space="preserve">
+    <value>Xóa tất cả bộ lọc</value>
+  </data>
+  <data name="QualitiesPageTitle" xml:space="preserve">
+    <value>Chất lượng</value>
+  </data>
+  <data name="TimerPageTitle" xml:space="preserve">
+    <value>Hẹn giờ</value>
+  </data>
+  <data name="TimerDisabled" xml:space="preserve">
+    <value>Đã tắt hẹn giờ</value>
+  </data>
+  <data name="TimerShutdownInMinutes" xml:space="preserve">
+    <value>Tắt sau {0} phút</value>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="SettingsActiveIPTV" xml:space="preserve">
+    <value>IPTV đang hoạt động</value>
+  </data>
+  <data name="SettingsSledovaniTVCredentials" xml:space="preserve">
+    <value>Thông tin đăng nhập SledovaniTV</value>
+  </data>
+  <data name="SettingsUsernameEmail" xml:space="preserve">
+    <value>Tên người dùng (email)</value>
+  </data>
+  <data name="SettingsUsernamePlaceholder" xml:space="preserve">
+    <value>Nhập tên người dùng</value>
+  </data>
+  <data name="SettingsPassword" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="SettingsPasswordPlaceholder" xml:space="preserve">
+    <value>Nhập mật khẩu</value>
+  </data>
+  <data name="SettingsShowAdultChannels" xml:space="preserve">
+    <value>Hiển thị kênh người lớn</value>
+  </data>
+  <data name="SettingsParentalPIN" xml:space="preserve">
+    <value>Khóa phụ huynh (PIN)</value>
+  </data>
+  <data name="SettingsParentalPINPlaceholder" xml:space="preserve">
+    <value>Nhập mã PIN</value>
+  </data>
+  <data name="SettingsShowPairedDevice" xml:space="preserve">
+    <value>Hiển thị thông tin thiết bị đã ghép nối</value>
+  </data>
+  <data name="SettingsDeviceId" xml:space="preserve">
+    <value>ID thiết bị</value>
+  </data>
+  <data name="SettingsDeviceIdPlaceholder" xml:space="preserve">
+    <value>ID thiết bị</value>
+  </data>
+  <data name="SettingsDevicePasswordPlaceholder" xml:space="preserve">
+    <value>Mật khẩu thiết bị</value>
+  </data>
+  <data name="SettingsDeviceIdNote" xml:space="preserve">
+    <value>Có thể tìm thấy ID và mật khẩu thiết bị trong cookie của trình duyệt web.</value>
+  </data>
+  <data name="SettingsDeactivateDevice" xml:space="preserve">
+    <value>Hủy kích hoạt thiết bị</value>
+  </data>
+  <data name="SettingsFreeTVNote" xml:space="preserve">
+    <value>Free-TV tải danh sách kênh truyền hình miễn phí công khai từ dự án Free-TV/IPTV.</value>
+  </data>
+  <data name="SettingsIPTVOrgHeader" xml:space="preserve">
+    <value>Cài đặt iptv-org</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlLabel" xml:space="preserve">
+    <value>URL danh sách phát (M3U)</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlNote" xml:space="preserve">
+    <value>Để trống cho danh sách phát toàn cầu mặc định (https://iptv-org.github.io/iptv/index.m3u) hoặc nhập URL quốc gia/danh mục (ví dụ https://iptv-org.github.io/iptv/countries/cz.m3u).</value>
+  </data>
+  <data name="SettingsKukiCredentials" xml:space="preserve">
+    <value>Thông tin đăng nhập KUKI</value>
+  </data>
+  <data name="SettingsKukiSN" xml:space="preserve">
+    <value>S/N thiết bị</value>
+  </data>
+  <data name="SettingsKukiSNPlaceholder" xml:space="preserve">
+    <value>Nhập S/N thiết bị di động</value>
+  </data>
+  <data name="SettingsKukiSNNote" xml:space="preserve">
+    <value>Có thể tìm thấy S/N trong cài đặt ứng dụng Kuki hoặc trong cookie trình duyệt. Ví dụ: kuki2.0_BWACfndNJcJ6fF8Eb0IYbT8v8QRqaLjoY3x1GI1MLJlWWyl4s7UrKSjg</value>
+  </data>
+  <data name="SettingsO2TVCredentials" xml:space="preserve">
+    <value>Thông tin đăng nhập O2 TV</value>
+  </data>
+  <data name="SettingsAutoPlay" xml:space="preserve">
+    <value>Tự động phát khi khởi động</value>
+  </data>
+  <data name="SettingsAutoPlayTitle" xml:space="preserve">
+    <value>Kênh khi khởi động</value>
+  </data>
+  <data name="SettingsAutoPlayNone" xml:space="preserve">
+    <value>Không phát kênh nào</value>
+  </data>
+  <data name="SettingsAutoPlayLast" xml:space="preserve">
+    <value>Kênh được chọn gần nhất</value>
+  </data>
+  <data name="SettingsFontSize" xml:space="preserve">
+    <value>Cỡ chữ</value>
+  </data>
+  <data name="FontSizeNormal" xml:space="preserve">
+    <value>Bình thường</value>
+  </data>
+  <data name="FontSizeIncreased" xml:space="preserve">
+    <value>Lớn hơn</value>
+  </data>
+  <data name="FontSizeLarge" xml:space="preserve">
+    <value>Lớn</value>
+  </data>
+  <data name="FontSizeLargePlus" xml:space="preserve">
+    <value>Lớn +</value>
+  </data>
+  <data name="FontSizeHuge" xml:space="preserve">
+    <value>Rất lớn</value>
+  </data>
+  <data name="FontSizeHugePlus" xml:space="preserve">
+    <value>Rất lớn +</value>
+  </data>
+  <data name="SettingsFullscreen" xml:space="preserve">
+    <value>Toàn màn hình</value>
+  </data>
+  <data name="SettingsInternalPlayer" xml:space="preserve">
+    <value>Trình phát tích hợp</value>
+  </data>
+  <data name="SettingsPlayOnBackground" xml:space="preserve">
+    <value>Chạy nền</value>
+  </data>
+  <data name="SettingsRecordFolder" xml:space="preserve">
+    <value>Thư mục ghi:</value>
+  </data>
+  <data name="SettingsWriteToSDCard" xml:space="preserve">
+    <value>Ghi vào thẻ SD</value>
+  </data>
+  <data name="SettingsAllowRemoteAccess" xml:space="preserve">
+    <value>Cho phép điều khiển từ xa</value>
+  </data>
+  <data name="SettingsIP" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="SettingsPort" xml:space="preserve">
+    <value>Cổng</value>
+  </data>
+  <data name="SettingsSecurityKey" xml:space="preserve">
+    <value>Khóa bảo mật</value>
+  </data>
+  <data name="SettingsRemoteAppHint" xml:space="preserve">
+    <value>Để điều khiển từ xa, hãy sử dụng ứng dụng</value>
+  </data>
+  <data name="ConfirmDeactivateDevice" xml:space="preserve">
+    <value>Bạn có chắc chắn muốn hủy kích hoạt thiết bị này không? Thiết bị sẽ được kích hoạt lại như thiết bị mới ở lần đăng nhập tiếp theo.</value>
+  </data>
+  <data name="ConfirmBatteryOptimization" xml:space="preserve">
+    <value>Khi chạy nền, hãy đảm bảo ứng dụng không bị tắt bởi tối ưu hóa pin. Đi tới cài đặt?</value>
+  </data>
+  <data name="ConfirmRestartAfterSettings" xml:space="preserve">
+    <value>Thay đổi cài đặt sẽ có hiệu lực đầy đủ sau khi khởi động lại. Thoát ứng dụng?</value>
+  </data>
+  <data name="ErrorPortRequired" xml:space="preserve">
+    <value>Phải điền cổng</value>
+  </data>
+  <data name="ErrorInvalidPort" xml:space="preserve">
+    <value>Số cổng không hợp lệ</value>
+  </data>
+  <data name="ErrorIPEmpty" xml:space="preserve">
+    <value>Địa chỉ IP không được để trống</value>
+  </data>
+  <data name="WarningPairedCredentials" xml:space="preserve">
+    <value>Chỉ chỉnh sửa thông tin thiết bị đã ghép nối nếu bạn biết rõ mình đang làm gì. Thay đổi có thể làm hủy kích hoạt thiết bị!</value>
+  </data>
+  <data name="HelpPageTitle" xml:space="preserve">
+    <value>Trợ giúp</value>
+  </data>
+  <data name="HelpGesturesHeader" xml:space="preserve">
+    <value>Cử chỉ phát lại</value>
+  </data>
+  <data name="HelpGesturesNote" xml:space="preserve">
+    <value>- cử chỉ sử dụng trên video hoặc xem trước video</value>
+  </data>
+  <data name="HelpSingleTap" xml:space="preserve">
+    <value>Chạm một lần</value>
+  </data>
+  <data name="HelpSingleTapDesc" xml:space="preserve">
+    <value>Hiển thị tên chương trình đang phát</value>
+  </data>
+  <data name="HelpNextTap" xml:space="preserve">
+    <value>Chạm tiếp theo</value>
+  </data>
+  <data name="HelpNextTapDesc" xml:space="preserve">
+    <value>Hiển thị tên chương trình tiếp theo</value>
+  </data>
+  <data name="HelpLongPress" xml:space="preserve">
+    <value>Nhấn giữ</value>
+  </data>
+  <data name="HelpLongPressDesc" xml:space="preserve">
+    <value>Hiển thị menu</value>
+  </data>
+  <data name="HelpDoubleTap" xml:space="preserve">
+    <value>Chạm đúp</value>
+  </data>
+  <data name="HelpDoubleTapDesc" xml:space="preserve">
+    <value>Chuyển đổi giữa xem trước và toàn màn hình</value>
+  </data>
+  <data name="HelpSwipeRight" xml:space="preserve">
+    <value>Vuốt sang phải</value>
+  </data>
+  <data name="HelpSwipeRightDesc1" xml:space="preserve">
+    <value>Toàn màn hình - video sang xem trước</value>
+  </data>
+  <data name="HelpSwipeRightDesc2" xml:space="preserve">
+    <value>Xem trước - Dừng</value>
+  </data>
+  <data name="HelpSwipeLeft" xml:space="preserve">
+    <value>Vuốt sang trái</value>
+  </data>
+  <data name="HelpSwipeUp" xml:space="preserve">
+    <value>Vuốt lên</value>
+  </data>
+  <data name="HelpSwipeUpDesc" xml:space="preserve">
+    <value>Kênh trước</value>
+  </data>
+  <data name="HelpSwipeDown" xml:space="preserve">
+    <value>Vuốt xuống</value>
+  </data>
+  <data name="HelpSwipeDownDesc" xml:space="preserve">
+    <value>Kênh tiếp theo</value>
+  </data>
+  <data name="HelpKeysHeader" xml:space="preserve">
+    <value>Phím bấm</value>
+  </data>
+  <data name="HelpKeysNav" xml:space="preserve">
+    <value>Đổi kênh đã chọn, điều hướng ứng dụng</value>
+  </data>
+  <data name="HelpKeysNavDesc1" xml:space="preserve">
+    <value>Down/Up, R1/L1, W/S, NumPad2/NumPad8</value>
+  </data>
+  <data name="HelpKeysNavDesc2" xml:space="preserve">
+    <value>Left/Right, A/D, B/F, NumPad4/NumPad6, Brackets, F2/F3, ⏮ ⏭</value>
+  </data>
+  <data name="HelpKeysJump10" xml:space="preserve">
+    <value>Kênh tiếp theo/trước (10 vị trí)</value>
+  </data>
+  <data name="HelpKeysJump10Desc" xml:space="preserve">
+    <value>PageUp/PageDown, ⏪ ⏩</value>
+  </data>
+  <data name="HelpKeysFirstLast" xml:space="preserve">
+    <value>Kênh đầu/cuối</value>
+  </data>
+  <data name="HelpKeysFirstLastDesc" xml:space="preserve">
+    <value>Home/End</value>
+  </data>
+  <data name="HelpKeysPlay" xml:space="preserve">
+    <value>Phát kênh đã chọn</value>
+  </data>
+  <data name="HelpKeysPlayDesc" xml:space="preserve">
+    <value>OK, Enter, Space, Media Play, R2, NumPad5, Start, F6, Caps lock, Comma, Semicolon, Tilde</value>
+  </data>
+  <data name="HelpKeysMenu" xml:space="preserve">
+    <value>Hiển thị menu</value>
+  </data>
+  <data name="HelpKeysMenuDesc1" xml:space="preserve">
+    <value>Long press OK/Enter/Space/Media Play/R2/NumPad5/Start/F6/Caps lock/Comma/Semicolon/Tilde</value>
+  </data>
+  <data name="HelpKeysMenuDesc2" xml:space="preserve">
+    <value>Guide, Info, L2, I, G, F1,F8, Menu, Tab, NumPad+, Equals, Slash, Insert</value>
+  </data>
+  <data name="HelpKeysNumber" xml:space="preserve">
+    <value>Phát kênh theo số</value>
+  </data>
+  <data name="HelpKeysStop" xml:space="preserve">
+    <value>Dừng/quay lại</value>
+  </data>
+  <data name="HelpKeysStopDesc" xml:space="preserve">
+    <value>F4,F7, Escape, Back, Media Pause/Stop/Close, NumPad-, Delete, button X/Select, Left alt, Period, Apostrophe</value>
+  </data>
+  <data name="HelpKeysRefresh" xml:space="preserve">
+    <value>Làm mới các kênh đã tải</value>
+  </data>
+  <data name="HelpKeysRefreshDesc" xml:space="preserve">
+    <value>F5, F10, NumPad0, Green button</value>
+  </data>
+  <data name="HelpKeysProgramInfo" xml:space="preserve">
+    <value>Hiển thị tên chương trình hiện tại hoặc tiếp theo khi đang phát</value>
+  </data>
+  <data name="HelpKeysPrevChannel" xml:space="preserve">
+    <value>Phát kênh trước khi đang phát</value>
+  </data>
+  <data name="HelpKeysPrevChannelDesc" xml:space="preserve">
+    <value>Trái</value>
+  </data>
+  <data name="HelpKeysRecord" xml:space="preserve">
+    <value>Bắt đầu/dừng ghi</value>
+  </data>
+  <data name="HelpKeysRecordDesc" xml:space="preserve">
+    <value>Red button, F9, R, Record</value>
+  </data>
+  <data name="HelpKeysAudio" xml:space="preserve">
+    <value>Đổi kênh âm thanh</value>
+  </data>
+  <data name="HelpKeysAudioDesc" xml:space="preserve">
+    <value>Blue button, F12, K, Left shift</value>
+  </data>
+  <data name="HelpKeysFav" xml:space="preserve">
+    <value>Thêm/xóa khỏi yêu thích</value>
+  </data>
+  <data name="HelpKeysFavDesc" xml:space="preserve">
+    <value>Yellow button, F11, L</value>
+  </data>
+  <data name="ToastConfigLoaded" xml:space="preserve">
+    <value>Đã tải cấu hình từ tệp</value>
+  </data>
+  <data name="NotificationRecording" xml:space="preserve">
+    <value>Đang ghi</value>
+  </data>
+  <data name="ToastSDPermissionDenied" xml:space="preserve">
+    <value>Quyền ghi vào thẻ SD đã bị từ chối.</value>
+  </data>
+  <data name="NotificationStopRecording" xml:space="preserve">
+    <value>Dừng ghi</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Mặc định hệ thống</value>
+  </data>
+</root>

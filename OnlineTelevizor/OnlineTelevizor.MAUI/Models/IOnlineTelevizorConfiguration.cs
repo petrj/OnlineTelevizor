@@ -74,5 +74,6 @@ namespace OnlineTelevizor.Models
         long UsableSpace { get; }
 
         string IPTVOrgPlaylistUrl { get; set; }
+        string AppLanguage { get; set; }
     }
 }

@@ -2,6 +2,7 @@
 using LoggerService;
 using OnlineTelevizor.Messages;
 using OnlineTelevizor.Models;
+using OnlineTelevizor.Resources.Strings;
 using OnlineTelevizor.Services;
 using OnlineTelevizor.ViewModels;
 using System;
@@ -165,7 +166,7 @@ namespace OnlineTelevizor.Views
             if (!_remoteDevicesConnected.Contains(senderFriendlyName))
             {
                 _remoteDevicesConnected.Add(senderFriendlyName);
-                var msg = "Zahájeno vzdálené ovládání";
+                var msg = AppResources.ToastRemoteStarted;
                 if (!string.IsNullOrEmpty(senderFriendlyName))
                 {
                     msg += $" ({senderFriendlyName})";
@@ -1080,7 +1081,7 @@ namespace OnlineTelevizor.Views
 
             if (tracks == null || tracks.Count == 0)
             {
-                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, $"Nenalezena žádná zvuková stopa", this);
+                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, AppResources.ToastNoAudioTrack, this);
                 return;
             }
 
@@ -1141,7 +1142,7 @@ namespace OnlineTelevizor.Views
 
             if (string.IsNullOrEmpty(selectedName)) selectedName = $"# {selectedId}";
 
-            AppMessenger.Send(BaseViewModel.MSG_ToastMessage, $"Zvolena zvuková stopa {selectedName}", this);
+            AppMessenger.Send(BaseViewModel.MSG_ToastMessage, string.Format(AppResources.ToastAudioTrackSelected, selectedName), this);
 
             _loggingService.Info($"Selected stream: {selectedName}");
         }
@@ -2520,7 +2521,7 @@ namespace OnlineTelevizor.Views
                     AppMessenger.Send(BaseViewModel.MSG_StopPlayInternalNotificationAndQuit, this);
                 }
 
-                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, $"Stiskněte ještě jednou pro ukončení", this);
+                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, AppResources.ToastPressAgainToExit, this);
                 _lastBackPressedTime = DateTime.Now;
             } else
             {

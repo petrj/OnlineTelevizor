@@ -19,6 +19,7 @@ using Microsoft.Maui.ApplicationModel;
 using Microsoft.Maui.Devices;
 using OnlineTelevizor.Models;
 using OnlineTelevizor.Platforms.Android;
+using OnlineTelevizor.Resources.Strings;
 using OnlineTelevizor.Services;
 using OnlineTelevizor.ViewModels;
 using OnlineTelevizor.Views;
@@ -75,7 +76,7 @@ namespace OnlineTelevizor
                     var loaded = _cfg.TryLoadConfiguration();
                     if (loaded == true)
                     {
-                        ShowToastMessage("Konfigurace byla načtena ze souboru");
+                        ShowToastMessage(AppResources.ToastConfigLoaded);
                     }
                 }
             }
@@ -379,7 +380,7 @@ namespace OnlineTelevizor
                 _loggingService.Info("ShowRecordNotification");
 
                 string subTitle = channel.CurrentEPGItem?.Title ?? string.Empty;
-                string detail = "Probíhá nahrávání";
+                string detail = AppResources.NotificationRecording;
 
                 _notificationHelper.ShowRecordNotification(2, channel.Name, subTitle, detail);
             }
@@ -481,7 +482,7 @@ namespace OnlineTelevizor
                 }
                 else
                 {
-                    ShowToastMessage("Oprávnění pro zápis na SD kartu bylo odmítnuto.");
+                    ShowToastMessage(AppResources.ToastSDPermissionDenied);
                 }
             }
         }

@@ -11,9 +11,9 @@ namespace OnlineTelevizor.Services
     {
         Page DialogPage { get; set; }
 
-        Task<bool> Confirm(string message, string title = "Potvrzení");
-        Task Information(string message, string title = "Informace");
-        Task ConfirmSingleButton(string message, string title = "Potvrzení", string btnOK = "OK");
-        Task<string> Select(List<string> options, string title = "Výběr", string cancel = "Zpět");
+        Task<bool> Confirm(string message, string title = null);
+        Task Information(string message, string title = null);
+        Task ConfirmSingleButton(string message, string title = null, string btnOK = null);
+        Task<string> Select(List<string> options, string title = null, string cancel = null);
     }
 }

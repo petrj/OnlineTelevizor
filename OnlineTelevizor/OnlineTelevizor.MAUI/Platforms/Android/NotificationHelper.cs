@@ -1,6 +1,7 @@
 using Android.App;
 using Android.Content;
 using AndroidX.Core.App;
+using OnlineTelevizor.Resources.Strings;
 using System;
 
 namespace OnlineTelevizor.Platforms.Android
@@ -55,8 +56,8 @@ namespace OnlineTelevizor.Platforms.Android
                 .SetOngoing(true)
                 .SetSound(null)
                 .SetVibrate(new long[] { 0 })
-                .AddAction(new NotificationCompat.Action(Resource.Drawable.stop, "Stop", stopPendingIntent))
-                .AddAction(new NotificationCompat.Action(Resource.Drawable.quit, "Ukončit", quitPendingIntent))
+                .AddAction(new NotificationCompat.Action(Resource.Drawable.stop, AppResources.CommonStop, stopPendingIntent))
+                .AddAction(new NotificationCompat.Action(Resource.Drawable.quit, AppResources.CommonQuit, quitPendingIntent))
                 .SetVisibility(NotificationCompat.VisibilityPublic)
                 .SetContentIntent(contentPendingIntent)
                 .Build();
@@ -85,7 +86,7 @@ namespace OnlineTelevizor.Platforms.Android
                 .SetOngoing(true)
                 .SetSound(null)
                 .SetVibrate(new long[] { 0 })
-                .AddAction(new NotificationCompat.Action(Resource.Drawable.stop, "Zastavit nahrávání", stopPendingIntent))
+                .AddAction(new NotificationCompat.Action(Resource.Drawable.stop, AppResources.NotificationStopRecording, stopPendingIntent))
                 .SetVisibility(NotificationCompat.VisibilityPublic)
                 .SetContentIntent(contentPendingIntent)
                 .Build();

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vlc="clr-namespace:LibVLCSharp.MAUI;assembly=LibVLCSharp.MAUI"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:strings="clr-namespace:OnlineTelevizor.Resources.Strings"
              x:Class="OnlineTelevizor.Views.MainPage"
              x:Name="ContentPage"
              BackgroundColor="Black"
@@ -297,10 +298,10 @@
     </AbsoluteLayout>
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem x:Name="ToolbarItemHelp" Text="Nápověda" Clicked="ToolbarItemHelp_Clicked" IconImageSource="{Binding ToolbarItemHelpIcon}"/>
-        <ToolbarItem x:Name="ToolbarItemFilter" Text="Filtr" Clicked="ToolbarItemFilter_Clicked" IconImageSource="{Binding ToolbarItemFilterIcon}"/>
-        <ToolbarItem x:Name="ToolbarItemQuality" Text="Kvalita" Clicked="ToolbarItemQuality_Clicked" IconImageSource="{Binding ToolbarItemQualityIcon}"/>
-        <ToolbarItem x:Name="ToolbarItemInfo" Text="Menu" Clicked="Detail_Clicked" IconImageSource="{Binding ToolbarItemInfoIcon}" />
-        <ToolbarItem x:Name="ToolbarItemSettings" Text="Nastavení" Clicked="ToolbarItemSettings_Clicked" IconImageSource="{Binding ToolbarItemSettingsIcon}" />
+        <ToolbarItem x:Name="ToolbarItemHelp" Text="{x:Static strings:AppResources.ToolbarHelp}" Clicked="ToolbarItemHelp_Clicked" IconImageSource="{Binding ToolbarItemHelpIcon}"/>
+        <ToolbarItem x:Name="ToolbarItemFilter" Text="{x:Static strings:AppResources.ToolbarFilter}" Clicked="ToolbarItemFilter_Clicked" IconImageSource="{Binding ToolbarItemFilterIcon}"/>
+        <ToolbarItem x:Name="ToolbarItemQuality" Text="{x:Static strings:AppResources.ToolbarQuality}" Clicked="ToolbarItemQuality_Clicked" IconImageSource="{Binding ToolbarItemQualityIcon}"/>
+        <ToolbarItem x:Name="ToolbarItemInfo" Text="{x:Static strings:AppResources.ToolbarMenu}" Clicked="Detail_Clicked" IconImageSource="{Binding ToolbarItemInfoIcon}" />
+        <ToolbarItem x:Name="ToolbarItemSettings" Text="{x:Static strings:AppResources.ToolbarSettings}" Clicked="ToolbarItemSettings_Clicked" IconImageSource="{Binding ToolbarItemSettingsIcon}" />
     </ContentPage.ToolbarItems>
 </ContentPage>

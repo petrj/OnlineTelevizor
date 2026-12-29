@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:OnlineTelevizor.Resources.Strings"
              x:Class="OnlineTelevizor.Views.CastRenderersPage"
              BackgroundColor="Black"
-             Title="Odeslat do zařízení">
+             Title="{x:Static strings:AppResources.CastPageTitle}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -35,7 +36,7 @@
 
     <Grid Margin="10,10,10,2" RowDefinitions="Auto,*,Auto,Auto">
 
-        <Label Grid.Row="0" Text="Dostupná zařízení:" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForText}"/>
+        <Label Grid.Row="0" Text="{x:Static strings:AppResources.CastAvailableDevices}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForText}"/>
 
         <CollectionView Grid.Row="1"
                         x:Name="RenderersView"
@@ -55,7 +56,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Label Grid.Row="2" Text="Hledání dostupných zařízení ..." Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForNote}"/>
+        <Label Grid.Row="2" Text="{x:Static strings:AppResources.CastSearchingDevices}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForNote}"/>
         <ActivityIndicator Grid.Row="3" IsRunning="True" Color="White"/>
 
     </Grid>

@@ -1,5 +1,6 @@
 ﻿using LoggerService;
 using OnlineTelevizor.Models;
+using OnlineTelevizor.Resources.Strings;
 using OnlineTelevizor.Services;
 using System;
 using System.Collections.Generic;
@@ -54,9 +55,9 @@ namespace OnlineTelevizor.ViewModels
             get
             {
                 if (_timerMinutes == 0)
-                    return "Časovač deaktivován";
+                    return AppResources.TimerDisabled;
 
-                return $"Vypnout za {_timerMinutes.ToString("#0")} minut";
+                return string.Format(AppResources.TimerShutdownInMinutes, _timerMinutes.ToString("#0"));
             }
         }
 

@@ -435,5 +435,11 @@ namespace OnlineTelevizor.Platforms.Android
             get => GetPersistingSettingValue<string>("IPTVOrgPlaylistUrl");
             set => SavePersistingSettingValue("IPTVOrgPlaylistUrl", value);
         }
+
+        public string AppLanguage
+        {
+            get => GetPersistingSettingValue<string>("AppLanguage");
+            set => SavePersistingSettingValue("AppLanguage", value);
+        }
     }
 }

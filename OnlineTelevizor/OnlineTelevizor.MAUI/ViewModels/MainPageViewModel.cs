@@ -1,6 +1,7 @@
 ﻿using LoggerService;
 using SledovaniTVAPI;
 using OnlineTelevizor.Models;
+using OnlineTelevizor.Resources.Strings;
 using OnlineTelevizor.Services;
 using System;
 using System.Collections.Generic;
@@ -272,7 +273,7 @@ namespace OnlineTelevizor.ViewModels
         {
             if (_shutdownTime != DateTime.MinValue)
             {
-                var confirm = await _dialogService.Confirm($"Zrušit časovač vypnutí?");
+                var confirm = await _dialogService.Confirm(AppResources.ConfirmCancelTimer);
                 if (confirm)
                 {
                     _shutdownTime = DateTime.MinValue;
@@ -375,7 +376,7 @@ namespace OnlineTelevizor.ViewModels
 
                     if (freespaceGB < 1)
                     {
-                        throw new Exception("Nedosatatek volného místa");
+                        throw new Exception(AppResources.ErrorInsufficientSpace);
                     }
 
                 } while (IsRecording);
@@ -392,30 +393,30 @@ namespace OnlineTelevizor.ViewModels
             var itmName = item == null ? String.Empty : item.Name;
             _loggingService.Info($"ShowPopupMenu: {itmName}");
 
-            string optionCancel = "Zpět";
+            string optionCancel = AppResources.CommonCancel;
 
-            string optionPlay = "Spustit";
-            string optionStop = "Stop";
-            string optionPlayInPreview = "Spustit v náhledu";
-            string optionPlayInFullscreen = "Spustit na celou obrazovku";
-            string optionCast = "Odeslat ..";
-            string optionStopCast = "Zastavit odesílání";
-            string optionShareUrl = "Otevřít odkaz";
-            string optionClosePreview = "Stop";
+            string optionPlay = AppResources.MenuPlay;
+            string optionStop = AppResources.CommonStop;
+            string optionPlayInPreview = AppResources.MenuPlayInPreview;
+            string optionPlayInFullscreen = AppResources.MenuPlayInFullscreen;
+            string optionCast = AppResources.MenuCast;
+            string optionStopCast = AppResources.MenuStopCast;
+            string optionShareUrl = AppResources.MenuOpenLink;
+            string optionClosePreview = AppResources.CommonStop;
 
-            string optionToggleAudioStream = "Změnit zvukovou stopu";
-            string optionToggleSubtitleTrack = "Titulky";
+            string optionToggleAudioStream = AppResources.MenuChangeAudioTrack;
+            string optionToggleSubtitleTrack = AppResources.MenuSubtitles;
 
-            string optionAddToFav = "Přidat k oblíbeným";
-            string optionRemoveFromFav = "Odebrat z oblíbených";
+            string optionAddToFav = AppResources.MenuAddToFav;
+            string optionRemoveFromFav = AppResources.MenuRemoveFromFav;
 
-            string optionRecord = "Nahrávat do souboru ..";
-            string optionStopRecord = "Zastavit nahrávání";
+            string optionRecord = AppResources.MenuRecordToFile;
+            string optionStopRecord = AppResources.MenuStopRecord;
 
-            string optionSetTimer = "Nastavit časovač vypnutí ..";
-            string optionStopTimer = "Zrušit časovač vypnutí ..";
+            string optionSetTimer = AppResources.MenuSetTimer;
+            string optionStopTimer = AppResources.MenuCancelTimer;
 
-            string optionStopApp = "Ukončit aplikaci";
+            string optionStopApp = AppResources.MenuExitApp;
 
             var actions = new List<string>();
 
@@ -569,7 +570,7 @@ namespace OnlineTelevizor.ViewModels
             }
             else if (selectedvalue == optionStopApp)
             {
-                var confirm = await _dialogService.Confirm($"Ukončit aplikaci?");
+                var confirm = await _dialogService.Confirm(AppResources.ConfirmExitApp);
                 if (confirm)
                     AppMessenger.Send(BaseViewModel.MSG_StopPlayInternalNotificationAndQuit, this);
             }
@@ -624,7 +625,7 @@ namespace OnlineTelevizor.ViewModels
                     menu.Add(uniqueMenuTitle);
                 }
 
-                var selectedAudioTrack = await _dialogService.Select(menu, "Volba audio stopy", "Zrušit");
+                var selectedAudioTrack = await _dialogService.Select(menu, AppResources.SelectAudioTrackTitle, AppResources.CommonCancelAction);
 
                 if (selectedAudioTrack != null && menuTitleToTrackId.ContainsKey(selectedAudioTrack))
                 {
@@ -673,7 +674,7 @@ namespace OnlineTelevizor.ViewModels
                 item.IsFav = true;
                 item.NotifyStateChange();
 
-                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, $"{item.Name} - přidáno mezi oblíbené", this);
+                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, string.Format(AppResources.ToastAddedToFav, item.Name), this);
             }
         }
 
@@ -695,7 +696,7 @@ namespace OnlineTelevizor.ViewModels
                 item.IsFav = false;
                 item.NotifyStateChange();
 
-                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, $"{item.Name} - odebráno z oblíbených", this);
+                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, string.Format(AppResources.ToastRemovedFromFav, item.Name), this);
             }
         }
 
@@ -799,19 +800,19 @@ namespace OnlineTelevizor.ViewModels
 
                 if (freespaceGB < 1)
                 {
-                    await _dialogService.Information("Nahrávání není možné, je vyžadováno alespoň 1 GB volného místa");
+                    await _dialogService.Information(AppResources.RecordRequires1GB);
                     return;
                 }
 
                 // confirm
-                var msg = $"Soubor bude uložen do složky {Config.OutputDirectory}{System.Environment.NewLine}{System.Environment.NewLine}";
+                var msg = string.Format(AppResources.RecordSaveFolder, Config.OutputDirectory) + System.Environment.NewLine + System.Environment.NewLine;
 
                 if (!Config.PlayOnBackground)
                 {
-                    msg += $"Pozor, v konfiguraci není povolen běh na pozadí, po opuštění aplikace bude přehrávání ukončeno!{System.Environment.NewLine}{System.Environment.NewLine}";
+                    msg += AppResources.RecordBackgroundWarning + System.Environment.NewLine + System.Environment.NewLine;
                 }
 
-                msg += $"Zahájit nahrávání kanálu {channel.Name}?";
+                msg += string.Format(AppResources.RecordStartConfirm, channel.Name);
 
                 if (!skipConfirmation)
                 {
@@ -843,7 +844,7 @@ namespace OnlineTelevizor.ViewModels
                 _recordingChannel = channel;
                 _recordingBackgroundWorker.RunWorkerAsync();
 
-                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, "Bylo zahájeno nahrávání", this);
+                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, AppResources.ToastRecordStarted, this);
 
                 if (Config.PlayOnBackground)
                 {
@@ -852,7 +853,7 @@ namespace OnlineTelevizor.ViewModels
             } else
             {
                 _recordingChannel = null;
-                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, "Nahrávání bylo ukončeno", this);
+                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, AppResources.ToastRecordStopped, this);
 
                 if (Config.PlayOnBackground)
                 {
@@ -1443,26 +1444,26 @@ namespace OnlineTelevizor.ViewModels
                 if (IsBusy ||
                     (_lastRefreshChannelsDelay > 0 && _lastRefreshChannelsDelay <= 5 )) // only first few seconds
                 {
-                    return "Aktualizace kanálů...";
+                    return AppResources.StatusUpdatingChannels;
                 }
 
                 switch (_service.Status)
                 {
-                    case StatusEnum.GeneralError: return $"IPTV není dostupná";
-                    case StatusEnum.ConnectionNotAvailable: return $"Chyba připojení";
+                    case StatusEnum.GeneralError: return AppResources.StatusIPTVUnavailable;
+                    case StatusEnum.ConnectionNotAvailable: return AppResources.StatusConnectionError;
                     case StatusEnum.NotInitialized: return "";
-                    case StatusEnum.EmptyCredentials: return "Nevyplněny přihlašovací údaje";
+                    case StatusEnum.EmptyCredentials: return AppResources.StatusEmptyCredentials;
                     case StatusEnum.Logged: return GetChannelsStatus;
                     case StatusEnum.LoginFailed:
-                        var res = "Chyba přihlášení k IPTV";
+                        var res = AppResources.StatusLoginError;
                         if (!string.IsNullOrEmpty(_service.LastErrorDescription))
                         {
                             res += $" ({_service.LastErrorDescription})";
                         }
                         return res;
-                    case StatusEnum.Paired: return $"Uživatel přihlášen";
-                    case StatusEnum.PairingFailed: return $"Chybné přihlašovací údaje";
-                    case StatusEnum.BadPin: return $"Chybný PIN";
+                    case StatusEnum.Paired: return AppResources.StatusUserLoggedIn;
+                    case StatusEnum.PairingFailed: return AppResources.StatusInvalidCredentials;
+                    case StatusEnum.BadPin: return AppResources.StatusBadPin;
                     default: return String.Empty;
                 }
             }
@@ -1477,26 +1478,26 @@ namespace OnlineTelevizor.ViewModels
 
                 if (_notFilteredChannelsCount == 0)
                 {
-                    return $"{status}Není k dispozici žádný kanál";
+                    return string.Format(AppResources.StatusNoChannels, status);
                 }
 
                 if (_notFilteredChannelsCount != Channels.Count)
                 {
-                    return $"{status}Zobrazeno {Channels.Count} z {_notFilteredChannelsCount} kanálů";
+                    return string.Format(AppResources.StatusFilteredChannels, status, Channels.Count, _notFilteredChannelsCount);
                 } else
                 {
                     if (Channels.Count == 1)
                     {
-                        return $"{status}Načten 1 kanál";
+                        return string.Format(AppResources.StatusLoaded1Channel, status);
                     }
                     else
                     if ((Channels.Count >= 2) && (Channels.Count <= 4))
                     {
-                        return $"{status}Načteny {Channels.Count} kanály";
+                        return string.Format(AppResources.StatusLoadedFewChannels, status, Channels.Count);
                     }
                     else
                     {
-                        return $"{status}Načteno {Channels.Count} kanálů";
+                        return string.Format(AppResources.StatusLoadedManyChannels, status, Channels.Count);
                     }
                 }
             }
@@ -1955,11 +1956,11 @@ namespace OnlineTelevizor.ViewModels
         {
             if (!_emptyCredentialsChecked && EmptyCredentials)
             {
-                await _dialogService.ConfirmSingleButton("Nejsou vyplněny přihlašovací údaje" +
+                await _dialogService.ConfirmSingleButton(AppResources.EmptyCredentialsTitle +
                     Environment.NewLine +
                     Environment.NewLine +
-                    "Pro sledování živého vysílání je nutné být uživatelem SledovaniTV nebo Kuki a v nastavení musí být vyplněny odpovídající přihlašovací údaje k těmto službám.",
-                    "Online Televizor", "Přejít do nastavení");
+                    AppResources.EmptyCredentialsMessage,
+                    AppResources.AppTitle, AppResources.GoToSettings);
 
                 _emptyCredentialsChecked = true;
                 return true;

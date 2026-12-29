@@ -1,5 +1,6 @@
 using Microsoft.Maui.ApplicationModel;
 using Microsoft.Maui.Controls;
+using OnlineTelevizor.Resources.Strings;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -47,40 +48,40 @@ namespace OnlineTelevizor.Services
             });
         }
 
-        public async Task<bool> Confirm(string message, string title = "Potvrzení")
+        public async Task<bool> Confirm(string message, string title = null)
         {
             var dp = await GetReadyPageAsync();
             if (dp == null)
                 return false;
 
-            return await dp.DisplayAlertAsync(title, message, "Ano", "Ne");
+            return await dp.DisplayAlertAsync(title ?? AppResources.DialogConfirmTitle, message, AppResources.CommonYes, AppResources.CommonNo);
         }
 
-        public async Task ConfirmSingleButton(string message, string title = "Potvrzení", string btnOK = "OK")
+        public async Task ConfirmSingleButton(string message, string title = null, string btnOK = null)
         {
             var dp = await GetReadyPageAsync();
             if (dp == null)
                 return;
 
-            await dp.DisplayAlertAsync(title, message, btnOK);
+            await dp.DisplayAlertAsync(title ?? AppResources.DialogConfirmTitle, message, btnOK ?? AppResources.CommonOK);
         }
 
-        public async Task Information(string message, string title = "Informace")
+        public async Task Information(string message, string title = null)
         {
             var dp = await GetReadyPageAsync();
             if (dp == null)
                 return;
 
-            await dp.DisplayAlertAsync(title, message, "OK");
+            await dp.DisplayAlertAsync(title ?? AppResources.DialogInfoTitle, message, AppResources.CommonOK);
         }
 
-        public async Task<string> Select(List<string> options, string title = "Výběr", string cancel = "Zpět")
+        public async Task<string> Select(List<string> options, string title = null, string cancel = null)
         {
             var dp = await GetReadyPageAsync();
             if (dp == null)
-                return cancel;
+                return cancel ?? AppResources.CommonCancel;
 
-            return await dp.DisplayActionSheetAsync(title, cancel, null, options.ToArray());
+            return await dp.DisplayActionSheetAsync(title ?? AppResources.DialogSelectTitle, cancel ?? AppResources.CommonCancel, null, options.ToArray());
         }
     }
 }

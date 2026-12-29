@@ -325,6 +325,12 @@ namespace OnlineTelevizor.Platforms.Windows
             set => SaveSettingValue("IPTVOrgPlaylistUrl", value);
         }
 
+        public string AppLanguage
+        {
+            get => GetSettingValue<string>("AppLanguage");
+            set => SaveSettingValue("AppLanguage", value);
+        }
+
         public bool WriteToSDCard
         {
             get => false;

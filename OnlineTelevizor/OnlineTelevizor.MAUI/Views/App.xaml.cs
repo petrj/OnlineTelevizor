@@ -3,6 +3,7 @@ using Microsoft.Maui;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Controls.Xaml;
 using OnlineTelevizor.Models;
+using OnlineTelevizor.Services;
 using System;
 
 [assembly: XamlCompilation(XamlCompilationOptions.Compile)]
@@ -25,6 +26,8 @@ namespace OnlineTelevizor.Views
 
             _config = config;
             _loggingService = loggingService;
+
+            LocalizationHelper.ApplyLanguage(_config.AppLanguage);
 
             _loggingService.Info("App constructor");
 

@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Online Televizor</value>
+  </data>
+  <data name="CommonOK" xml:space="preserve">
+    <value>ٹھیک ہے</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>ہاں</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>نہیں</value>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>واپس</value>
+  </data>
+  <data name="CommonCancelAction" xml:space="preserve">
+    <value>منسوخ کریں</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>تازہ کریں</value>
+  </data>
+  <data name="CommonStop" xml:space="preserve">
+    <value>روکیں</value>
+  </data>
+  <data name="CommonQuit" xml:space="preserve">
+    <value>باہر نکلیں</value>
+  </data>
+  <data name="DialogConfirmTitle" xml:space="preserve">
+    <value>تصدیق</value>
+  </data>
+  <data name="DialogInfoTitle" xml:space="preserve">
+    <value>معلومات</value>
+  </data>
+  <data name="DialogSelectTitle" xml:space="preserve">
+    <value>انتخاب</value>
+  </data>
+  <data name="ToolbarHelp" xml:space="preserve">
+    <value>مدد</value>
+  </data>
+  <data name="ToolbarFilter" xml:space="preserve">
+    <value>فلٹر</value>
+  </data>
+  <data name="ToolbarQuality" xml:space="preserve">
+    <value>کوالٹی</value>
+  </data>
+  <data name="ToolbarMenu" xml:space="preserve">
+    <value>مینو</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>ترتیبات</value>
+  </data>
+  <data name="MenuPlay" xml:space="preserve">
+    <value>چلائیں</value>
+  </data>
+  <data name="MenuPlayInPreview" xml:space="preserve">
+    <value>پیش نظارہ میں چلائیں</value>
+  </data>
+  <data name="MenuPlayInFullscreen" xml:space="preserve">
+    <value>پوری اسکرین پر چلائیں</value>
+  </data>
+  <data name="MenuCast" xml:space="preserve">
+    <value>کاسٹ کریں ..</value>
+  </data>
+  <data name="MenuStopCast" xml:space="preserve">
+    <value>کاسٹ بند کریں</value>
+  </data>
+  <data name="MenuOpenLink" xml:space="preserve">
+    <value>لنک کھولیں</value>
+  </data>
+  <data name="MenuChangeAudioTrack" xml:space="preserve">
+    <value>آڈیو ٹریک تبدیل کریں</value>
+  </data>
+  <data name="MenuSubtitles" xml:space="preserve">
+    <value>سب ٹائٹلز</value>
+  </data>
+  <data name="MenuAddToFav" xml:space="preserve">
+    <value>پسندیدہ میں شامل کریں</value>
+  </data>
+  <data name="MenuRemoveFromFav" xml:space="preserve">
+    <value>پسندیدہ سے ہٹائیں</value>
+  </data>
+  <data name="MenuRecordToFile" xml:space="preserve">
+    <value>فائل میں ریکارڈ کریں ..</value>
+  </data>
+  <data name="MenuStopRecord" xml:space="preserve">
+    <value>ریکارڈنگ بند کریں</value>
+  </data>
+  <data name="MenuSetTimer" xml:space="preserve">
+    <value>سلیپ ٹائمر سیٹ کریں ..</value>
+  </data>
+  <data name="MenuCancelTimer" xml:space="preserve">
+    <value>سلیپ ٹائمر منسوخ کریں ..</value>
+  </data>
+  <data name="MenuExitApp" xml:space="preserve">
+    <value>ایپ بند کریں</value>
+  </data>
+  <data name="ConfirmCancelTimer" xml:space="preserve">
+    <value>سلیپ ٹائمر منسوخ کریں؟</value>
+  </data>
+  <data name="ConfirmExitApp" xml:space="preserve">
+    <value>ایپ بند کریں؟</value>
+  </data>
+  <data name="ErrorInsufficientSpace" xml:space="preserve">
+    <value>ناکافی خالی جگہ</value>
+  </data>
+  <data name="SelectAudioTrackTitle" xml:space="preserve">
+    <value>آڈیو ٹریک منتخب کریں</value>
+  </data>
+  <data name="ToastAddedToFav" xml:space="preserve">
+    <value>{0} - پسندیدہ میں شامل ہو گیا</value>
+  </data>
+  <data name="ToastRemovedFromFav" xml:space="preserve">
+    <value>{0} - پسندیدہ سے ہٹا دیا گیا</value>
+  </data>
+  <data name="RecordRequires1GB" xml:space="preserve">
+    <value>ریکارڈنگ ممکن نہیں، کم از کم 1 جی بی خالی جگہ درکار ہے</value>
+  </data>
+  <data name="RecordSaveFolder" xml:space="preserve">
+    <value>فائل {0} فولڈر میں محفوظ ہوگی</value>
+  </data>
+  <data name="RecordBackgroundWarning" xml:space="preserve">
+    <value>انتباہ: پس منظر میں چلانا غیر فعال ہے، ایپ چھوڑنے پر چلنا بند ہو جائے گا!</value>
+  </data>
+  <data name="RecordStartConfirm" xml:space="preserve">
+    <value>چینل {0} کی ریکارڈنگ شروع کریں؟</value>
+  </data>
+  <data name="ToastRecordStarted" xml:space="preserve">
+    <value>ریکارڈنگ شروع ہو گئی</value>
+  </data>
+  <data name="ToastRecordStopped" xml:space="preserve">
+    <value>ریکارڈنگ بند ہو گئی</value>
+  </data>
+  <data name="StatusUpdatingChannels" xml:space="preserve">
+    <value>چینلز اپ ڈیٹ ہو رہے ہیں...</value>
+  </data>
+  <data name="StatusIPTVUnavailable" xml:space="preserve">
+    <value>IPTV دستیاب نہیں</value>
+  </data>
+  <data name="StatusConnectionError" xml:space="preserve">
+    <value>کنکشن کی خرابی</value>
+  </data>
+  <data name="StatusEmptyCredentials" xml:space="preserve">
+    <value>لاگ ان کی تفصیلات درج نہیں ہیں</value>
+  </data>
+  <data name="StatusLoginError" xml:space="preserve">
+    <value>IPTV لاگ ان کی خرابی</value>
+  </data>
+  <data name="StatusUserLoggedIn" xml:space="preserve">
+    <value>صارف لاگ ان ہے</value>
+  </data>
+  <data name="StatusInvalidCredentials" xml:space="preserve">
+    <value>غلط لاگ ان کی تفصیلات</value>
+  </data>
+  <data name="StatusBadPin" xml:space="preserve">
+    <value>غلط PIN</value>
+  </data>
+  <data name="StatusNoChannels" xml:space="preserve">
+    <value>{0}کوئی چینل دستیاب نہیں</value>
+  </data>
+  <data name="StatusFilteredChannels" xml:space="preserve">
+    <value>{0}{2} میں سے {1} چینلز دکھائے جا رہے ہیں</value>
+  </data>
+  <data name="StatusLoaded1Channel" xml:space="preserve">
+    <value>{0}1 چینل لوڈ ہوا</value>
+  </data>
+  <data name="StatusLoadedFewChannels" xml:space="preserve">
+    <value>{0}{1} چینلز لوڈ ہوئے</value>
+  </data>
+  <data name="StatusLoadedManyChannels" xml:space="preserve">
+    <value>{0}{1} چینلز لوڈ ہوئے</value>
+  </data>
+  <data name="EmptyCredentialsTitle" xml:space="preserve">
+    <value>لاگ ان کی تفصیلات درج نہیں ہیں</value>
+  </data>
+  <data name="EmptyCredentialsMessage" xml:space="preserve">
+    <value>لائیو ٹی وی دیکھنے کے لیے آپ کو SledovaniTV یا Kuki کا صارف ہونا چاہیے اور ترتیبات میں تفصیلات درج کرنی ہوں گی۔</value>
+  </data>
+  <data name="GoToSettings" xml:space="preserve">
+    <value>ترتیبات پر جائیں</value>
+  </data>
+  <data name="ToastRemoteStarted" xml:space="preserve">
+    <value>ریموٹ کنٹرول شروع ہو گیا</value>
+  </data>
+  <data name="ToastNoAudioTrack" xml:space="preserve">
+    <value>کوئی آڈیو ٹریک نہیں ملا</value>
+  </data>
+  <data name="ToastAudioTrackSelected" xml:space="preserve">
+    <value>آڈیو ٹریک منتخب ہوا: {0}</value>
+  </data>
+  <data name="ToastPressAgainToExit" xml:space="preserve">
+    <value>باہر نکلنے کے لیے دوبارہ دبائیں</value>
+  </data>
+  <data name="ShareLinkTitle" xml:space="preserve">
+    <value>لنک شیئر کریں</value>
+  </data>
+  <data name="CastPageTitle" xml:space="preserve">
+    <value>ڈیوائس پر کاسٹ کریں</value>
+  </data>
+  <data name="CastAvailableDevices" xml:space="preserve">
+    <value>دستیاب ڈیوائسز:</value>
+  </data>
+  <data name="CastSearchingDevices" xml:space="preserve">
+    <value>دستیاب ڈیوائسز تلاش کی جا رہی ہیں ...</value>
+  </data>
+  <data name="ToastCastStopped" xml:space="preserve">
+    <value>کاسٹنگ بند ہو گئی</value>
+  </data>
+  <data name="ConfirmCastToDevice" xml:space="preserve">
+    <value>{0} کو ڈیوائس &quot;{1}&quot; پر کاسٹ کریں؟</value>
+  </data>
+  <data name="ToastCastStarted" xml:space="preserve">
+    <value>{0} کو ڈیوائس &quot;{1}&quot; پر کاسٹ کرنا شروع ہو گیا</value>
+  </data>
+  <data name="FilterPageTitle" xml:space="preserve">
+    <value>فلٹر</value>
+  </data>
+  <data name="FilterOnlyFavorites" xml:space="preserve">
+    <value>صرف پسندیدہ</value>
+  </data>
+  <data name="FilterTvRadio" xml:space="preserve">
+    <value>ٹی وی/ریڈیو</value>
+  </data>
+  <data name="FilterGroup" xml:space="preserve">
+    <value>گروپ</value>
+  </data>
+  <data name="FilterName" xml:space="preserve">
+    <value>نام</value>
+  </data>
+  <data name="FilterNamePlaceholder" xml:space="preserve">
+    <value>چینل کا نام یا اس کا حصہ درج کریں</value>
+  </data>
+  <data name="FilterClearAll" xml:space="preserve">
+    <value>تمام فلٹرز صاف کریں</value>
+  </data>
+  <data name="QualitiesPageTitle" xml:space="preserve">
+    <value>کوالٹی</value>
+  </data>
+  <data name="TimerPageTitle" xml:space="preserve">
+    <value>ٹائمر</value>
+  </data>
+  <data name="TimerDisabled" xml:space="preserve">
+    <value>ٹائمر غیر فعال</value>
+  </data>
+  <data name="TimerShutdownInMinutes" xml:space="preserve">
+    <value>{0} منٹ میں بند کریں</value>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>ترتیبات</value>
+  </data>
+  <data name="SettingsActiveIPTV" xml:space="preserve">
+    <value>فعال IPTV</value>
+  </data>
+  <data name="SettingsSledovaniTVCredentials" xml:space="preserve">
+    <value>SledovaniTV لاگ ان تفصیلات</value>
+  </data>
+  <data name="SettingsUsernameEmail" xml:space="preserve">
+    <value>صارف نام (ای میل)</value>
+  </data>
+  <data name="SettingsUsernamePlaceholder" xml:space="preserve">
+    <value>صارف نام درج کریں</value>
+  </data>
+  <data name="SettingsPassword" xml:space="preserve">
+    <value>پاس ورڈ</value>
+  </data>
+  <data name="SettingsPasswordPlaceholder" xml:space="preserve">
+    <value>پاس ورڈ درج کریں</value>
+  </data>
+  <data name="SettingsShowAdultChannels" xml:space="preserve">
+    <value>بالغ چینلز دکھائیں</value>
+  </data>
+  <data name="SettingsParentalPIN" xml:space="preserve">
+    <value>پیرنٹل لاک (PIN)</value>
+  </data>
+  <data name="SettingsParentalPINPlaceholder" xml:space="preserve">
+    <value>PIN درج کریں</value>
+  </data>
+  <data name="SettingsShowPairedDevice" xml:space="preserve">
+    <value>منسلک ڈیوائس کی معلومات دکھائیں</value>
+  </data>
+  <data name="SettingsDeviceId" xml:space="preserve">
+    <value>ڈیوائس ID</value>
+  </data>
+  <data name="SettingsDeviceIdPlaceholder" xml:space="preserve">
+    <value>ڈیوائس ID</value>
+  </data>
+  <data name="SettingsDevicePasswordPlaceholder" xml:space="preserve">
+    <value>ڈیوائس پاس ورڈ</value>
+  </data>
+  <data name="SettingsDeviceIdNote" xml:space="preserve">
+    <value>ڈیوائس ID اور پاس ورڈ ویب براؤزر کوکیز میں مل سکتے ہیں۔</value>
+  </data>
+  <data name="SettingsDeactivateDevice" xml:space="preserve">
+    <value>ڈیوائس غیر فعال کریں</value>
+  </data>
+  <data name="SettingsFreeTVNote" xml:space="preserve">
+    <value>Free-TV Free-TV/IPTV پروجیکٹ سے عوامی طور پر دستیاب مفت ٹی وی چینلز کی فہرست لوڈ کرتا ہے۔</value>
+  </data>
+  <data name="SettingsIPTVOrgHeader" xml:space="preserve">
+    <value>iptv-org ترتیبات</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlLabel" xml:space="preserve">
+    <value>پلے لسٹ URL (M3U)</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlNote" xml:space="preserve">
+    <value>ڈیفالٹ عالمی پلے لسٹ (https://iptv-org.github.io/iptv/index.m3u) کے لیے خالی چھوڑیں یا کسی ملک/زمرے کا URL درج کریں (مثلاً https://iptv-org.github.io/iptv/countries/cz.m3u)۔</value>
+  </data>
+  <data name="SettingsKukiCredentials" xml:space="preserve">
+    <value>KUKI لاگ ان تفصیلات</value>
+  </data>
+  <data name="SettingsKukiSN" xml:space="preserve">
+    <value>ڈیوائس S/N</value>
+  </data>
+  <data name="SettingsKukiSNPlaceholder" xml:space="preserve">
+    <value>موبائل ڈیوائس S/N درج کریں</value>
+  </data>
+  <data name="SettingsKukiSNNote" xml:space="preserve">
+    <value>ڈیوائس S/N Kuki موبائل ایپ کی ترتیبات یا ویب براؤزر کوکیز میں مل سکتا ہے۔ مثال: kuki2.0_BWACfndNJcJ6fF8Eb0IYbT8v8QRqaLjoY3x1GI1MLJlWWyl4s7UrKSjg</value>
+  </data>
+  <data name="SettingsO2TVCredentials" xml:space="preserve">
+    <value>O2 TV لاگ ان تفصیلات</value>
+  </data>
+  <data name="SettingsAutoPlay" xml:space="preserve">
+    <value>اسٹارٹ اپ پر آٹو پلے</value>
+  </data>
+  <data name="SettingsAutoPlayTitle" xml:space="preserve">
+    <value>اسٹارٹ اپ پر چینل</value>
+  </data>
+  <data name="SettingsAutoPlayNone" xml:space="preserve">
+    <value>کوئی چینل نہ چلائیں</value>
+  </data>
+  <data name="SettingsAutoPlayLast" xml:space="preserve">
+    <value>آخری منتخب چینل</value>
+  </data>
+  <data name="SettingsFontSize" xml:space="preserve">
+    <value>فونٹ سائز</value>
+  </data>
+  <data name="FontSizeNormal" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="FontSizeIncreased" xml:space="preserve">
+    <value>بڑا</value>
+  </data>
+  <data name="FontSizeLarge" xml:space="preserve">
+    <value>بہت بڑا</value>
+  </data>
+  <data name="FontSizeLargePlus" xml:space="preserve">
+    <value>بہت بڑا +</value>
+  </data>
+  <data name="FontSizeHuge" xml:space="preserve">
+    <value>عظیم</value>
+  </data>
+  <data name="FontSizeHugePlus" xml:space="preserve">
+    <value>عظیم +</value>
+  </data>
+  <data name="SettingsFullscreen" xml:space="preserve">
+    <value>پوری اسکرین</value>
+  </data>
+  <data name="SettingsInternalPlayer" xml:space="preserve">
+    <value>اندرونی پلیئر</value>
+  </data>
+  <data name="SettingsPlayOnBackground" xml:space="preserve">
+    <value>پس منظر میں چلائیں</value>
+  </data>
+  <data name="SettingsRecordFolder" xml:space="preserve">
+    <value>ریکارڈنگ فولڈر:</value>
+  </data>
+  <data name="SettingsWriteToSDCard" xml:space="preserve">
+    <value>SD کارڈ پر ریکارڈ کریں</value>
+  </data>
+  <data name="SettingsAllowRemoteAccess" xml:space="preserve">
+    <value>ریموٹ کنٹرول کی اجازت دیں</value>
+  </data>
+  <data name="SettingsIP" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="SettingsPort" xml:space="preserve">
+    <value>پورٹ</value>
+  </data>
+  <data name="SettingsSecurityKey" xml:space="preserve">
+    <value>سیکیورٹی کلید</value>
+  </data>
+  <data name="SettingsRemoteAppHint" xml:space="preserve">
+    <value>ریموٹ کنٹرول کے لیے ایپ استعمال کریں</value>
+  </data>
+  <data name="ConfirmDeactivateDevice" xml:space="preserve">
+    <value>کیا آپ واقعی اس ڈیوائس کو غیر فعال کرنا چاہتے ہیں؟ اگلی لاگ ان پر یہ نئی ڈیوائس کے طور پر فعال ہوگی۔</value>
+  </data>
+  <data name="ConfirmBatteryOptimization" xml:space="preserve">
+    <value>پس منظر میں چلتے وقت یقینی بنائیں کہ بیٹری آپٹیمائزیشن ایپ کو بند نہ کرے۔ ترتیبات پر جائیں؟</value>
+  </data>
+  <data name="ConfirmRestartAfterSettings" xml:space="preserve">
+    <value>ترتیبات کی تبدیلیاں دوبارہ شروع کرنے کے بعد مکمل نافذ ہوں گی۔ ایپ بند کریں؟</value>
+  </data>
+  <data name="ErrorPortRequired" xml:space="preserve">
+    <value>پورٹ درج کرنا ضروری ہے</value>
+  </data>
+  <data name="ErrorInvalidPort" xml:space="preserve">
+    <value>غلط پورٹ نمبر</value>
+  </data>
+  <data name="ErrorIPEmpty" xml:space="preserve">
+    <value>IP پتہ خالی نہیں ہو سکتا</value>
+  </data>
+  <data name="WarningPairedCredentials" xml:space="preserve">
+    <value>منسلک ڈیوائس کی تفصیلات صرف تب ترمیم کریں جب آپ جانتے ہوں کہ آپ کیا کر رہے ہیں۔ تبدیلی ڈیوائس کو غیر فعال کر سکتی ہے!</value>
+  </data>
+  <data name="HelpPageTitle" xml:space="preserve">
+    <value>مدد</value>
+  </data>
+  <data name="HelpGesturesHeader" xml:space="preserve">
+    <value>پلے بیک اشارے</value>
+  </data>
+  <data name="HelpGesturesNote" xml:space="preserve">
+    <value>- ویڈیو یا ویڈیو پیش نظارہ پر قابل استعمال اشارے</value>
+  </data>
+  <data name="HelpSingleTap" xml:space="preserve">
+    <value>ایک بار ٹیپ</value>
+  </data>
+  <data name="HelpSingleTapDesc" xml:space="preserve">
+    <value>موجودہ پروگرام کا عنوان دکھائیں</value>
+  </data>
+  <data name="HelpNextTap" xml:space="preserve">
+    <value>اگلا ٹیپ</value>
+  </data>
+  <data name="HelpNextTapDesc" xml:space="preserve">
+    <value>اگلے پروگرام کا عنوان دکھائیں</value>
+  </data>
+  <data name="HelpLongPress" xml:space="preserve">
+    <value>طویل دباؤ</value>
+  </data>
+  <data name="HelpLongPressDesc" xml:space="preserve">
+    <value>مینو دکھائیں</value>
+  </data>
+  <data name="HelpDoubleTap" xml:space="preserve">
+    <value>ڈبل ٹیپ</value>
+  </data>
+  <data name="HelpDoubleTapDesc" xml:space="preserve">
+    <value>پیش نظارہ اور پوری اسکرین کے درمیان سوئچ کریں</value>
+  </data>
+  <data name="HelpSwipeRight" xml:space="preserve">
+    <value>دائیں سوائپ</value>
+  </data>
+  <data name="HelpSwipeRightDesc1" xml:space="preserve">
+    <value>پوری اسکرین - ویڈیو پیش نظارہ میں</value>
+  </data>
+  <data name="HelpSwipeRightDesc2" xml:space="preserve">
+    <value>پیش نظارہ - روکیں</value>
+  </data>
+  <data name="HelpSwipeLeft" xml:space="preserve">
+    <value>بائیں سوائپ</value>
+  </data>
+  <data name="HelpSwipeUp" xml:space="preserve">
+    <value>اوپر سوائپ</value>
+  </data>
+  <data name="HelpSwipeUpDesc" xml:space="preserve">
+    <value>پچھلا چینل</value>
+  </data>
+  <data name="HelpSwipeDown" xml:space="preserve">
+    <value>نیچے سوائپ</value>
+  </data>
+  <data name="HelpSwipeDownDesc" xml:space="preserve">
+    <value>اگلا چینل</value>
+  </data>
+  <data name="HelpKeysHeader" xml:space="preserve">
+    <value>کلیدیں</value>
+  </data>
+  <data name="HelpKeysNav" xml:space="preserve">
+    <value>منتخب چینل تبدیل کریں، ایپ نیویگیشن</value>
+  </data>
+  <data name="HelpKeysNavDesc1" xml:space="preserve">
+    <value>Down/Up, R1/L1, W/S, NumPad2/NumPad8</value>
+  </data>
+  <data name="HelpKeysNavDesc2" xml:space="preserve">
+    <value>Left/Right, A/D, B/F, NumPad4/NumPad6, Brackets, F2/F3, ⏮ ⏭</value>
+  </data>
+  <data name="HelpKeysJump10" xml:space="preserve">
+    <value>اگلا/پچھلا چینل (10 مقامات)</value>
+  </data>
+  <data name="HelpKeysJump10Desc" xml:space="preserve">
+    <value>PageUp/PageDown, ⏪ ⏩</value>
+  </data>
+  <data name="HelpKeysFirstLast" xml:space="preserve">
+    <value>پہلا/آخری چینل</value>
+  </data>
+  <data name="HelpKeysFirstLastDesc" xml:space="preserve">
+    <value>Home/End</value>
+  </data>
+  <data name="HelpKeysPlay" xml:space="preserve">
+    <value>منتخب چینل چلائیں</value>
+  </data>
+  <data name="HelpKeysPlayDesc" xml:space="preserve">
+    <value>OK, Enter, Space, Media Play, R2, NumPad5, Start, F6, Caps lock, Comma, Semicolon, Tilde</value>
+  </data>
+  <data name="HelpKeysMenu" xml:space="preserve">
+    <value>مینو دکھائیں</value>
+  </data>
+  <data name="HelpKeysMenuDesc1" xml:space="preserve">
+    <value>Long press OK/Enter/Space/Media Play/R2/NumPad5/Start/F6/Caps lock/Comma/Semicolon/Tilde</value>
+  </data>
+  <data name="HelpKeysMenuDesc2" xml:space="preserve">
+    <value>Guide, Info, L2, I, G, F1,F8, Menu, Tab, NumPad+, Equals, Slash, Insert</value>
+  </data>
+  <data name="HelpKeysNumber" xml:space="preserve">
+    <value>نمبر کے ذریعے چینل چلائیں</value>
+  </data>
+  <data name="HelpKeysStop" xml:space="preserve">
+    <value>روکیں/واپس</value>
+  </data>
+  <data name="HelpKeysStopDesc" xml:space="preserve">
+    <value>F4,F7, Escape, Back, Media Pause/Stop/Close, NumPad-, Delete, button X/Select, Left alt, Period, Apostrophe</value>
+  </data>
+  <data name="HelpKeysRefresh" xml:space="preserve">
+    <value>لوڈ شدہ چینلز تازہ کریں</value>
+  </data>
+  <data name="HelpKeysRefreshDesc" xml:space="preserve">
+    <value>F5, F10, NumPad0, Green button</value>
+  </data>
+  <data name="HelpKeysProgramInfo" xml:space="preserve">
+    <value>چلانے کے دوران موجودہ یا اگلے پروگرام کا عنوان دکھائیں</value>
+  </data>
+  <data name="HelpKeysPrevChannel" xml:space="preserve">
+    <value>چلانے کے دوران پچھلا چینل چلائیں</value>
+  </data>
+  <data name="HelpKeysPrevChannelDesc" xml:space="preserve">
+    <value>بائیں</value>
+  </data>
+  <data name="HelpKeysRecord" xml:space="preserve">
+    <value>ریکارڈنگ شروع/بند کریں</value>
+  </data>
+  <data name="HelpKeysRecordDesc" xml:space="preserve">
+    <value>Red button, F9, R, Record</value>
+  </data>
+  <data name="HelpKeysAudio" xml:space="preserve">
+    <value>آڈیو ٹریک تبدیل کریں</value>
+  </data>
+  <data name="HelpKeysAudioDesc" xml:space="preserve">
+    <value>Blue button, F12, K, Left shift</value>
+  </data>
+  <data name="HelpKeysFav" xml:space="preserve">
+    <value>پسندیدہ میں شامل/ہٹائیں</value>
+  </data>
+  <data name="HelpKeysFavDesc" xml:space="preserve">
+    <value>Yellow button, F11, L</value>
+  </data>
+  <data name="ToastConfigLoaded" xml:space="preserve">
+    <value>فائل سے ترتیب لوڈ ہو گئی</value>
+  </data>
+  <data name="NotificationRecording" xml:space="preserve">
+    <value>ریکارڈنگ جاری ہے</value>
+  </data>
+  <data name="ToastSDPermissionDenied" xml:space="preserve">
+    <value>SD کارڈ پر لکھنے کی اجازت مسترد کر دی گئی۔</value>
+  </data>
+  <data name="NotificationStopRecording" xml:space="preserve">
+    <value>ریکارڈنگ بند کریں</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>سسٹم ڈیفالٹ</value>
+  </data>
+</root>

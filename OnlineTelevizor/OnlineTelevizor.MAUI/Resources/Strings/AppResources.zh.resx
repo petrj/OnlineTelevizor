@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Online Televizor</value>
+  </data>
+  <data name="CommonOK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="CommonCancelAction" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="CommonStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="CommonQuit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="DialogConfirmTitle" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="DialogInfoTitle" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="DialogSelectTitle" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="ToolbarHelp" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="ToolbarFilter" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="ToolbarQuality" xml:space="preserve">
+    <value>画质</value>
+  </data>
+  <data name="ToolbarMenu" xml:space="preserve">
+    <value>菜单</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="MenuPlay" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="MenuPlayInPreview" xml:space="preserve">
+    <value>在预览中播放</value>
+  </data>
+  <data name="MenuPlayInFullscreen" xml:space="preserve">
+    <value>全屏播放</value>
+  </data>
+  <data name="MenuCast" xml:space="preserve">
+    <value>投屏 ..</value>
+  </data>
+  <data name="MenuStopCast" xml:space="preserve">
+    <value>停止投屏</value>
+  </data>
+  <data name="MenuOpenLink" xml:space="preserve">
+    <value>打开链接</value>
+  </data>
+  <data name="MenuChangeAudioTrack" xml:space="preserve">
+    <value>切换音轨</value>
+  </data>
+  <data name="MenuSubtitles" xml:space="preserve">
+    <value>字幕</value>
+  </data>
+  <data name="MenuAddToFav" xml:space="preserve">
+    <value>添加到收藏</value>
+  </data>
+  <data name="MenuRemoveFromFav" xml:space="preserve">
+    <value>从收藏中移除</value>
+  </data>
+  <data name="MenuRecordToFile" xml:space="preserve">
+    <value>录制到文件 ..</value>
+  </data>
+  <data name="MenuStopRecord" xml:space="preserve">
+    <value>停止录制</value>
+  </data>
+  <data name="MenuSetTimer" xml:space="preserve">
+    <value>设置睡眠定时器 ..</value>
+  </data>
+  <data name="MenuCancelTimer" xml:space="preserve">
+    <value>取消睡眠定时器 ..</value>
+  </data>
+  <data name="MenuExitApp" xml:space="preserve">
+    <value>退出应用</value>
+  </data>
+  <data name="ConfirmCancelTimer" xml:space="preserve">
+    <value>取消睡眠定时器？</value>
+  </data>
+  <data name="ConfirmExitApp" xml:space="preserve">
+    <value>退出应用？</value>
+  </data>
+  <data name="ErrorInsufficientSpace" xml:space="preserve">
+    <value>可用空间不足</value>
+  </data>
+  <data name="SelectAudioTrackTitle" xml:space="preserve">
+    <value>选择音轨</value>
+  </data>
+  <data name="ToastAddedToFav" xml:space="preserve">
+    <value>{0} - 已添加到收藏</value>
+  </data>
+  <data name="ToastRemovedFromFav" xml:space="preserve">
+    <value>{0} - 已从收藏中移除</value>
+  </data>
+  <data name="RecordRequires1GB" xml:space="preserve">
+    <value>无法录制，至少需要 1 GB 可用空间</value>
+  </data>
+  <data name="RecordSaveFolder" xml:space="preserve">
+    <value>文件将保存到文件夹 {0}</value>
+  </data>
+  <data name="RecordBackgroundWarning" xml:space="preserve">
+    <value>警告：设置中已禁用后台播放，离开应用后播放将停止！</value>
+  </data>
+  <data name="RecordStartConfirm" xml:space="preserve">
+    <value>开始录制频道 {0}？</value>
+  </data>
+  <data name="ToastRecordStarted" xml:space="preserve">
+    <value>已开始录制</value>
+  </data>
+  <data name="ToastRecordStopped" xml:space="preserve">
+    <value>已停止录制</value>
+  </data>
+  <data name="StatusUpdatingChannels" xml:space="preserve">
+    <value>正在更新频道...</value>
+  </data>
+  <data name="StatusIPTVUnavailable" xml:space="preserve">
+    <value>IPTV 不可用</value>
+  </data>
+  <data name="StatusConnectionError" xml:space="preserve">
+    <value>连接错误</value>
+  </data>
+  <data name="StatusEmptyCredentials" xml:space="preserve">
+    <value>未填写登录凭据</value>
+  </data>
+  <data name="StatusLoginError" xml:space="preserve">
+    <value>IPTV 登录错误</value>
+  </data>
+  <data name="StatusUserLoggedIn" xml:space="preserve">
+    <value>用户已登录</value>
+  </data>
+  <data name="StatusInvalidCredentials" xml:space="preserve">
+    <value>无效的凭据</value>
+  </data>
+  <data name="StatusBadPin" xml:space="preserve">
+    <value>无效的 PIN</value>
+  </data>
+  <data name="StatusNoChannels" xml:space="preserve">
+    <value>{0}没有可用频道</value>
+  </data>
+  <data name="StatusFilteredChannels" xml:space="preserve">
+    <value>{0}显示 {1} / {2} 个频道</value>
+  </data>
+  <data name="StatusLoaded1Channel" xml:space="preserve">
+    <value>{0}已加载 1 个频道</value>
+  </data>
+  <data name="StatusLoadedFewChannels" xml:space="preserve">
+    <value>{0}已加载 {1} 个频道</value>
+  </data>
+  <data name="StatusLoadedManyChannels" xml:space="preserve">
+    <value>{0}已加载 {1} 个频道</value>
+  </data>
+  <data name="EmptyCredentialsTitle" xml:space="preserve">
+    <value>未填写登录凭据</value>
+  </data>
+  <data name="EmptyCredentialsMessage" xml:space="preserve">
+    <value>要观看直播电视，您必须是 SledovaniTV 或 Kuki 用户，并在设置中填写相应的凭据。</value>
+  </data>
+  <data name="GoToSettings" xml:space="preserve">
+    <value>前往设置</value>
+  </data>
+  <data name="ToastRemoteStarted" xml:space="preserve">
+    <value>远程控制已启动</value>
+  </data>
+  <data name="ToastNoAudioTrack" xml:space="preserve">
+    <value>未找到音轨</value>
+  </data>
+  <data name="ToastAudioTrackSelected" xml:space="preserve">
+    <value>已选择音轨：{0}</value>
+  </data>
+  <data name="ToastPressAgainToExit" xml:space="preserve">
+    <value>再按一次退出</value>
+  </data>
+  <data name="ShareLinkTitle" xml:space="preserve">
+    <value>分享链接</value>
+  </data>
+  <data name="CastPageTitle" xml:space="preserve">
+    <value>投屏到设备</value>
+  </data>
+  <data name="CastAvailableDevices" xml:space="preserve">
+    <value>可用设备：</value>
+  </data>
+  <data name="CastSearchingDevices" xml:space="preserve">
+    <value>正在搜索可用设备 ...</value>
+  </data>
+  <data name="ToastCastStopped" xml:space="preserve">
+    <value>已停止投屏</value>
+  </data>
+  <data name="ConfirmCastToDevice" xml:space="preserve">
+    <value>将 {0} 投屏到设备 &quot;{1}&quot;？</value>
+  </data>
+  <data name="ToastCastStarted" xml:space="preserve">
+    <value>已开始将 {0} 投屏到设备 &quot;{1}&quot;</value>
+  </data>
+  <data name="FilterPageTitle" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="FilterOnlyFavorites" xml:space="preserve">
+    <value>仅收藏</value>
+  </data>
+  <data name="FilterTvRadio" xml:space="preserve">
+    <value>电视/广播</value>
+  </data>
+  <data name="FilterGroup" xml:space="preserve">
+    <value>分组</value>
+  </data>
+  <data name="FilterName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="FilterNamePlaceholder" xml:space="preserve">
+    <value>输入频道名称或部分名称</value>
+  </data>
+  <data name="FilterClearAll" xml:space="preserve">
+    <value>清除所有筛选</value>
+  </data>
+  <data name="QualitiesPageTitle" xml:space="preserve">
+    <value>画质</value>
+  </data>
+  <data name="TimerPageTitle" xml:space="preserve">
+    <value>定时器</value>
+  </data>
+  <data name="TimerDisabled" xml:space="preserve">
+    <value>定时器已禁用</value>
+  </data>
+  <data name="TimerShutdownInMinutes" xml:space="preserve">
+    <value>{0} 分钟后关闭</value>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="SettingsActiveIPTV" xml:space="preserve">
+    <value>当前 IPTV</value>
+  </data>
+  <data name="SettingsSledovaniTVCredentials" xml:space="preserve">
+    <value>SledovaniTV 凭据</value>
+  </data>
+  <data name="SettingsUsernameEmail" xml:space="preserve">
+    <value>用户名 (邮箱)</value>
+  </data>
+  <data name="SettingsUsernamePlaceholder" xml:space="preserve">
+    <value>输入用户名</value>
+  </data>
+  <data name="SettingsPassword" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="SettingsPasswordPlaceholder" xml:space="preserve">
+    <value>输入密码</value>
+  </data>
+  <data name="SettingsShowAdultChannels" xml:space="preserve">
+    <value>显示成人频道</value>
+  </data>
+  <data name="SettingsParentalPIN" xml:space="preserve">
+    <value>家长锁 (PIN)</value>
+  </data>
+  <data name="SettingsParentalPINPlaceholder" xml:space="preserve">
+    <value>输入 PIN</value>
+  </data>
+  <data name="SettingsShowPairedDevice" xml:space="preserve">
+    <value>显示已配对设备信息</value>
+  </data>
+  <data name="SettingsDeviceId" xml:space="preserve">
+    <value>设备 ID</value>
+  </data>
+  <data name="SettingsDeviceIdPlaceholder" xml:space="preserve">
+    <value>设备 ID</value>
+  </data>
+  <data name="SettingsDevicePasswordPlaceholder" xml:space="preserve">
+    <value>设备密码</value>
+  </data>
+  <data name="SettingsDeviceIdNote" xml:space="preserve">
+    <value>设备 ID 和密码可在网页浏览器 Cookie 中找到。</value>
+  </data>
+  <data name="SettingsDeactivateDevice" xml:space="preserve">
+    <value>停用设备</value>
+  </data>
+  <data name="SettingsFreeTVNote" xml:space="preserve">
+    <value>Free-TV 从 Free-TV/IPTV 项目加载公开可用的免费电视频道列表。</value>
+  </data>
+  <data name="SettingsIPTVOrgHeader" xml:space="preserve">
+    <value>iptv-org 设置</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlLabel" xml:space="preserve">
+    <value>播放列表 URL (M3U)</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlNote" xml:space="preserve">
+    <value>留空以使用默认全球播放列表 (https://iptv-org.github.io/iptv/index.m3u)，或输入国家/分类播放列表 URL (例如 https://iptv-org.github.io/iptv/countries/cz.m3u)。</value>
+  </data>
+  <data name="SettingsKukiCredentials" xml:space="preserve">
+    <value>KUKI 凭据</value>
+  </data>
+  <data name="SettingsKukiSN" xml:space="preserve">
+    <value>设备序列号 (S/N)</value>
+  </data>
+  <data name="SettingsKukiSNPlaceholder" xml:space="preserve">
+    <value>输入移动设备 S/N</value>
+  </data>
+  <data name="SettingsKukiSNNote" xml:space="preserve">
+    <value>设备 S/N 可在 Kuki 移动应用设置或浏览器 Cookie 中找到。示例：kuki2.0_BWACfndNJcJ6fF8Eb0IYbT8v8QRqaLjoY3x1GI1MLJlWWyl4s7UrKSjg</value>
+  </data>
+  <data name="SettingsO2TVCredentials" xml:space="preserve">
+    <value>O2 TV 凭据</value>
+  </data>
+  <data name="SettingsAutoPlay" xml:space="preserve">
+    <value>启动时自动播放</value>
+  </data>
+  <data name="SettingsAutoPlayTitle" xml:space="preserve">
+    <value>启动时频道</value>
+  </data>
+  <data name="SettingsAutoPlayNone" xml:space="preserve">
+    <value>不启动任何频道</value>
+  </data>
+  <data name="SettingsAutoPlayLast" xml:space="preserve">
+    <value>上次选择的频道</value>
+  </data>
+  <data name="SettingsFontSize" xml:space="preserve">
+    <value>字体大小</value>
+  </data>
+  <data name="FontSizeNormal" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="FontSizeIncreased" xml:space="preserve">
+    <value>较大</value>
+  </data>
+  <data name="FontSizeLarge" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="FontSizeLargePlus" xml:space="preserve">
+    <value>大 +</value>
+  </data>
+  <data name="FontSizeHuge" xml:space="preserve">
+    <value>超大</value>
+  </data>
+  <data name="FontSizeHugePlus" xml:space="preserve">
+    <value>超大 +</value>
+  </data>
+  <data name="SettingsFullscreen" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="SettingsInternalPlayer" xml:space="preserve">
+    <value>内置播放器</value>
+  </data>
+  <data name="SettingsPlayOnBackground" xml:space="preserve">
+    <value>后台运行</value>
+  </data>
+  <data name="SettingsRecordFolder" xml:space="preserve">
+    <value>录制文件夹：</value>
+  </data>
+  <data name="SettingsWriteToSDCard" xml:space="preserve">
+    <value>录制到 SD 卡</value>
+  </data>
+  <data name="SettingsAllowRemoteAccess" xml:space="preserve">
+    <value>允许远程控制</value>
+  </data>
+  <data name="SettingsIP" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="SettingsPort" xml:space="preserve">
+    <value>端口</value>
+  </data>
+  <data name="SettingsSecurityKey" xml:space="preserve">
+    <value>安全密钥</value>
+  </data>
+  <data name="SettingsRemoteAppHint" xml:space="preserve">
+    <value>如需远程控制，请使用应用</value>
+  </data>
+  <data name="ConfirmDeactivateDevice" xml:space="preserve">
+    <value>确定要停用此设备吗？下次登录时将作为新设备激活。</value>
+  </data>
+  <data name="ConfirmBatteryOptimization" xml:space="preserve">
+    <value>后台运行时，请确保应用不会被电池优化终止。前往设置？</value>
+  </data>
+  <data name="ConfirmRestartAfterSettings" xml:space="preserve">
+    <value>设置更改将在重启后完全生效。退出应用？</value>
+  </data>
+  <data name="ErrorPortRequired" xml:space="preserve">
+    <value>必须填写端口</value>
+  </data>
+  <data name="ErrorInvalidPort" xml:space="preserve">
+    <value>无效的端口号</value>
+  </data>
+  <data name="ErrorIPEmpty" xml:space="preserve">
+    <value>IP 地址不能为空</value>
+  </data>
+  <data name="WarningPairedCredentials" xml:space="preserve">
+    <value>仅在完全清楚后果的情况下编辑已配对设备凭据。更改它们可能会导致设备停用！</value>
+  </data>
+  <data name="HelpPageTitle" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="HelpGesturesHeader" xml:space="preserve">
+    <value>播放手势</value>
+  </data>
+  <data name="HelpGesturesNote" xml:space="preserve">
+    <value>- 可在视频或视频预览上使用的手势</value>
+  </data>
+  <data name="HelpSingleTap" xml:space="preserve">
+    <value>单击</value>
+  </data>
+  <data name="HelpSingleTapDesc" xml:space="preserve">
+    <value>显示当前正在播放的节目标题</value>
+  </data>
+  <data name="HelpNextTap" xml:space="preserve">
+    <value>再次点击</value>
+  </data>
+  <data name="HelpNextTapDesc" xml:space="preserve">
+    <value>显示下一个节目标题</value>
+  </data>
+  <data name="HelpLongPress" xml:space="preserve">
+    <value>长按</value>
+  </data>
+  <data name="HelpLongPressDesc" xml:space="preserve">
+    <value>显示菜单</value>
+  </data>
+  <data name="HelpDoubleTap" xml:space="preserve">
+    <value>双击</value>
+  </data>
+  <data name="HelpDoubleTapDesc" xml:space="preserve">
+    <value>在预览和全屏之间切换</value>
+  </data>
+  <data name="HelpSwipeRight" xml:space="preserve">
+    <value>向右滑动</value>
+  </data>
+  <data name="HelpSwipeRightDesc1" xml:space="preserve">
+    <value>全屏 - 视频切换至预览</value>
+  </data>
+  <data name="HelpSwipeRightDesc2" xml:space="preserve">
+    <value>预览 - 停止</value>
+  </data>
+  <data name="HelpSwipeLeft" xml:space="preserve">
+    <value>向左滑动</value>
+  </data>
+  <data name="HelpSwipeUp" xml:space="preserve">
+    <value>向上滑动</value>
+  </data>
+  <data name="HelpSwipeUpDesc" xml:space="preserve">
+    <value>上一个频道</value>
+  </data>
+  <data name="HelpSwipeDown" xml:space="preserve">
+    <value>向下滑动</value>
+  </data>
+  <data name="HelpSwipeDownDesc" xml:space="preserve">
+    <value>下一个频道</value>
+  </data>
+  <data name="HelpKeysHeader" xml:space="preserve">
+    <value>按键</value>
+  </data>
+  <data name="HelpKeysNav" xml:space="preserve">
+    <value>更改所选频道，应用内导航</value>
+  </data>
+  <data name="HelpKeysNavDesc1" xml:space="preserve">
+    <value>Down/Up, R1/L1, W/S, NumPad2/NumPad8</value>
+  </data>
+  <data name="HelpKeysNavDesc2" xml:space="preserve">
+    <value>Left/Right, A/D, B/F, NumPad4/NumPad6, Brackets, F2/F3, ⏮ ⏭</value>
+  </data>
+  <data name="HelpKeysJump10" xml:space="preserve">
+    <value>下/上一个频道（10 个位置）</value>
+  </data>
+  <data name="HelpKeysJump10Desc" xml:space="preserve">
+    <value>PageUp/PageDown, ⏪ ⏩</value>
+  </data>
+  <data name="HelpKeysFirstLast" xml:space="preserve">
+    <value>第一个/最后一个频道</value>
+  </data>
+  <data name="HelpKeysFirstLastDesc" xml:space="preserve">
+    <value>Home/End</value>
+  </data>
+  <data name="HelpKeysPlay" xml:space="preserve">
+    <value>播放所选频道</value>
+  </data>
+  <data name="HelpKeysPlayDesc" xml:space="preserve">
+    <value>OK, Enter, Space, Media Play, R2, NumPad5, Start, F6, Caps lock, Comma, Semicolon, Tilde</value>
+  </data>
+  <data name="HelpKeysMenu" xml:space="preserve">
+    <value>显示菜单</value>
+  </data>
+  <data name="HelpKeysMenuDesc1" xml:space="preserve">
+    <value>Long press OK/Enter/Space/Media Play/R2/NumPad5/Start/F6/Caps lock/Comma/Semicolon/Tilde</value>
+  </data>
+  <data name="HelpKeysMenuDesc2" xml:space="preserve">
+    <value>Guide, Info, L2, I, G, F1,F8, Menu, Tab, NumPad+, Equals, Slash, Insert</value>
+  </data>
+  <data name="HelpKeysNumber" xml:space="preserve">
+    <value>按数字播放频道</value>
+  </data>
+  <data name="HelpKeysStop" xml:space="preserve">
+    <value>停止/返回</value>
+  </data>
+  <data name="HelpKeysStopDesc" xml:space="preserve">
+    <value>F4,F7, Escape, Back, Media Pause/Stop/Close, NumPad-, Delete, button X/Select, Left alt, Period, Apostrophe</value>
+  </data>
+  <data name="HelpKeysRefresh" xml:space="preserve">
+    <value>刷新已加载的频道</value>
+  </data>
+  <data name="HelpKeysRefreshDesc" xml:space="preserve">
+    <value>F5, F10, NumPad0, Green button</value>
+  </data>
+  <data name="HelpKeysProgramInfo" xml:space="preserve">
+    <value>播放时显示当前或下一个节目标题</value>
+  </data>
+  <data name="HelpKeysPrevChannel" xml:space="preserve">
+    <value>播放时播放上一个频道</value>
+  </data>
+  <data name="HelpKeysPrevChannelDesc" xml:space="preserve">
+    <value>左</value>
+  </data>
+  <data name="HelpKeysRecord" xml:space="preserve">
+    <value>开始/停止录制</value>
+  </data>
+  <data name="HelpKeysRecordDesc" xml:space="preserve">
+    <value>Red button, F9, R, Record</value>
+  </data>
+  <data name="HelpKeysAudio" xml:space="preserve">
+    <value>切换音轨</value>
+  </data>
+  <data name="HelpKeysAudioDesc" xml:space="preserve">
+    <value>Blue button, F12, K, Left shift</value>
+  </data>
+  <data name="HelpKeysFav" xml:space="preserve">
+    <value>添加到收藏/从收藏中移除</value>
+  </data>
+  <data name="HelpKeysFavDesc" xml:space="preserve">
+    <value>Yellow button, F11, L</value>
+  </data>
+  <data name="ToastConfigLoaded" xml:space="preserve">
+    <value>已从文件加载配置</value>
+  </data>
+  <data name="NotificationRecording" xml:space="preserve">
+    <value>正在录制</value>
+  </data>
+  <data name="ToastSDPermissionDenied" xml:space="preserve">
+    <value>写入 SD 卡的权限被拒绝。</value>
+  </data>
+  <data name="NotificationStopRecording" xml:space="preserve">
+    <value>停止录制</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>系统默认</value>
+  </data>
+</root>

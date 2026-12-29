@@ -5,6 +5,7 @@ using Microsoft.Maui.Controls.Xaml;
 using Microsoft.Maui.Devices;
 using Microsoft.Maui.Graphics;
 using OnlineTelevizor.Models;
+using OnlineTelevizor.Resources.Strings;
 using OnlineTelevizor.Services;
 using OnlineTelevizor.ViewModels;
 using System;
@@ -59,7 +60,7 @@ namespace OnlineTelevizor.Views
 
             AppMessenger.Subscribe<string>(this, BaseViewModel.MSG_RequestBatterySettings, async (_) =>
             {
-                if (await _dialogService.Confirm("Při běhu na pozadí je nutné zajistit, aby se aplikace kvůli optimalizaci baterie neukončovala. Přejít do nastavení?"))
+                if (await _dialogService.Confirm(AppResources.ConfirmBatteryOptimization))
                 {
                     AppMessenger.Send(BaseViewModel.MSG_SetBatterySettings, this);
                 }
@@ -82,7 +83,7 @@ namespace OnlineTelevizor.Views
 
             try
             {
-                if (!await _dialogService.Confirm("Změna nastavení se plně projeví až po restartu. Ukončit aplikaci?"))
+                if (!await _dialogService.Confirm(AppResources.ConfirmRestartAfterSettings))
                     return;
 
                 AppMessenger.Send(BaseViewModel.MSG_StopPlayInternalNotificationAndQuit, this);
@@ -111,14 +112,14 @@ namespace OnlineTelevizor.Views
         {
             if (string.IsNullOrEmpty(PortEntry.Text))
             {
-                await _dialogService.Information("Port musí být vyplněn");
+                await _dialogService.Information(AppResources.ErrorPortRequired);
                 PortEntry.Text = "49152";
                 return;
             }
 
             if (!int.TryParse(PortEntry.Text, out var port) || port < 0 || port > 65535)
             {
-                await _dialogService.Information("Neplatné číslo portu");
+                await _dialogService.Information(AppResources.ErrorInvalidPort);
                 PortEntry.Text = "49152";
             }
         }
@@ -127,7 +128,7 @@ namespace OnlineTelevizor.Views
         {
             if (string.IsNullOrEmpty(IPEntry.Text))
             {
-                await _dialogService.Information("IP adresa nemůže být prázdná");
+                await _dialogService.Information(AppResources.ErrorIPEmpty);
                 try
                 {
                     var ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
@@ -165,6 +166,7 @@ namespace OnlineTelevizor.Views
 
                 .AddItem(KeyboardFocusableItem.CreateFrom("AutoPlay", new List<View> { AutoPlayBoxView, LastChannelAutoPlayPicker }))
                 .AddItem(KeyboardFocusableItem.CreateFrom("FontSize", new List<View> { FontSizeBoxView, FontSizePicker }))
+                .AddItem(KeyboardFocusableItem.CreateFrom("Language", new List<View> { LanguageBoxView, LanguagePicker }))
                 .AddItem(KeyboardFocusableItem.CreateFrom("Fullscreen", new List<View> { FullscreenBoxView, FullscreenSwitch }))
                 .AddItem(KeyboardFocusableItem.CreateFrom("PlayInternal", new List<View> { PlayInternalBoxView, UseInternalPlayerSwitch }))
                 .AddItem(KeyboardFocusableItem.CreateFrom("PlayOnBackground", new List<View> { PlayOnBackgroundBoxView, PlayOnBackgroundSwitch }))
@@ -306,6 +308,7 @@ namespace OnlineTelevizor.Views
                         case "O2Password": O2TVPasswordEntry.Focus(); break;
                         case "AutoPlay": LastChannelAutoPlayPicker.Focus(); break;
                         case "FontSize": FontSizePicker.Focus(); break;
+                        case "Language": LanguagePicker.Focus(); break;
                         case "Fullscreen": FullscreenSwitch.IsToggled = !FullscreenSwitch.IsToggled; break;
                         case "PlayInternal": UseInternalPlayerSwitch.IsToggled = !UseInternalPlayerSwitch.IsToggled; break;
                         case "PlayOnBackground": PlayOnBackgroundSwitch.IsToggled = !PlayOnBackgroundSwitch.IsToggled; break;
@@ -362,7 +365,7 @@ namespace OnlineTelevizor.Views
 
             MainThread.BeginInvokeOnMainThread(async () =>
             {
-                await _dialogService.Information("Přístupové údaje spárovaného zařízení upravujte jen v případě, že opravdu víte, co děláte. Změna údajů může způsobit deaktivaci zařízení! Zařízení je sice možné znovu aktivovat, počet nových aktivací za měsíc je ale omezen.");
+                await _dialogService.Information(AppResources.WarningPairedCredentials);
             });
         }
 

@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Online Televizor</value>
+  </data>
+  <data name="CommonOK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>Ya</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>Tidak</value>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="CommonCancelAction" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="CommonStop" xml:space="preserve">
+    <value>Berhenti</value>
+  </data>
+  <data name="CommonQuit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="DialogConfirmTitle" xml:space="preserve">
+    <value>Konfirmasi</value>
+  </data>
+  <data name="DialogInfoTitle" xml:space="preserve">
+    <value>Informasi</value>
+  </data>
+  <data name="DialogSelectTitle" xml:space="preserve">
+    <value>Pilihan</value>
+  </data>
+  <data name="ToolbarHelp" xml:space="preserve">
+    <value>Bantuan</value>
+  </data>
+  <data name="ToolbarFilter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="ToolbarQuality" xml:space="preserve">
+    <value>Kualitas</value>
+  </data>
+  <data name="ToolbarMenu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="MenuPlay" xml:space="preserve">
+    <value>Putar</value>
+  </data>
+  <data name="MenuPlayInPreview" xml:space="preserve">
+    <value>Putar di pratinjau</value>
+  </data>
+  <data name="MenuPlayInFullscreen" xml:space="preserve">
+    <value>Putar layar penuh</value>
+  </data>
+  <data name="MenuCast" xml:space="preserve">
+    <value>Cast ..</value>
+  </data>
+  <data name="MenuStopCast" xml:space="preserve">
+    <value>Hentikan cast</value>
+  </data>
+  <data name="MenuOpenLink" xml:space="preserve">
+    <value>Buka tautan</value>
+  </data>
+  <data name="MenuChangeAudioTrack" xml:space="preserve">
+    <value>Ubah trek audio</value>
+  </data>
+  <data name="MenuSubtitles" xml:space="preserve">
+    <value>Subtitel</value>
+  </data>
+  <data name="MenuAddToFav" xml:space="preserve">
+    <value>Tambah ke favorit</value>
+  </data>
+  <data name="MenuRemoveFromFav" xml:space="preserve">
+    <value>Hapus dari favorit</value>
+  </data>
+  <data name="MenuRecordToFile" xml:space="preserve">
+    <value>Rekam ke file ..</value>
+  </data>
+  <data name="MenuStopRecord" xml:space="preserve">
+    <value>Hentikan rekaman</value>
+  </data>
+  <data name="MenuSetTimer" xml:space="preserve">
+    <value>Atur timer tidur ..</value>
+  </data>
+  <data name="MenuCancelTimer" xml:space="preserve">
+    <value>Batalkan timer tidur ..</value>
+  </data>
+  <data name="MenuExitApp" xml:space="preserve">
+    <value>Keluar dari aplikasi</value>
+  </data>
+  <data name="ConfirmCancelTimer" xml:space="preserve">
+    <value>Batalkan timer tidur?</value>
+  </data>
+  <data name="ConfirmExitApp" xml:space="preserve">
+    <value>Keluar dari aplikasi?</value>
+  </data>
+  <data name="ErrorInsufficientSpace" xml:space="preserve">
+    <value>Ruang kosong tidak cukup</value>
+  </data>
+  <data name="SelectAudioTrackTitle" xml:space="preserve">
+    <value>Pilih trek audio</value>
+  </data>
+  <data name="ToastAddedToFav" xml:space="preserve">
+    <value>{0} - ditambahkan ke favorit</value>
+  </data>
+  <data name="ToastRemovedFromFav" xml:space="preserve">
+    <value>{0} - dihapus dari favorit</value>
+  </data>
+  <data name="RecordRequires1GB" xml:space="preserve">
+    <value>Perekaman tidak memungkinkan, diperlukan setidaknya 1 GB ruang kosong</value>
+  </data>
+  <data name="RecordSaveFolder" xml:space="preserve">
+    <value>File akan disimpan ke folder {0}</value>
+  </data>
+  <data name="RecordBackgroundWarning" xml:space="preserve">
+    <value>Peringatan: pemutaran latar belakang dinonaktifkan di pengaturan, pemutaran akan berhenti setelah meninggalkan aplikasi!</value>
+  </data>
+  <data name="RecordStartConfirm" xml:space="preserve">
+    <value>Mulai merekam saluran {0}?</value>
+  </data>
+  <data name="ToastRecordStarted" xml:space="preserve">
+    <value>Perekaman dimulai</value>
+  </data>
+  <data name="ToastRecordStopped" xml:space="preserve">
+    <value>Perekaman dihentikan</value>
+  </data>
+  <data name="StatusUpdatingChannels" xml:space="preserve">
+    <value>Memperbarui saluran...</value>
+  </data>
+  <data name="StatusIPTVUnavailable" xml:space="preserve">
+    <value>IPTV tidak tersedia</value>
+  </data>
+  <data name="StatusConnectionError" xml:space="preserve">
+    <value>Kesalahan koneksi</value>
+  </data>
+  <data name="StatusEmptyCredentials" xml:space="preserve">
+    <value>Kredensial belum diisi</value>
+  </data>
+  <data name="StatusLoginError" xml:space="preserve">
+    <value>Kesalahan login IPTV</value>
+  </data>
+  <data name="StatusUserLoggedIn" xml:space="preserve">
+    <value>Pengguna masuk</value>
+  </data>
+  <data name="StatusInvalidCredentials" xml:space="preserve">
+    <value>Kredensial tidak valid</value>
+  </data>
+  <data name="StatusBadPin" xml:space="preserve">
+    <value>PIN tidak valid</value>
+  </data>
+  <data name="StatusNoChannels" xml:space="preserve">
+    <value>{0}Tidak ada saluran tersedia</value>
+  </data>
+  <data name="StatusFilteredChannels" xml:space="preserve">
+    <value>{0}Menampilkan {1} dari {2} saluran</value>
+  </data>
+  <data name="StatusLoaded1Channel" xml:space="preserve">
+    <value>{0}1 saluran dimuat</value>
+  </data>
+  <data name="StatusLoadedFewChannels" xml:space="preserve">
+    <value>{0}{1} saluran dimuat</value>
+  </data>
+  <data name="StatusLoadedManyChannels" xml:space="preserve">
+    <value>{0}{1} saluran dimuat</value>
+  </data>
+  <data name="EmptyCredentialsTitle" xml:space="preserve">
+    <value>Kredensial belum diisi</value>
+  </data>
+  <data name="EmptyCredentialsMessage" xml:space="preserve">
+    <value>Untuk menonton TV langsung, Anda harus menjadi pengguna SledovaniTV atau Kuki dan mengisi kredensial di pengaturan.</value>
+  </data>
+  <data name="GoToSettings" xml:space="preserve">
+    <value>Buka pengaturan</value>
+  </data>
+  <data name="ToastRemoteStarted" xml:space="preserve">
+    <value>Kontrol jarak jauh dimulai</value>
+  </data>
+  <data name="ToastNoAudioTrack" xml:space="preserve">
+    <value>Tidak ada trek audio ditemukan</value>
+  </data>
+  <data name="ToastAudioTrackSelected" xml:space="preserve">
+    <value>Trek audio dipilih: {0}</value>
+  </data>
+  <data name="ToastPressAgainToExit" xml:space="preserve">
+    <value>Tekan lagi untuk keluar</value>
+  </data>
+  <data name="ShareLinkTitle" xml:space="preserve">
+    <value>Bagikan tautan</value>
+  </data>
+  <data name="CastPageTitle" xml:space="preserve">
+    <value>Cast ke perangkat</value>
+  </data>
+  <data name="CastAvailableDevices" xml:space="preserve">
+    <value>Perangkat yang tersedia:</value>
+  </data>
+  <data name="CastSearchingDevices" xml:space="preserve">
+    <value>Mencari perangkat yang tersedia ...</value>
+  </data>
+  <data name="ToastCastStopped" xml:space="preserve">
+    <value>Cast dihentikan</value>
+  </data>
+  <data name="ConfirmCastToDevice" xml:space="preserve">
+    <value>Cast {0} ke perangkat &quot;{1}&quot;?</value>
+  </data>
+  <data name="ToastCastStarted" xml:space="preserve">
+    <value>Memulai cast {0} ke perangkat &quot;{1}&quot;</value>
+  </data>
+  <data name="FilterPageTitle" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="FilterOnlyFavorites" xml:space="preserve">
+    <value>Hanya favorit</value>
+  </data>
+  <data name="FilterTvRadio" xml:space="preserve">
+    <value>TV/Radio</value>
+  </data>
+  <data name="FilterGroup" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="FilterName" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="FilterNamePlaceholder" xml:space="preserve">
+    <value>Masukkan nama saluran atau sebagiannya</value>
+  </data>
+  <data name="FilterClearAll" xml:space="preserve">
+    <value>Hapus semua filter</value>
+  </data>
+  <data name="QualitiesPageTitle" xml:space="preserve">
+    <value>Kualitas</value>
+  </data>
+  <data name="TimerPageTitle" xml:space="preserve">
+    <value>Timer</value>
+  </data>
+  <data name="TimerDisabled" xml:space="preserve">
+    <value>Timer dinonaktifkan</value>
+  </data>
+  <data name="TimerShutdownInMinutes" xml:space="preserve">
+    <value>Matikan dalam {0} menit</value>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="SettingsActiveIPTV" xml:space="preserve">
+    <value>IPTV Aktif</value>
+  </data>
+  <data name="SettingsSledovaniTVCredentials" xml:space="preserve">
+    <value>Kredensial SledovaniTV</value>
+  </data>
+  <data name="SettingsUsernameEmail" xml:space="preserve">
+    <value>Nama pengguna (email)</value>
+  </data>
+  <data name="SettingsUsernamePlaceholder" xml:space="preserve">
+    <value>Masukkan nama pengguna</value>
+  </data>
+  <data name="SettingsPassword" xml:space="preserve">
+    <value>Kata sandi</value>
+  </data>
+  <data name="SettingsPasswordPlaceholder" xml:space="preserve">
+    <value>Masukkan kata sandi</value>
+  </data>
+  <data name="SettingsShowAdultChannels" xml:space="preserve">
+    <value>Tampilkan saluran dewasa</value>
+  </data>
+  <data name="SettingsParentalPIN" xml:space="preserve">
+    <value>Kunci orang tua (PIN)</value>
+  </data>
+  <data name="SettingsParentalPINPlaceholder" xml:space="preserve">
+    <value>Masukkan PIN</value>
+  </data>
+  <data name="SettingsShowPairedDevice" xml:space="preserve">
+    <value>Tampilkan info perangkat terpasang</value>
+  </data>
+  <data name="SettingsDeviceId" xml:space="preserve">
+    <value>ID Perangkat</value>
+  </data>
+  <data name="SettingsDeviceIdPlaceholder" xml:space="preserve">
+    <value>ID Perangkat</value>
+  </data>
+  <data name="SettingsDevicePasswordPlaceholder" xml:space="preserve">
+    <value>Kata sandi perangkat</value>
+  </data>
+  <data name="SettingsDeviceIdNote" xml:space="preserve">
+    <value>ID dan kata sandi perangkat dapat ditemukan di cookie browser web.</value>
+  </data>
+  <data name="SettingsDeactivateDevice" xml:space="preserve">
+    <value>Nonaktifkan perangkat</value>
+  </data>
+  <data name="SettingsFreeTVNote" xml:space="preserve">
+    <value>Free-TV memuat daftar saluran TV gratis yang tersedia untuk umum dari proyek Free-TV/IPTV.</value>
+  </data>
+  <data name="SettingsIPTVOrgHeader" xml:space="preserve">
+    <value>Pengaturan iptv-org</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlLabel" xml:space="preserve">
+    <value>URL Playlist (M3U)</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlNote" xml:space="preserve">
+    <value>Biarkan kosong untuk playlist global default (https://iptv-org.github.io/iptv/index.m3u) atau masukkan URL playlist negara/kategori (mis. https://iptv-org.github.io/iptv/countries/cz.m3u).</value>
+  </data>
+  <data name="SettingsKukiCredentials" xml:space="preserve">
+    <value>Kredensial KUKI</value>
+  </data>
+  <data name="SettingsKukiSN" xml:space="preserve">
+    <value>S/N Perangkat</value>
+  </data>
+  <data name="SettingsKukiSNPlaceholder" xml:space="preserve">
+    <value>Masukkan S/N perangkat seluler</value>
+  </data>
+  <data name="SettingsKukiSNNote" xml:space="preserve">
+    <value>S/N perangkat dapat ditemukan di pengaturan aplikasi seluler Kuki atau di cookie browser web. Contoh: kuki2.0_BWACfndNJcJ6fF8Eb0IYbT8v8QRqaLjoY3x1GI1MLJlWWyl4s7UrKSjg</value>
+  </data>
+  <data name="SettingsO2TVCredentials" xml:space="preserve">
+    <value>Kredensial O2 TV</value>
+  </data>
+  <data name="SettingsAutoPlay" xml:space="preserve">
+    <value>Putar otomatis saat mulai</value>
+  </data>
+  <data name="SettingsAutoPlayTitle" xml:space="preserve">
+    <value>Saluran saat mulai</value>
+  </data>
+  <data name="SettingsAutoPlayNone" xml:space="preserve">
+    <value>Jangan mulai saluran apa pun</value>
+  </data>
+  <data name="SettingsAutoPlayLast" xml:space="preserve">
+    <value>Saluran terakhir dipilih</value>
+  </data>
+  <data name="SettingsFontSize" xml:space="preserve">
+    <value>Ukuran font</value>
+  </data>
+  <data name="FontSizeNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="FontSizeIncreased" xml:space="preserve">
+    <value>Lebih besar</value>
+  </data>
+  <data name="FontSizeLarge" xml:space="preserve">
+    <value>Besar</value>
+  </data>
+  <data name="FontSizeLargePlus" xml:space="preserve">
+    <value>Besar +</value>
+  </data>
+  <data name="FontSizeHuge" xml:space="preserve">
+    <value>Sangat besar</value>
+  </data>
+  <data name="FontSizeHugePlus" xml:space="preserve">
+    <value>Sangat besar +</value>
+  </data>
+  <data name="SettingsFullscreen" xml:space="preserve">
+    <value>Layar penuh</value>
+  </data>
+  <data name="SettingsInternalPlayer" xml:space="preserve">
+    <value>Pemutar internal</value>
+  </data>
+  <data name="SettingsPlayOnBackground" xml:space="preserve">
+    <value>Jalankan di latar belakang</value>
+  </data>
+  <data name="SettingsRecordFolder" xml:space="preserve">
+    <value>Folder rekaman:</value>
+  </data>
+  <data name="SettingsWriteToSDCard" xml:space="preserve">
+    <value>Rekam ke kartu SD</value>
+  </data>
+  <data name="SettingsAllowRemoteAccess" xml:space="preserve">
+    <value>Izinkan kontrol jarak jauh</value>
+  </data>
+  <data name="SettingsIP" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="SettingsPort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="SettingsSecurityKey" xml:space="preserve">
+    <value>Kunci keamanan</value>
+  </data>
+  <data name="SettingsRemoteAppHint" xml:space="preserve">
+    <value>Untuk kontrol jarak jauh, gunakan aplikasi</value>
+  </data>
+  <data name="ConfirmDeactivateDevice" xml:space="preserve">
+    <value>Yakin ingin menonaktifkan perangkat ini? Perangkat akan diaktifkan sebagai perangkat baru pada login berikutnya.</value>
+  </data>
+  <data name="ConfirmBatteryOptimization" xml:space="preserve">
+    <value>Saat berjalan di latar belakang, pastikan aplikasi tidak dihentikan oleh pengoptimalan baterai. Buka pengaturan?</value>
+  </data>
+  <data name="ConfirmRestartAfterSettings" xml:space="preserve">
+    <value>Perubahan pengaturan akan berlaku penuh setelah mulai ulang. Keluar dari aplikasi?</value>
+  </data>
+  <data name="ErrorPortRequired" xml:space="preserve">
+    <value>Port harus diisi</value>
+  </data>
+  <data name="ErrorInvalidPort" xml:space="preserve">
+    <value>Nomor port tidak valid</value>
+  </data>
+  <data name="ErrorIPEmpty" xml:space="preserve">
+    <value>Alamat IP tidak boleh kosong</value>
+  </data>
+  <data name="WarningPairedCredentials" xml:space="preserve">
+    <value>Edit kredensial perangkat terpasang hanya jika Anda benar-benar tahu apa yang Anda lakukan. Mengubahnya dapat menonaktifkan perangkat!</value>
+  </data>
+  <data name="HelpPageTitle" xml:space="preserve">
+    <value>Bantuan</value>
+  </data>
+  <data name="HelpGesturesHeader" xml:space="preserve">
+    <value>Gestur pemutaran</value>
+  </data>
+  <data name="HelpGesturesNote" xml:space="preserve">
+    <value>- gestur yang dapat digunakan pada video atau pratinjau video</value>
+  </data>
+  <data name="HelpSingleTap" xml:space="preserve">
+    <value>Ketuk sekali</value>
+  </data>
+  <data name="HelpSingleTapDesc" xml:space="preserve">
+    <value>Tampilkan judul program yang sedang diputar</value>
+  </data>
+  <data name="HelpNextTap" xml:space="preserve">
+    <value>Ketuk berikutnya</value>
+  </data>
+  <data name="HelpNextTapDesc" xml:space="preserve">
+    <value>Tampilkan judul program berikutnya</value>
+  </data>
+  <data name="HelpLongPress" xml:space="preserve">
+    <value>Tekan lama</value>
+  </data>
+  <data name="HelpLongPressDesc" xml:space="preserve">
+    <value>Tampilkan menu</value>
+  </data>
+  <data name="HelpDoubleTap" xml:space="preserve">
+    <value>Ketuk dua kali</value>
+  </data>
+  <data name="HelpDoubleTapDesc" xml:space="preserve">
+    <value>Beralih antara pratinjau dan layar penuh</value>
+  </data>
+  <data name="HelpSwipeRight" xml:space="preserve">
+    <value>Geser ke kanan</value>
+  </data>
+  <data name="HelpSwipeRightDesc1" xml:space="preserve">
+    <value>Layar penuh - video ke pratinjau</value>
+  </data>
+  <data name="HelpSwipeRightDesc2" xml:space="preserve">
+    <value>Pratinjau - Berhenti</value>
+  </data>
+  <data name="HelpSwipeLeft" xml:space="preserve">
+    <value>Geser ke kiri</value>
+  </data>
+  <data name="HelpSwipeUp" xml:space="preserve">
+    <value>Geser ke atas</value>
+  </data>
+  <data name="HelpSwipeUpDesc" xml:space="preserve">
+    <value>Saluran sebelumnya</value>
+  </data>
+  <data name="HelpSwipeDown" xml:space="preserve">
+    <value>Geser ke bawah</value>
+  </data>
+  <data name="HelpSwipeDownDesc" xml:space="preserve">
+    <value>Saluran berikutnya</value>
+  </data>
+  <data name="HelpKeysHeader" xml:space="preserve">
+    <value>Tombol</value>
+  </data>
+  <data name="HelpKeysNav" xml:space="preserve">
+    <value>Ubah saluran terpilih, navigasi aplikasi</value>
+  </data>
+  <data name="HelpKeysNavDesc1" xml:space="preserve">
+    <value>Down/Up, R1/L1, W/S, NumPad2/NumPad8</value>
+  </data>
+  <data name="HelpKeysNavDesc2" xml:space="preserve">
+    <value>Left/Right, A/D, B/F, NumPad4/NumPad6, Brackets, F2/F3, ⏮ ⏭</value>
+  </data>
+  <data name="HelpKeysJump10" xml:space="preserve">
+    <value>Saluran berikutnya/sebelumnya (10 posisi)</value>
+  </data>
+  <data name="HelpKeysJump10Desc" xml:space="preserve">
+    <value>PageUp/PageDown, ⏪ ⏩</value>
+  </data>
+  <data name="HelpKeysFirstLast" xml:space="preserve">
+    <value>Saluran pertama/terakhir</value>
+  </data>
+  <data name="HelpKeysFirstLastDesc" xml:space="preserve">
+    <value>Home/End</value>
+  </data>
+  <data name="HelpKeysPlay" xml:space="preserve">
+    <value>Putar saluran terpilih</value>
+  </data>
+  <data name="HelpKeysPlayDesc" xml:space="preserve">
+    <value>OK, Enter, Space, Media Play, R2, NumPad5, Start, F6, Caps lock, Comma, Semicolon, Tilde</value>
+  </data>
+  <data name="HelpKeysMenu" xml:space="preserve">
+    <value>Tampilkan menu</value>
+  </data>
+  <data name="HelpKeysMenuDesc1" xml:space="preserve">
+    <value>Long press OK/Enter/Space/Media Play/R2/NumPad5/Start/F6/Caps lock/Comma/Semicolon/Tilde</value>
+  </data>
+  <data name="HelpKeysMenuDesc2" xml:space="preserve">
+    <value>Guide, Info, L2, I, G, F1,F8, Menu, Tab, NumPad+, Equals, Slash, Insert</value>
+  </data>
+  <data name="HelpKeysNumber" xml:space="preserve">
+    <value>Putar saluran berdasarkan nomor</value>
+  </data>
+  <data name="HelpKeysStop" xml:space="preserve">
+    <value>Berhenti/kembali</value>
+  </data>
+  <data name="HelpKeysStopDesc" xml:space="preserve">
+    <value>F4,F7, Escape, Back, Media Pause/Stop/Close, NumPad-, Delete, button X/Select, Left alt, Period, Apostrophe</value>
+  </data>
+  <data name="HelpKeysRefresh" xml:space="preserve">
+    <value>Segarkan saluran yang dimuat</value>
+  </data>
+  <data name="HelpKeysRefreshDesc" xml:space="preserve">
+    <value>F5, F10, NumPad0, Green button</value>
+  </data>
+  <data name="HelpKeysProgramInfo" xml:space="preserve">
+    <value>Tampilkan judul program saat ini atau berikutnya selama pemutaran</value>
+  </data>
+  <data name="HelpKeysPrevChannel" xml:space="preserve">
+    <value>Putar saluran sebelumnya selama pemutaran</value>
+  </data>
+  <data name="HelpKeysPrevChannelDesc" xml:space="preserve">
+    <value>Kiri</value>
+  </data>
+  <data name="HelpKeysRecord" xml:space="preserve">
+    <value>Mulai/hentikan perekaman</value>
+  </data>
+  <data name="HelpKeysRecordDesc" xml:space="preserve">
+    <value>Red button, F9, R, Record</value>
+  </data>
+  <data name="HelpKeysAudio" xml:space="preserve">
+    <value>Ubah trek audio</value>
+  </data>
+  <data name="HelpKeysAudioDesc" xml:space="preserve">
+    <value>Blue button, F12, K, Left shift</value>
+  </data>
+  <data name="HelpKeysFav" xml:space="preserve">
+    <value>Tambah ke/hapus dari favorit</value>
+  </data>
+  <data name="HelpKeysFavDesc" xml:space="preserve">
+    <value>Yellow button, F11, L</value>
+  </data>
+  <data name="ToastConfigLoaded" xml:space="preserve">
+    <value>Konfigurasi dimuat dari file</value>
+  </data>
+  <data name="NotificationRecording" xml:space="preserve">
+    <value>Perekaman sedang berlangsung</value>
+  </data>
+  <data name="ToastSDPermissionDenied" xml:space="preserve">
+    <value>Izin untuk menulis ke kartu SD ditolak.</value>
+  </data>
+  <data name="NotificationStopRecording" xml:space="preserve">
+    <value>Hentikan rekaman</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Default sistem</value>
+  </data>
+</root>

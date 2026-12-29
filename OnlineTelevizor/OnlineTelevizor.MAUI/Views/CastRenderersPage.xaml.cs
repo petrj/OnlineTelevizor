@@ -4,6 +4,7 @@ using Microsoft.Maui.ApplicationModel;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Controls.Xaml;
 using OnlineTelevizor.Models;
+using OnlineTelevizor.Resources.Strings;
 using OnlineTelevizor.Services;
 using OnlineTelevizor.ViewModels;
 using System;
@@ -46,7 +47,7 @@ namespace OnlineTelevizor.Views
             if (_castingStarted && !IsCasting())
             {
                 AppMessenger.Send(BaseViewModel.MSG_CastingStopped, _channel.ChannelNumber, this);
-                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, "Odesilání ukončeno", this);
+                AppMessenger.Send(BaseViewModel.MSG_ToastMessage, AppResources.ToastCastStopped, this);
                 _castingStarted = false;
             }
             return Task.CompletedTask;
@@ -57,7 +58,7 @@ namespace OnlineTelevizor.Views
             if (item == null || _channel == null)
                 return;
 
-            if (!await _dialogService.Confirm($"Odeslat {_channel.Name} do zařízení \"{item.Name}?\""))
+            if (!await _dialogService.Confirm(string.Format(AppResources.ConfirmCastToDevice, _channel.Name, item.Name)))
                 return;
 
             MainThread.BeginInvokeOnMainThread(() =>
@@ -73,7 +74,7 @@ namespace OnlineTelevizor.Views
             });
 
             AppMessenger.Send(BaseViewModel.MSG_CastingStarted, _channel, _viewModel);
-            AppMessenger.Send(BaseViewModel.MSG_ToastMessage, $"Bylo zahájeno odesilání {_channel.Name} do zařízení \"{item.Name}\"", this);
+            AppMessenger.Send(BaseViewModel.MSG_ToastMessage, string.Format(AppResources.ToastCastStarted, _channel.Name, item.Name), this);
 
             await Navigation.PopAsync();
         }
@@ -137,7 +138,7 @@ namespace OnlineTelevizor.Views
             {
                 AppMessenger.Send(BaseViewModel.MSG_CastingStopped, _channel.ChannelNumber, this);
             }
-            AppMessenger.Send(BaseViewModel.MSG_ToastMessage, "Odesilání bylo ukončeno", this);
+            AppMessenger.Send(BaseViewModel.MSG_ToastMessage, AppResources.ToastCastStopped, this);
         }
 
         public ChannelItem Channel

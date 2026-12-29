@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:OnlineTelevizor.Resources.Strings"
              x:Class="OnlineTelevizor.Views.QualitiesPage"
              BackgroundColor="Black"
-             Title="Kvalita">
+             Title="{x:Static strings:AppResources.QualitiesPageTitle}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -37,7 +38,7 @@
     </RefreshView>
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem x:Name="ToolbarItemRefresh" Text="Obnovit" Command="{Binding RefreshCommand}" IconImageSource="{Binding RefreshIcon}"/>
+        <ToolbarItem x:Name="ToolbarItemRefresh" Text="{x:Static strings:AppResources.CommonRefresh}" Command="{Binding RefreshCommand}" IconImageSource="{Binding RefreshIcon}"/>
     </ContentPage.ToolbarItems>
 
 </ContentPage>
