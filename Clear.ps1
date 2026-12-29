@@ -5,8 +5,8 @@ foreach ($folder in `
     @(
         ".vs",
         "packages",
-        "Demo\bin",
-        "Demo\obj",
+        "M3UTVAPI\bin",
+        "M3UTVAPI\obj",
         "SledovaniTVApi\bin",
         "SledovaniTVApi\obj",
         "KUKITVAPI\bin",

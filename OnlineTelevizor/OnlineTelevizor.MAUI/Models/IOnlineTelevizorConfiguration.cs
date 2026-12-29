@@ -73,8 +73,6 @@ namespace OnlineTelevizor.Models
 
         long UsableSpace { get; }
 
-        string DemoCustomChannelUrl { get; set; }
-        string DemoCustomChannelName { get; set; }
-        string DemoCustomChannelType { get; set; }
+        string IPTVOrgPlaylistUrl { get; set; }
     }
 }

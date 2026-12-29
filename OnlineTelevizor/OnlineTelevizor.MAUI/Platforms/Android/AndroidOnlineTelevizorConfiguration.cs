@@ -33,7 +33,9 @@ namespace OnlineTelevizor.Platforms.Android
 
         public TVAPIEnum TVApi
         {
-            get => (TVAPIEnum)GetPersistingSettingValue<int>("TVApi");
+            get => HasPersistingSettingValue("TVApi")
+                ? (TVAPIEnum)GetPersistingSettingValue<int>("TVApi")
+                : TVAPIEnum.FreeTV;
             set => SavePersistingSettingValue("TVApi", (int)value);
         }
 
@@ -364,11 +366,9 @@ namespace OnlineTelevizor.Platforms.Android
                     AppFontSize = fs;
                 }
 
-                if (credentialsJson.TryGetValue("Demo", out var demoToken) && demoToken is JObject demoObj)
+                if (credentialsJson.TryGetValue("IPTVOrg", out var iptvOrgToken) && iptvOrgToken is JObject iptvOrgObj)
                 {
-                    DemoCustomChannelUrl = GetTypedJObject<string>(demoObj, "url");
-                    DemoCustomChannelName = GetTypedJObject<string>(demoObj, "name");
-                    DemoCustomChannelType = GetTypedJObject<string>(demoObj, "type");
+                    IPTVOrgPlaylistUrl = GetTypedJObject<string>(iptvOrgObj, "playlistUrl");
                 }
 
                 return true;
@@ -430,22 +430,10 @@ namespace OnlineTelevizor.Platforms.Android
             set => SavePersistingSettingValue("AllowRemoteAccessService", value);
         }
 
-        public string DemoCustomChannelUrl
+        public string IPTVOrgPlaylistUrl
         {
-            get => GetPersistingSettingValue<string>("DemoCustomChannelUrl");
-            set => SavePersistingSettingValue("DemoCustomChannelUrl", value);
-        }
-
-        public string DemoCustomChannelName
-        {
-            get => GetPersistingSettingValue<string>("DemoCustomChannelName");
-            set => SavePersistingSettingValue("DemoCustomChannelName", value);
-        }
-
-        public string DemoCustomChannelType
-        {
-            get => GetPersistingSettingValue<string>("DemoCustomChannelType");
-            set => SavePersistingSettingValue("DemoCustomChannelType", value);
+            get => GetPersistingSettingValue<string>("IPTVOrgPlaylistUrl");
+            set => SavePersistingSettingValue("IPTVOrgPlaylistUrl", value);
         }
     }
 }

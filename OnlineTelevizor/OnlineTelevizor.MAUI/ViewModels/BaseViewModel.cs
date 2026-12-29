@@ -160,7 +160,7 @@ public async Task Play(ChannelItem channel)
         {
             get
             {
-                if (Config.TVApi == TVAPIEnum.Demo)
+                if (Config.TVApi == TVAPIEnum.FreeTV || Config.TVApi == TVAPIEnum.IPTVOrg)
                     return false;
 
                 if (Config.TVApi == TVAPIEnum.SledovaniTV &&

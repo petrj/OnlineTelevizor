@@ -214,17 +214,48 @@ namespace OnlineTelevizor.ViewModels
         {
             get
             {
-                return (int)Config.TVApi;
+                return Config.TVApi switch
+                {
+                    TVAPIEnum.FreeTV => 0,
+                    TVAPIEnum.IPTVOrg => 1,
+                    TVAPIEnum.SledovaniTV => 2,
+                    TVAPIEnum.KUKI => 3,
+                    _ => 0
+                };
             }
             set
             {
-                Config.TVApi = (TVAPIEnum)value;
+                Config.TVApi = value switch
+                {
+                    0 => TVAPIEnum.FreeTV,
+                    1 => TVAPIEnum.IPTVOrg,
+                    2 => TVAPIEnum.SledovaniTV,
+                    3 => TVAPIEnum.KUKI,
+                    _ => TVAPIEnum.FreeTV
+                };
 
                 OnPropertyChanged(nameof(TVAPIIndex));
+                OnPropertyChanged(nameof(IsFreeTVVisible));
+                OnPropertyChanged(nameof(IsIPTVOrgVisible));
                 OnPropertyChanged(nameof(IsSledovaniTVVisible));
                 OnPropertyChanged(nameof(IsKUKITVVisible));
-                OnPropertyChanged(nameof(IsDemoVisible));
                 OnPropertyChanged(nameof(IsO2TVVisible));
+            }
+        }
+
+        public bool IsFreeTVVisible
+        {
+            get
+            {
+                return Config.TVApi == TVAPIEnum.FreeTV;
+            }
+        }
+
+        public bool IsIPTVOrgVisible
+        {
+            get
+            {
+                return Config.TVApi == TVAPIEnum.IPTVOrg;
             }
         }
 
@@ -241,14 +272,6 @@ namespace OnlineTelevizor.ViewModels
             get
             {
                 return Config.TVApi == TVAPIEnum.KUKI;
-            }
-        }
-
-        public bool IsDemoVisible
-        {
-            get
-            {
-                return Config.TVApi == TVAPIEnum.Demo;
             }
         }
 

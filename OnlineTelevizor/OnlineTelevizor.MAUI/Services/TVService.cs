@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 using TVAPI;
 using KUKITVAPI;
 using O2TVAPI;
-using DemoTVAPI;
+using M3UTVAPI;
 
 namespace OnlineTelevizor.Services
 {
@@ -45,14 +45,14 @@ namespace OnlineTelevizor.Services
                     _service = new KUKITV(_log);
                     _service.SetConnection(_config.KUKIsn, null);
                     break;
-                case TVAPIEnum.Demo:
-                    _service = new Demo(_log);
-
-                    if (!string.IsNullOrEmpty(_config.DemoCustomChannelName) &&
-                        !string.IsNullOrEmpty(_config.DemoCustomChannelUrl))
-                    {
-                        (_service as Demo).AddCustomChannel(_config.DemoCustomChannelName, _config.DemoCustomChannelUrl, _config.DemoCustomChannelType);
-                    }
+                case TVAPIEnum.FreeTV:
+                    _service = new M3UTV(_log, M3UTV.FreeTVDefaultUrl);
+                    break;
+                case TVAPIEnum.IPTVOrg:
+                    var iptvOrgUrl = string.IsNullOrWhiteSpace(_config.IPTVOrgPlaylistUrl)
+                        ? M3UTV.IPTVOrgDefaultUrl
+                        : _config.IPTVOrgPlaylistUrl.Trim();
+                    _service = new M3UTV(_log, iptvOrgUrl);
                     break;
                 case TVAPIEnum.O2TV:
                     _service = new O2TV(_log);

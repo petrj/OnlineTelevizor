@@ -69,7 +69,9 @@ namespace OnlineTelevizor.Platforms.Windows
 
         public TVAPIEnum TVApi
         {
-            get => (TVAPIEnum)GetSettingValue<int>("TVApi");
+            get => Preferences.Default.ContainsKey("TVApi")
+                ? (TVAPIEnum)GetSettingValue<int>("TVApi")
+                : TVAPIEnum.FreeTV;
             set => SaveSettingValue("TVApi", (int)value);
         }
 
@@ -317,22 +319,10 @@ namespace OnlineTelevizor.Platforms.Windows
             set => SaveSettingValue("RemoteAccessServiceIP", value);
         }
 
-        public string DemoCustomChannelUrl
+        public string IPTVOrgPlaylistUrl
         {
-            get => GetSettingValue<string>("DemoCustomChannelUrl");
-            set => SaveSettingValue("DemoCustomChannelUrl", value);
-        }
-
-        public string DemoCustomChannelName
-        {
-            get => GetSettingValue<string>("DemoCustomChannelName");
-            set => SaveSettingValue("DemoCustomChannelName", value);
-        }
-
-        public string DemoCustomChannelType
-        {
-            get => GetSettingValue<string>("DemoCustomChannelType");
-            set => SaveSettingValue("DemoCustomChannelType", value);
+            get => GetSettingValue<string>("IPTVOrgPlaylistUrl");
+            set => SaveSettingValue("IPTVOrgPlaylistUrl", value);
         }
 
         public bool WriteToSDCard

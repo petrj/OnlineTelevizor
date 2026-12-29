@@ -8,7 +8,8 @@ namespace OnlineTelevizor.Models
     {
         SledovaniTV = 0,
         KUKI = 1,
-        Demo = 2,
-        O2TV = 3
+        FreeTV = 2,
+        O2TV = 3,
+        IPTVOrg = 4
     }
 }

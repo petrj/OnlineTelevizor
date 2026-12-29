@@ -89,10 +89,10 @@
                             SelectedIndex="{Binding TVAPIIndex, Mode=TwoWay}"
                             Title="Aktivní IPTV">
                             <Picker.Items>
+                                <x:String>Free-TV</x:String>
+                                <x:String>iptv-org</x:String>
                                 <x:String>SledovaniTV</x:String>
                                 <x:String>Kuki</x:String>
-                                <!--x:String>O2 TV</x:String-->
-                                <x:String>Demo</x:String>
                             </Picker.Items>
                         </Picker>
                     </Grid>
@@ -200,9 +200,32 @@
 
                     </StackLayout>
 
-                    <!-- Demo -->
-                    <StackLayout x:Name="DemoStackLayout" IsVisible="{Binding IsDemoVisible, Mode=TwoWay}">
-                        <Label Margin="30,10,0,0" Text="Demo slouží pouze pro demonstraci chodu aplikace" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+                    <!-- Free-TV -->
+                    <StackLayout x:Name="FreeTVStackLayout" IsVisible="{Binding IsFreeTVVisible}">
+                        <Label Margin="30,10,0,0" Text="Free-TV načítá veřejně dostupný seznam bezplatných televizních kanálů z projektu Free-TV/IPTV." Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+                    </StackLayout>
+
+                    <!-- iptv-org -->
+                    <StackLayout x:Name="IPTVOrgStackLayout" IsVisible="{Binding IsIPTVOrgVisible}">
+
+                        <Label Margin="10,10,0,0" Text="Nastavení iptv-org" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+
+                        <Grid Margin="30,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="IPTVOrgPlaylistUrlBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="URL playlistu (M3U)" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                            <Entry Grid.Row="1" Grid.Column="0" BindingContext="{Binding Config}" x:Name="IPTVOrgPlaylistUrlEntry" Text="{Binding IPTVOrgPlaylistUrl, Mode=TwoWay}" Placeholder="https://iptv-org.github.io/iptv/index.m3u" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+                        </Grid>
+
+                        <Label Margin="30,10,0,0" Text="Ponechte prázdné pro výchozí globální playlist (https://iptv-org.github.io/iptv/index.m3u) nebo zadejte URL playlistu konkrétní země či kategorie (např. https://iptv-org.github.io/iptv/countries/cz.m3u)." Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+
                     </StackLayout>
 
                     <!-- KUKI -->

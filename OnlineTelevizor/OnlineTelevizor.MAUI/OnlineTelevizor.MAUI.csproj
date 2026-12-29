@@ -111,7 +111,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Demo\Demo.csproj" />
+    <ProjectReference Include="..\..\M3UTVAPI\M3UTVAPI.csproj" />
     <ProjectReference Include="..\..\KUKITVAPI\KUKITVAPI.csproj" />
     <ProjectReference Include="..\..\O2TVAPI\O2TVAPI.csproj" />
     <ProjectReference Include="..\..\SledovaniTVApi\SledovaniTVAPI.csproj" />

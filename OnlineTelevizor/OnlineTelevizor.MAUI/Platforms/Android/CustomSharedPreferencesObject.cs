@@ -48,6 +48,11 @@ namespace OnlineTelevizor.Platforms.Android
             }
         }
 
+        protected bool HasPersistingSettingValue(string key)
+        {
+            return _sharedPrefs.Contains(key);
+        }
+
         protected T GetPersistingSettingValue<T>(string key)
         {
             T result = default;

@@ -147,6 +147,8 @@ namespace OnlineTelevizor.Views
             _focusItems
                 .AddItem(KeyboardFocusableItem.CreateFrom("ActiveIPTV", new List<View> { ActiveIPTVBoxView, TVAPIPicker }))
 
+                .AddItem(KeyboardFocusableItem.CreateFrom("IPTVOrgPlaylistUrl", new List<View> { IPTVOrgPlaylistUrlBoxView, IPTVOrgPlaylistUrlEntry }))
+
                 .AddItem(KeyboardFocusableItem.CreateFrom("SledovaniTVUserName", new List<View> { SledovaniTVUserNameBoxView, UsernameEntry }))
                 .AddItem(KeyboardFocusableItem.CreateFrom("SledovaniTVPassword", new List<View> { SledovaniTVPasswordBoxView, PasswordEntry }))
                 .AddItem(KeyboardFocusableItem.CreateFrom("SledovaniTVShowAdultChannels", new List<View> { SledovaniTVShowAdultChannelsBoxView, ShowAdultChannelsSwitch }))
@@ -196,6 +198,12 @@ namespace OnlineTelevizor.Views
                 KeyboardFocusDirection.Previous => () => _focusItems.FocusPreviousItem(),
                 _ => () => args.FocusedItem.DeFocus()
             };
+
+            if (args.FocusedItem.Name == "IPTVOrgPlaylistUrl" && !_viewModel.IsIPTVOrgVisible)
+            {
+                action();
+                return;
+            }
 
             if (args.FocusedItem.Name == "KUKISN" && !_viewModel.IsKUKITVVisible)
             {
@@ -283,6 +291,7 @@ namespace OnlineTelevizor.Views
                     switch (_focusItems.FocusedItemName)
                     {
                         case "ActiveIPTV": TVAPIPicker.Focus(); break;
+                        case "IPTVOrgPlaylistUrl": IPTVOrgPlaylistUrlEntry.Focus(); break;
                         case "SledovaniTVShowAdultChannels": ShowAdultChannelsSwitch.IsToggled = !ShowAdultChannelsSwitch.IsToggled; break;
                         case "SledovaniTVUserName": UsernameEntry.Focus(); break;
                         case "SledovaniTVPassword": PasswordEntry.Focus(); break;
@@ -315,6 +324,7 @@ namespace OnlineTelevizor.Views
         {
             switch (_focusItems.FocusedItemName)
             {
+                case "IPTVOrgPlaylistUrl": IPTVOrgPlaylistUrlEntry.Text = text; break;
                 case "SledovaniTVUserName": UsernameEntry.Text = text; break;
                 case "SledovaniTVPassword": PasswordEntry.Text = text; break;
                 case "SledovaniTVPIN": PinEntry.Text = text; break;
