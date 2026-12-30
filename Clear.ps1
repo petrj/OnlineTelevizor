@@ -25,6 +25,7 @@ foreach ($folder in `
      ))
 {
     $fullPath = [System.IO.Path]::Combine($scriptPath, $folder)
+    Write-Host "Removing $fullPath ..."    
     if (Test-Path -Path $fullPath)
     {
         Remove-Item -Path $fullPath -Recurse -Force -Verbose

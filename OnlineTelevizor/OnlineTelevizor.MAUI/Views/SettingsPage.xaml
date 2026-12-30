@@ -94,6 +94,7 @@
                                 <x:String>iptv-org</x:String>
                                 <x:String>SledovaniTV</x:String>
                                 <x:String>Kuki</x:String>
+                                <x:String>CESNET Icecast (czech)</x:String>
                             </Picker.Items>
                         </Picker>
                     </Grid>

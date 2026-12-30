@@ -10,6 +10,7 @@ namespace OnlineTelevizor.Models
         KUKI = 1,
         FreeTV = 2,
         O2TV = 3,
-        IPTVOrg = 4
+        IPTVOrg = 4,
+        CesnetIcecast = 5
     }
 }

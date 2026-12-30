@@ -228,6 +228,7 @@ namespace OnlineTelevizor.ViewModels
                     TVAPIEnum.IPTVOrg => 1,
                     TVAPIEnum.SledovaniTV => 2,
                     TVAPIEnum.KUKI => 3,
+                    TVAPIEnum.CesnetIcecast => 4,
                     _ => 0
                 };
             }
@@ -239,6 +240,7 @@ namespace OnlineTelevizor.ViewModels
                     1 => TVAPIEnum.IPTVOrg,
                     2 => TVAPIEnum.SledovaniTV,
                     3 => TVAPIEnum.KUKI,
+                    4 => TVAPIEnum.CesnetIcecast,
                     _ => TVAPIEnum.FreeTV
                 };
 
@@ -248,6 +250,7 @@ namespace OnlineTelevizor.ViewModels
                 OnPropertyChanged(nameof(IsSledovaniTVVisible));
                 OnPropertyChanged(nameof(IsKUKITVVisible));
                 OnPropertyChanged(nameof(IsO2TVVisible));
+                OnPropertyChanged(nameof(IsCesnetIcecastVisible));
             }
         }
 
@@ -256,6 +259,14 @@ namespace OnlineTelevizor.ViewModels
             get
             {
                 return Config.TVApi == TVAPIEnum.FreeTV;
+            }
+        }
+
+        public bool IsCesnetIcecastVisible
+        {
+            get
+            {
+                return Config.TVApi == TVAPIEnum.CesnetIcecast;
             }
         }
 
