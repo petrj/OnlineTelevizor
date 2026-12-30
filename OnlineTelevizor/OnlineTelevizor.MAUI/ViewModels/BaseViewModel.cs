@@ -122,6 +122,15 @@ namespace OnlineTelevizor.ViewModels
                 _playingChannel = value;
 
                 OnPropertyChanged(nameof(PlayingChannelLogoIcon));
+                OnPropertyChanged(nameof(PlayingChannelName));
+            }
+        }
+
+        public string PlayingChannelName
+        {
+            get
+            {
+                return PlayingChannel?.Name ?? String.Empty;
             }
         }
 

@@ -321,6 +321,14 @@ namespace OnlineTelevizor.Views
             {
                 RefreshGUI();
             });
+
+            NoVideoStackLayout.PropertyChanged += (_, args) =>
+            {
+                if (args.PropertyName == nameof(VisualElement.IsVisible))
+                {
+                    UpdateNoVideoAnimation(NoVideoStackLayout.IsVisible);
+                }
+            };
         }
 
         public void UnsubscribeMessages()
@@ -385,7 +393,7 @@ namespace OnlineTelevizor.Views
                     AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0, 0, 1, 1));
 
                     AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
-                    AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0, 1, 1, 0.35));
+                    AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0, 0, 1, 1));
 
                     if (isRadio)
                     {
@@ -395,7 +403,6 @@ namespace OnlineTelevizor.Views
                         }
                         VideoStackLayout.IsVisible = false;
                         NoVideoStackLayout.IsVisible = true;
-                        AudioPlayingImage.IsVisible = true;
                         UpdateVideoWindowVisibility(false);
                     }
                     else
@@ -406,7 +413,6 @@ namespace OnlineTelevizor.Views
                         {
                             videoView.IsVisible = true;
                         }
-                        AudioPlayingImage.IsVisible = false;
                         UpdateVideoWindowVisibility(true);
                         UpdateVideoWindowPosition();
                     }
@@ -534,6 +540,25 @@ namespace OnlineTelevizor.Views
 
                     break;
             }
+        }
+
+        private void UpdateNoVideoAnimation(bool active)
+        {
+            if (NoVideoLogoImage == null)
+                return;
+
+            NoVideoLogoImage.AbortAnimation("RadioPulse");
+
+            if (!active)
+            {
+                NoVideoLogoImage.Scale = 1.0;
+                return;
+            }
+
+            var pulse = new Animation();
+            pulse.Add(0, 0.5, new Animation(v => NoVideoLogoImage.Scale = v, 0.96, 1.06, Easing.SinInOut));
+            pulse.Add(0.5, 1, new Animation(v => NoVideoLogoImage.Scale = v, 1.06, 0.96, Easing.SinInOut));
+            pulse.Commit(NoVideoLogoImage, "RadioPulse", 16, 1400, repeat: () => true);
         }
 
         private void UpdateVideoWindowPosition()
@@ -1773,13 +1798,11 @@ namespace OnlineTelevizor.Views
                                         {
                                             NoVideoStackLayout.IsVisible = true;
                                             VideoStackLayout.IsVisible = false;
-                                            AudioPlayingImage.IsVisible = true;
                                         }
                                         else
                                         {
                                             NoVideoStackLayout.IsVisible = false;
                                             VideoStackLayout.IsVisible = true;
-                                            AudioPlayingImage.IsVisible = false;
 
                                             newView = CreateFreshVideoView();
                                             newView.MediaPlayer = newPlayer;
@@ -2559,8 +2582,6 @@ namespace OnlineTelevizor.Views
             {
                 try
                 {
-                    AudioPlayingImage.IsVisible = false;
-
                     if (PlayingState == PlayingStateEnum.Stopped)
                     {
                         NoVideoStackLayout.IsVisible = false;
@@ -2616,7 +2637,6 @@ namespace OnlineTelevizor.Views
                             videoView.IsVisible = false;
                         }
                         VideoStackLayout.IsVisible = false;
-                        AudioPlayingImage.IsVisible = true;
                         UpdateVideoWindowVisibility(false);
                     }
                     else

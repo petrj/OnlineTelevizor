@@ -254,9 +254,10 @@
             </BoxView>
         </Grid>
 
-        <Grid x:Name="NoVideoStackLayout" IsVisible="False" AbsoluteLayout.LayoutBounds="0,1.0,1,0.35" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Black">
-            <Image Source="{Binding PlayingChannelLogoIcon}" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Fill" InputTransparent="True"/>
-            <BoxView Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
+        <Grid x:Name="NoVideoStackLayout" IsVisible="False" RowDefinitions="Auto,*" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Black">
+            <Label x:Name="NoVideoTitleLabel" Grid.Row="0" Text="{Binding PlayingChannelName}" TextColor="White" FontAttributes="Bold" FontSize="{Binding FontSizeForChannel}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Margin="16,16,16,8" LineBreakMode="TailTruncation" MaxLines="2" InputTransparent="True"/>
+            <Image x:Name="NoVideoLogoImage" Grid.Row="1" Source="{Binding PlayingChannelLogoIcon}" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" Margin="16,8,16,24" InputTransparent="True"/>
+            <BoxView Grid.Row="0" Grid.RowSpan="2" Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
                 <BoxView.GestureRecognizers>
                     <TapGestureRecognizer Buttons="Primary" Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
                     <TapGestureRecognizer Buttons="Primary" Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
@@ -292,8 +293,6 @@
                 <TapGestureRecognizer Tapped="OnTimerLabelTapped" NumberOfTapsRequired="1" />
             </Label.GestureRecognizers>
         </Label>
-
-        <Image x:Name="AudioPlayingImage" Source="{Binding AudioIcon}" IsVisible="False" BackgroundColor="Transparent" HeightRequest="{Binding HeightForNextTitleRow}" AbsoluteLayout.LayoutBounds="1.0,1.0,0.05,0.05" AbsoluteLayout.LayoutFlags="All" />
 
     </AbsoluteLayout>
 
