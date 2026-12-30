@@ -61,7 +61,15 @@
     <AndroidCreatePackagePerAbi>True</AndroidCreatePackagePerAbi>
     <PublishTrimmed>True</PublishTrimmed>
     <TrimMode>partial</TrimMode>
+    <AndroidEnableProguard>true</AndroidEnableProguard>
+    <AndroidLinkTool>r8</AndroidLinkTool>
+    <AndroidR8ObfuscationMode>private-members</AndroidR8ObfuscationMode>
+    <AndroidCreateProguardMappingFile>true</AndroidCreateProguardMappingFile>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android' and '$(Configuration)' == 'Release'">
+    <ProguardConfiguration Include="proguard-rules.pro" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- App Icon -->
