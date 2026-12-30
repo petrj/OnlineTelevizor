@@ -132,7 +132,9 @@ namespace OnlineTelevizor.ViewModels
                 if (PlayingChannel == null)
                     return String.Empty;
 
-                return PlayingChannel.LogoUrl;
+                return string.IsNullOrEmpty(PlayingChannel.LogoUrl)
+                    ? "radio.png"
+                    : PlayingChannel.LogoUrl;
             }
         }
 

@@ -669,6 +669,7 @@ namespace OnlineTelevizor
                         }
 
                         snackBar = Snackbar.Make(view, message, Snackbar.LengthLong);
+                        snackBar.View.SetBackgroundColor(Android.Graphics.Color.Rgb(48, 48, 48));
                         textView = snackBar.View.FindViewById<TextView>(Resource.Id.snackbar_text);
                     }
                     else
