@@ -25,8 +25,8 @@
     <ApplicationId>net.petrjanousek.OnlineTelevizor</ApplicationId>
 
     <!-- Versions -->
-    <ApplicationDisplayVersion>87.0</ApplicationDisplayVersion>
-    <ApplicationVersion>87</ApplicationVersion>
+    <ApplicationDisplayVersion>2027001</ApplicationDisplayVersion>
+    <ApplicationVersion>2027001</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.0</SupportedOSPlatformVersion>
@@ -46,7 +46,7 @@
 
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
     <WindowsPackageType>None</WindowsPackageType>
-    <ApplicationDisplayVersion>87.0.0.0</ApplicationDisplayVersion>
+    <ApplicationDisplayVersion>2027.0.0.1</ApplicationDisplayVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|AnyCPU'">
