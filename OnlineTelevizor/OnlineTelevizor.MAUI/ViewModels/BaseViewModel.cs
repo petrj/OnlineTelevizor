@@ -129,7 +129,7 @@ namespace OnlineTelevizor.ViewModels
 
         public string PlayingChannelFavIcon
         {
-            get => PlayingChannel?.IsFav == true ? "fav.png" : "fav_outline.svg";
+            get => PlayingChannel?.IsFav == true ? "fav_filled.svg" : "fav_outline.svg";
         }
 
         public string PlayingChannelName
