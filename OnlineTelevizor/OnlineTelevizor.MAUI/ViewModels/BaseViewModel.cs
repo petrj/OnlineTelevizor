@@ -142,7 +142,7 @@ namespace OnlineTelevizor.ViewModels
                     return String.Empty;
 
                 return string.IsNullOrEmpty(PlayingChannel.LogoUrl)
-                    ? "radio.png"
+                    ? (string.Equals(PlayingChannel.Type, "radio", StringComparison.OrdinalIgnoreCase) ? "radio.png" : "tv.png")
                     : PlayingChannel.LogoUrl;
             }
         }
