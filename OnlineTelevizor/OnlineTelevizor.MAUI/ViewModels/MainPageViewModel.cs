@@ -744,24 +744,23 @@ namespace OnlineTelevizor.ViewModels
             }
         }
 
-        public async void LongPress(object item)
+        public void LongPress(object item)
         {
             _loggingService.Info($"LongPress");
 
-            if (item != null && item is ChannelItem)
-            {
-                var ch = item as ChannelItem;
+            if (item is not ChannelItem channel)
+                return;
 
-                var alreadySelectedItem = SelectedItemSafe;
-                if (alreadySelectedItem != ch)
-                {
-                    SelectedItemSafe = null;
-                    SelectedItemSafe = ch;
-                } else
-                {
-                    await ShowPopupMenu(ch);
-                }
-            }
+            MainThread.BeginInvokeOnMainThread(async () =>
+            {
+                var wasAlreadySelected = ReferenceEquals(SelectedItemSafe, channel);
+
+                // Always push the item from the gesture into the two-way selection binding.
+                SelectedItemSafe = channel;
+
+                if (wasAlreadySelected)
+                    await ShowPopupMenu(channel);
+            });
         }
 
         private void ShortPress(object item)
