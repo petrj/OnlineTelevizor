@@ -176,9 +176,7 @@ namespace OnlineTelevizor.Views
                 .AddItem(KeyboardFocusableItem.CreateFrom("RemoteAccessEnabled", new List<View> { RemoteAccessEnabledBoxView, RemoteAccessSwitch }))
                 .AddItem(KeyboardFocusableItem.CreateFrom("RemoteAccessIP", new List<View> { RemoteAccessIPBoxView, IPEntry }))
                 .AddItem(KeyboardFocusableItem.CreateFrom("RemoteAccessPort", new List<View> { RemoteAccessPortBoxView, PortEntry }))
-                .AddItem(KeyboardFocusableItem.CreateFrom("RemoteAccessSecurityKey", new List<View> { RemoteAccessSecurityKeyBoxView, SecurityKeyEntry }))
-
-                .AddItem(KeyboardFocusableItem.CreateFrom("About", new List<View> { AboutButton }));
+                .AddItem(KeyboardFocusableItem.CreateFrom("RemoteAccessSecurityKey", new List<View> { RemoteAccessSecurityKeyBoxView, SecurityKeyEntry }));
 
             if (!_config.FullscreenSwitchEnabled)
             {
@@ -317,7 +315,6 @@ namespace OnlineTelevizor.Views
                         case "RemoteAccessPort": PortEntry.Focus(); break;
                         case "RemoteAccessSecurityKey": SecurityKeyEntry.Focus(); break;
                         case "RemoteAccessIP": IPEntry.Focus(); break;
-                        case "About": _viewModel.AboutCommand.Execute(null); break;
                     }
                     break;
             }

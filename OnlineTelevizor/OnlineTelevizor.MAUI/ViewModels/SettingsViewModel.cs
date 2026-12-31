@@ -27,8 +27,6 @@ namespace OnlineTelevizor.ViewModels
         public Command StopStreamCommand { get; set; }
         public Command DeactivateSledovaniTVDeviceCommand { get; set; }
 
-        public Command AboutCommand { get; set; }
-
         public ObservableCollection<ChannelItem> AutoPlayChannels { get; set; } = new ObservableCollection<ChannelItem>();
 
         private ChannelItem _selectedChannelItem;
@@ -43,8 +41,6 @@ namespace OnlineTelevizor.ViewModels
 
             StopStreamCommand = new Command(async () => await StopStream());
             DeactivateSledovaniTVDeviceCommand = new Command(async () => await DeactivateSledovaniTVDevice());
-            AboutCommand = new Command(async () => await About());
-
             _languageOptions = LocalizationHelper.GetLanguageOptions();
             var savedLang = config.AppLanguage ?? string.Empty;
             _selectedLanguage = _languageOptions.Find(l => string.Equals(l.Code, savedLang, StringComparison.OrdinalIgnoreCase))
@@ -210,12 +206,6 @@ namespace OnlineTelevizor.ViewModels
 
                 ShowSledovaniPairedDevice = false;
             };
-        }
-
-        protected async Task About()
-        {
-            var uri = new Uri("https://onlinetelevizor.petrjanousek.net");
-            await Browser.OpenAsync(uri, BrowserLaunchMode.SystemPreferred);
         }
 
         public int TVAPIIndex

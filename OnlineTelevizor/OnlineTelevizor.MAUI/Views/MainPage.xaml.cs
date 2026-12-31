@@ -510,10 +510,11 @@ namespace OnlineTelevizor.Views
                         StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(0, GridUnitType.Absolute);
 
                         AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0.5, 0.55, 0.5, 0.35));
+                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0, 0.5, 1, 0.5));
 
                         AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0.5, 0.55, 0.5, 0.35));
+                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0, 0.5, 1, 0.5));
+                        ApplyPortraitPreviewBounds();
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(0.86, 0.7, 0.13, 0.14));
@@ -536,14 +537,15 @@ namespace OnlineTelevizor.Views
                         StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(30, GridUnitType.Star);
                         StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(50, GridUnitType.Star);
 
-                        var previewY = epgEnabled ? 0.5 : 0.0;
-                        var closeButtonY = epgEnabled ? 0.7 : 0.35;
+                        const double previewY = 0.65;
+                        const double closeButtonY = 0.78;
 
                         AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0.5, previewY, 0.5, 0.35));
 
                         AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0.5, previewY, 0.5, 0.35));
+                        ApplyLandscapePreviewBounds();
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(0.86, closeButtonY, 0.13, 0.14));
@@ -958,9 +960,52 @@ namespace OnlineTelevizor.Views
 
             base.OnSizeAllocated(width, height);
 
+            // MAUI can finish arranging the AbsoluteLayout after ApplyGUI runs
+            // above. Apply pixel bounds after that layout pass so rotation
+            // cannot leave the preview at its previous position.
+            Dispatcher.Dispatch(() =>
+            {
+                if (PlayingState == PlayingStateEnum.PlayingInPreview)
+                {
+                    if (_viewModel.IsPortrait)
+                        ApplyPortraitPreviewBounds();
+                    else
+                        ApplyLandscapePreviewBounds();
+                    absoluteLayout.InvalidateMeasure();
+                }
+            });
+
             _viewModel.NotifyToolBarChange();
 
             MainThread.BeginInvokeOnMainThread(EnsureChannelsListItemWidths);
+        }
+
+        private void ApplyLandscapePreviewBounds()
+        {
+            var width = absoluteLayout.Width;
+            var height = absoluteLayout.Height;
+            if (width <= 0 || height <= 0)
+                return;
+
+            var bounds = new Rect(width * 0.5, height * 0.65, width * 0.5, height * 0.35);
+            AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.None);
+            AbsoluteLayout.SetLayoutBounds(VideoStackLayout, bounds);
+            AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.None);
+            AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, bounds);
+        }
+
+        private void ApplyPortraitPreviewBounds()
+        {
+            var width = absoluteLayout.Width;
+            var height = absoluteLayout.Height;
+            if (width <= 0 || height <= 0)
+                return;
+
+            var bounds = new Rect(0, height * 0.5, width, height * 0.5);
+            AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.None);
+            AbsoluteLayout.SetLayoutBounds(VideoStackLayout, bounds);
+            AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.None);
+            AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, bounds);
         }
 
         private void ChannelsListView_Scrolled(object sender, ItemsViewScrolledEventArgs e)

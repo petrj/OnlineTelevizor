@@ -489,8 +489,6 @@
                             </Grid>
                         </Grid>
 
-                        <Button x:Name="AboutButton" Margin="0,40,0,0" Text="www.onlinetelevizor.eu" Command="{Binding AboutCommand}" FontSize="{Binding FontSizeForEntry}" BackgroundColor="Gray" TextColor="Black" />
-
                     </StackLayout>
 
                 </StackLayout>
