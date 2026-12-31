@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>Δωρεά</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>Το σύστημα χρέωσης δεν υποστηρίζεται σε αυτήν τη συσκευή</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Η σύνδεση με το σύστημα χρέωσης απέτυχε</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Ευχαριστούμε!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>Η πληρωμή βρίσκεται σε επεξεργασία.</value>
+  </data>
 </root>

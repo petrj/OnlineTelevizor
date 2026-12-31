@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>İanə et</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>Bu cihazda ödəniş sistemi dəstəklənmir</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Ödəniş sisteminə qoşulma uğursuz oldu</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Təşəkkür edirik!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>Ödəniş emal olunur.</value>
+  </data>
 </root>

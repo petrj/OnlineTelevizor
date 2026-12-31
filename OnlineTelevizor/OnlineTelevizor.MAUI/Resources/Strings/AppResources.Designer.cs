@@ -226,5 +226,9 @@ namespace OnlineTelevizor.Resources.Strings
         public static string SettingsCzechStreamsNote => GetString("SettingsCzechStreamsNote");
         public static string AboutPageTitle => GetString("AboutPageTitle");
         public static string AboutDonate => GetString("AboutDonate");
+        public static string BillingNotSupported => GetString("BillingNotSupported");
+        public static string BillingConnectionFailed => GetString("BillingConnectionFailed");
+        public static string BillingThankYou => GetString("BillingThankYou");
+        public static string BillingPaymentPending => GetString("BillingPaymentPending");
     }
 }

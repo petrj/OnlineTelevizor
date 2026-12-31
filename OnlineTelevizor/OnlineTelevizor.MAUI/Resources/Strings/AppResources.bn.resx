@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>দান করুন</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>এই ডিভাইসে বিলিং সিস্টেম সমর্থিত নয়</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>বিলিংয়ের সাথে সংযোগ ব্যর্থ হয়েছে</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>ধন্যবাদ!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>পেমেন্ট প্রক্রিয়াধীন রয়েছে।</value>
+  </data>
 </root>

@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>Donasi</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>Sistem penagihan tidak didukung di perangkat ini</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Koneksi ke penagihan gagal</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Terima kasih!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>Pembayaran sedang diproses.</value>
+  </data>
 </root>

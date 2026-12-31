@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>Spenden</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>Das Abrechnungssystem wird auf diesem Gerät nicht unterstützt</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Verbindung zum Abrechnungssystem fehlgeschlagen</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Vielen Dank!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>Die Zahlung wird bearbeitet.</value>
+  </data>
 </root>

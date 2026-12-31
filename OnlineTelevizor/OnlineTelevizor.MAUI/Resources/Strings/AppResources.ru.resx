@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>Поддержать</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>Платёжная система не поддерживается на этом устройстве</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Не удалось подключиться к платёжной системе</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Спасибо!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>Платёж обрабатывается.</value>
+  </data>
 </root>

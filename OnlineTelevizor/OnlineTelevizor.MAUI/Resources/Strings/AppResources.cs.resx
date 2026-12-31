@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>Přispět</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>Platební systém není na tomto zařízení podporován</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Připojení k platebnímu systému se nezdařilo</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Děkujeme!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>Platba se zpracovává.</value>
+  </data>
 </root>

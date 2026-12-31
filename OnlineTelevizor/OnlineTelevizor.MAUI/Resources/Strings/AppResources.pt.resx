@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>Doar</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>O sistema de cobrança não é suportado neste dispositivo</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Falha na conexão com o sistema de cobrança</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Obrigado!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>O pagamento está sendo processado.</value>
+  </data>
 </root>

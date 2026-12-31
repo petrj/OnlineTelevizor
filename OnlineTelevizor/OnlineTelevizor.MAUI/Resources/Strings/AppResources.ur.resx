@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>عطیہ کریں</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>اس ڈیوائس پر بلنگ سسٹم معاون نہیں ہے</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>بلنگ سے کنکشن ناکام ہو گیا</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>شکریہ!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>ادائیگی پر کارروائی کی جا رہی ہے۔</value>
+  </data>
 </root>

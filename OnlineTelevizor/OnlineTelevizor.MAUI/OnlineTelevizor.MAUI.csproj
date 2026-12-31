@@ -105,6 +105,7 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="NLog" Version="6.1.4" />
     <PackageReference Include="NLog.Targets.Network" Version="6.1.4" />
+    <PackageReference Include="Plugin.InAppBilling" Version="10.0.0" />
     <PackageReference Include="RemoteAccessService" Version="1.0.4" />
   </ItemGroup>
 

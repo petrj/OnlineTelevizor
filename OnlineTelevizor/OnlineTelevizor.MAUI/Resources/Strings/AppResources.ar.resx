@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>تبرع</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>نظام الفوترة غير مدعوم على هذا الجهاز</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>فشل الاتصال بنظام الفوترة</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>شكراً لك!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>جاري معالجة الدفع.</value>
+  </data>
 </root>

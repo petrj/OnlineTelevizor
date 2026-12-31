@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>寄付する</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>このデバイスでは課金システムがサポートされていません</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>課金システムへの接続に失敗しました</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>ありがとうございます！</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>お支払いを処理しています。</value>
+  </data>
 </root>

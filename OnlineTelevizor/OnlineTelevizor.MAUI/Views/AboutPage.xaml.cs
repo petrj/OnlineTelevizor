@@ -1,5 +1,4 @@
 using LoggerService;
-using Microsoft.Maui.ApplicationModel;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Controls.Xaml;
 using OnlineTelevizor.Models;
@@ -15,7 +14,7 @@ namespace OnlineTelevizor.Views
     {
         private readonly IOnlineTelevizorConfiguration _config;
         private readonly ILoggingService _loggingService;
-        private readonly BaseViewModel _viewModel;
+        private readonly AboutPageViewModel _viewModel;
         private KeyboardFocusableItemList _focusItems;
 
         public AboutPage(ILoggingService loggingService, IOnlineTelevizorConfiguration config, IDialogService dialogService)
@@ -24,7 +23,7 @@ namespace OnlineTelevizor.Views
             _config = config;
             _loggingService = loggingService;
 
-            BindingContext = _viewModel = new BaseViewModel(loggingService, config, dialogService);
+            BindingContext = _viewModel = new AboutPageViewModel(loggingService, config, dialogService);
 
             BuildFocusableItems();
         }
@@ -41,14 +40,7 @@ namespace OnlineTelevizor.Views
         {
             _loggingService.Info("AboutPage DonateButton_Clicked");
 
-            try
-            {
-                await Launcher.OpenAsync("https://onlinetelevizor.petrjanousek.net");
-            }
-            catch (Exception ex)
-            {
-                _loggingService.Error(ex, "Error opening donate URL");
-            }
+            await _viewModel.Donate();
         }
 
         public async void OnKeyDown(string key, bool longPress)

@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>捐赠</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>此设备不支持计费系统</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>连接计费系统失败</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>谢谢！</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>正在处理付款。</value>
+  </data>
 </root>

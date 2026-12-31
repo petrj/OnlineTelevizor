@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>दान करें</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>इस डिवाइस पर बिलिंग सिस्टम समर्थित नहीं है</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>बिलिंग से कनेक्शन विफल रहा</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>धन्यवाद!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>भुगतान संसाधित किया जा रहा है।</value>
+  </data>
 </root>

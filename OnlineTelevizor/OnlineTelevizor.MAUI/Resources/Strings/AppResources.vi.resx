@@ -652,4 +652,16 @@
   <data name="AboutDonate" xml:space="preserve">
     <value>Ủng hộ</value>
   </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>Hệ thống thanh toán không được hỗ trợ trên thiết bị này</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Kết nối đến hệ thống thanh toán thất bại</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Cảm ơn bạn!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>Thanh toán đang được xử lý.</value>
+  </data>
 </root>
