@@ -190,7 +190,11 @@ namespace OnlineTelevizor.Views
             if (sender is MediaPlayer player && ReferenceEquals(player, _mediaPlayer))
             {
                 _hasStreamBeenAvailable = true;
-                MainThread.BeginInvokeOnMainThread(CancelStreamUnavailableTimeout);
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    CancelStreamUnavailableTimeout();
+                    CheckStreamCommand?.Execute(null);
+                });
             }
         }
 
@@ -366,6 +370,11 @@ namespace OnlineTelevizor.Views
                 && string.Equals(_viewModel.PlayingChannel.Type, "radio", StringComparison.OrdinalIgnoreCase);
         }
 
+        private static bool HasVideoOutput(MediaPlayer player)
+        {
+            return player != null && player.IsPlaying && player.VideoTrackCount > 0;
+        }
+
         public void RefreshGUI()
         {
             _loggingService.Info($"RefreshGUI");
@@ -396,6 +405,8 @@ namespace OnlineTelevizor.Views
 
                     if (isRadio)
                     {
+                        VideoLoadingIndicator.IsRunning = false;
+                        VideoLoadingIndicator.IsVisible = false;
                         if (videoView != null)
                         {
                             videoView.IsVisible = false;
@@ -408,14 +419,24 @@ namespace OnlineTelevizor.Views
                     }
                     else
                     {
-                        NoVideoStackLayout.IsVisible = false;
+                        var hasVideoOutput = HasVideoOutput(_mediaPlayer);
+                        NoVideoTitleLabel.IsVisible = true;
+                        NoVideoStackLayout.IsVisible = !hasVideoOutput;
+                        VideoLoadingIndicator.IsRunning = !hasVideoOutput;
+                        VideoLoadingIndicator.IsVisible = !hasVideoOutput;
+                        // Keep the native surface measured during startup. The
+                        // no-video overlay above it hides the empty surface.
                         VideoStackLayout.IsVisible = true;
                         if (videoView != null)
                         {
                             videoView.IsVisible = true;
                         }
-                        UpdateVideoWindowVisibility(true);
-                        UpdateVideoWindowPosition();
+                        UpdateNoVideoAnimation(false);
+                        UpdateVideoWindowVisibility(hasVideoOutput);
+                        if (hasVideoOutput)
+                        {
+                            UpdateVideoWindowPosition();
+                        }
                     }
 
                     ClosePreviewVideoImage.IsVisible = false;
@@ -528,10 +549,20 @@ namespace OnlineTelevizor.Views
                     ChannelsListView.InvalidateMeasure();
                     absoluteLayout.InvalidateMeasure();
 
+                    // Restore normalized bounds in case preview aspect correction
+                    // previously assigned pixel-based bounds to these overlays.
+                    AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0, 0, 1, 1));
+                    AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0, 0, 1, 1));
+
                     if (videoView != null)
                     {
                         videoView.IsVisible = false;
                     }
+                    VideoLoadingIndicator.IsRunning = false;
+                    VideoLoadingIndicator.IsVisible = false;
+                    UpdateNoVideoAnimation(false);
                     VideoStackLayout.IsVisible = false;
                     NoVideoStackLayout.IsVisible = false;
                     UpdateVideoWindowVisibility(false);
@@ -1866,6 +1897,8 @@ namespace OnlineTelevizor.Views
 
                                         if (isRadio)
                                         {
+                                            VideoLoadingIndicator.IsRunning = false;
+                                            VideoLoadingIndicator.IsVisible = false;
                                             NoVideoTitleLabel.IsVisible = true;
                                             NoVideoStackLayout.IsVisible = true;
                                             UpdateNoVideoAnimation(true);
@@ -1873,10 +1906,17 @@ namespace OnlineTelevizor.Views
                                         }
                                         else
                                         {
-                                            NoVideoStackLayout.IsVisible = false;
+                                            // Show the channel placeholder while VLC opens
+                                            // and waits for its first video track/frame.
+                                            NoVideoTitleLabel.IsVisible = true;
+                                            NoVideoStackLayout.IsVisible = true;
+                                            VideoLoadingIndicator.IsVisible = true;
+                                            VideoLoadingIndicator.IsRunning = true;
+                                            UpdateNoVideoAnimation(false);
                                             VideoStackLayout.IsVisible = true;
 
                                             newView = CreateFreshVideoView();
+                                            newView.IsVisible = true;
                                             newView.MediaPlayer = newPlayer;
                                         }
                                     });
@@ -2686,6 +2726,8 @@ namespace OnlineTelevizor.Views
                     if (PlayingState == PlayingStateEnum.Stopped)
                     {
                         CancelStreamUnavailableTimeout();
+                        VideoLoadingIndicator.IsRunning = false;
+                        VideoLoadingIndicator.IsVisible = false;
                         NoVideoStackLayout.IsVisible = false;
                         if (videoView != null)
                         {
@@ -2729,6 +2771,7 @@ namespace OnlineTelevizor.Views
                     }
 
                     var radio = IsCurrentChannelRadio();
+                    var hasVideoOutput = HasVideoOutput(currentPlayer);
                     var isAudioOnly = radio || (currentPlayer.IsPlaying && currentPlayer.Time > 5000 && currentPlayer.VideoTrackCount == 0);
                     var isStreamUnavailable = state == VLCState.Error || state == VLCState.Ended || state == VLCState.Stopped;
 
@@ -2740,28 +2783,34 @@ namespace OnlineTelevizor.Views
 
                     // Show NoVideoStackLayout with channel name and icon for radio/audio-only streams (with pulse)
                     // and for unavailable/errored streams (without pulse; auto-stop after 5s only if stream was never available).
-                    if (isAudioOnly || isStreamUnavailable)
+                    if (isAudioOnly || isStreamUnavailable || !hasVideoOutput)
                     {
                         NoVideoTitleLabel.IsVisible = true;
                         NoVideoStackLayout.IsVisible = true;
                         UpdateNoVideoAnimation(isAudioOnly);
+                        var isWaitingForVideo = !isAudioOnly && !isStreamUnavailable && !hasVideoOutput;
+                        VideoLoadingIndicator.IsVisible = isWaitingForVideo;
+                        VideoLoadingIndicator.IsRunning = isWaitingForVideo;
 
                         if (isStreamUnavailable && !_hasStreamBeenAvailable)
                         {
                             StartStreamUnavailableTimeout(Interlocked.Read(ref _playSessionId));
                         }
 
+                        var keepSurfaceWarm = !isAudioOnly && !isStreamUnavailable;
                         if (videoView != null)
                         {
-                            videoView.IsVisible = false;
+                            videoView.IsVisible = keepSurfaceWarm;
                         }
-                        VideoStackLayout.IsVisible = false;
+                        VideoStackLayout.IsVisible = keepSurfaceWarm;
                         UpdateVideoWindowVisibility(false);
                     }
                     else
                     {
                         PreviewVideoBordersFix();
 
+                        VideoLoadingIndicator.IsRunning = false;
+                        VideoLoadingIndicator.IsVisible = false;
                         NoVideoTitleLabel.IsVisible = false;
                         NoVideoStackLayout.IsVisible = false;
                         if (videoView != null)

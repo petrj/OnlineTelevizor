@@ -1,3 +1,9 @@
+[CmdletBinding()]
+param (
+    [switch]$AndroidTV,
+    [string]$AndroidTVVersion
+)
+
 $ErrorActionPreference = 'Stop'
 
 $scriptRoot = $PSScriptRoot
@@ -18,7 +24,23 @@ if (-not (Test-Path -LiteralPath $moduleLoaderPath -PathType Leaf))
 
 & $moduleLoaderPath
 
-$propertiesOutput = & dotnet msbuild $projectPath "-p:TargetFramework=$framework" '-p:Configuration=Release' '-getProperty:ApplicationId,ApplicationVersion'
+if ($AndroidTV -and [string]::IsNullOrWhiteSpace($AndroidTVVersion))
+{
+    throw 'AndroidTVVersion is required for an Android TV build. Example: -AndroidTV -AndroidTVVersion 2027002'
+}
+
+$buildProperties = @()
+if ($AndroidTV)
+{
+    $buildProperties = @('-p:AndroidTV=true', "-p:AndroidTVVersion=$AndroidTVVersion", '-p:AndroidManifest=Platforms/Android/AndroidTVManifest.xml')
+    Write-Host "Selected Android TV build ($AndroidTVVersion)."
+}
+else
+{
+    Write-Host 'Selected standard Android build.'
+}
+
+$propertiesOutput = & dotnet msbuild $projectPath "-p:TargetFramework=$framework" '-p:Configuration=Release' @buildProperties '-getProperty:ApplicationId,ApplicationVersion'
 if ($LASTEXITCODE -ne 0)
 {
     throw "Could not read application properties from $projectPath."
@@ -61,6 +83,12 @@ if ([string]::IsNullOrWhiteSpace($javaPath) -or -not (Test-Path -LiteralPath $ja
 {
     throw 'java was not found. Set JAVA_HOME or ensure java is on PATH.'
 }
+$resolvedJavaLink = [System.IO.FileInfo]::new($javaPath).ResolveLinkTarget($true)
+if ($null -ne $resolvedJavaLink)
+{
+    $javaPath = $resolvedJavaLink.FullName
+    $javaHome = Split-Path -Path (Split-Path -Path $javaPath -Parent) -Parent
+}
 
 $androidSdkRoots = @(
     $env:ANDROID_SDK_ROOT,
@@ -84,6 +112,7 @@ $publishArgs = @(
     '-p:AndroidPackageFormats=aab',
     "-p:AndroidSdkDirectory=$androidSdkDirectory"
 )
+$publishArgs += $buildProperties
 if (-not [string]::IsNullOrWhiteSpace($javaHome))
 {
     $publishArgs += "-p:JavaSdkDirectory=$javaHome"
@@ -106,6 +135,7 @@ $aABPackage = Get-Item -LiteralPath $aabPath
 $aABPackageForSymbols = $aABPackage
 $signedAPKPackage = $null
 $artifactBaseName = "$applicationId.$applicationVersion"
+$artifactSuffix = if ($AndroidTV) { '.AndroidTV' } else { '' }
 
 if (-not [string]::IsNullOrEmpty($passw))
 {
@@ -232,12 +262,12 @@ if (-not [string]::IsNullOrEmpty($passw))
     $signedAPKPackage.LastWriteTime = Get-Date
 
     $aABPackageForSymbols = $signedAABPackage
-    $signedAABPackage | Copy-Item -Destination (Join-Path $scriptRoot "$artifactBaseName-Signed.aab") -Force -Verbose
-    $signedAPKPackage | Copy-Item -Destination (Join-Path $scriptRoot "$artifactBaseName-Signed.apk") -Force -Verbose
+    $signedAABPackage | Copy-Item -Destination (Join-Path $scriptRoot "$artifactBaseName-Signed$artifactSuffix.aab") -Force -Verbose
+    $signedAPKPackage | Copy-Item -Destination (Join-Path $scriptRoot "$artifactBaseName-Signed$artifactSuffix.apk") -Force -Verbose
 }
 else
 {
-    $unsignedAABPath = Join-Path $scriptRoot "$artifactBaseName.aab"
+    $unsignedAABPath = Join-Path $scriptRoot "$artifactBaseName$artifactSuffix.aab"
     Copy-Item -LiteralPath $aABPackage.FullName -Destination $unsignedAABPath -Force -Verbose
     $aABPackageForSymbols = Get-Item -LiteralPath $unsignedAABPath
 }
@@ -248,10 +278,10 @@ if (-not (Test-Path -LiteralPath $mappingFile -PathType Leaf))
     throw "R8 mapping file was not generated: $mappingFile"
 }
 
-$rootMappingFile = Join-Path $scriptRoot "$artifactBaseName.mapping.txt"
+$rootMappingFile = Join-Path $scriptRoot "$artifactBaseName$artifactSuffix.mapping.txt"
 Copy-Item -LiteralPath $mappingFile -Destination $rootMappingFile -Force -Verbose
 
-$nativeDebugSymbols = Join-Path $scriptRoot "$artifactBaseName.symbols.zip"
+$nativeDebugSymbols = Join-Path $scriptRoot "$artifactBaseName$artifactSuffix.symbols.zip"
 New-GooglePlayNativeDebugSymbols -AppBundle $aABPackageForSymbols -OutputPath $nativeDebugSymbols
 
 $buildStopwatch.Stop()
@@ -272,20 +302,24 @@ $alignmentResults = @(
         Get-AndroidBundleNativeLibraryAlignment -PackagePath $package.FullName
     }
 )
-$misalignedLibraries = @($alignmentResults | Where-Object { -not $_.Aligned })
-if ($alignmentResults.Count -eq 0)
+$playRequiredAlignmentResults = @(
+    $alignmentResults | Where-Object { $_.Library -match '(^|/)lib/(arm64-v8a|x86_64)/[^/]+\.so$' }
+)
+$misalignedLibraries = @($playRequiredAlignmentResults | Where-Object { -not $_.Aligned })
+if ($playRequiredAlignmentResults.Count -eq 0)
 {
-    Write-Warning '16 KB alignment check could not validate any native libraries; no .so entries were found.'
+    Write-Warning '16 KB ELF alignment check could not validate native libraries for arm64-v8a or x86_64.'
 }
 elseif ($misalignedLibraries.Count -gt 0)
 {
-    Write-Warning "16 KB ELF alignment check found $($misalignedLibraries.Count) misaligned native library entries:"
+    Write-Warning "16 KB ELF alignment check found $($misalignedLibraries.Count) misaligned arm64-v8a or x86_64 native library entries:"
     foreach ($library in $misalignedLibraries)
     {
         Write-Warning "  $($library.Package) :: $($library.Library) - $($library.Issue)"
     }
+    throw 'Android release stopped because one or more 64-bit native libraries are not 16 KB ELF-aligned.'
 }
 else
 {
-    Write-Host "16 KB ELF alignment check passed for $($alignmentResults.Count) native library entries." -ForegroundColor Green
+    Write-Host "16 KB ELF alignment check passed for all $($playRequiredAlignmentResults.Count) arm64-v8a and x86_64 native library entries." -ForegroundColor Green
 }

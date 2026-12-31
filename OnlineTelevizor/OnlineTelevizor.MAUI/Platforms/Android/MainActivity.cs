@@ -28,6 +28,20 @@ using System.Threading.Tasks;
 
 namespace OnlineTelevizor
 {
+#if ANDROID_TV
+    [Activity(
+        Name = "net.petrjanousek.OnlineTelevizor.MainActivity",
+        Label = "Online Televizor",
+        Theme = "@style/Maui.SplashTheme",
+        Banner = "@mipmap/banner",
+        MainLauncher = true,
+        Exported = true,
+        LaunchMode = LaunchMode.SingleTop,
+        ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
+    [IntentFilter(
+        new[] { Intent.ActionMain },
+        Categories = new[] { Intent.CategoryLeanbackLauncher })]
+#else
     [Activity(
         Name = "net.petrjanousek.OnlineTelevizor.MainActivity",
         Label = "Online Televizor",
@@ -39,6 +53,7 @@ namespace OnlineTelevizor
     [IntentFilter(
         new[] { Intent.ActionMain },
         Categories = new[] { Intent.CategoryLauncher, Intent.CategoryLeanbackLauncher })]
+#endif
     [IntentFilter(
         new[] { Intent.ActionView, Intent.ActionDefault },
         Categories = new[] { Intent.CategoryDefault })]

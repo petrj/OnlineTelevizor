@@ -15,7 +15,6 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
 
-    <AndroidEnable16KBPageSupport>true</AndroidEnable16KBPageSupport>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
 
     <!-- Display name -->
@@ -27,6 +26,11 @@
     <!-- Versions -->
     <ApplicationDisplayVersion>2027001</ApplicationDisplayVersion>
     <ApplicationVersion>2027001</ApplicationVersion>
+
+    <!-- Android TV release values are supplied by MAUI-Deploy-*.ps1. -->
+    <ApplicationDisplayVersion Condition="'$(AndroidTV)' == 'true' and '$(AndroidTVVersion)' != ''">$(AndroidTVVersion)</ApplicationDisplayVersion>
+    <ApplicationVersion Condition="'$(AndroidTV)' == 'true' and '$(AndroidTVVersion)' != ''">$(AndroidTVVersion)</ApplicationVersion>
+    <DefineConstants Condition="'$(AndroidTV)' == 'true'">$(DefineConstants);ANDROID_TV</DefineConstants>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.0</SupportedOSPlatformVersion>
