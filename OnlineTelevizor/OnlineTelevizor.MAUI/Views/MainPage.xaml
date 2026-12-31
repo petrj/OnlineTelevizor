@@ -259,6 +259,11 @@
         <Grid x:Name="VideoStackLayout" IsVisible="True" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
             <vlc:VideoView IsVisible="True" HorizontalOptions="Fill" VerticalOptions="Fill" InputTransparent="True" x:Name="videoView" Margin="0,0,0,0"/>
             <BoxView Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
+                <BoxView.Behaviors>
+                    <toolkit:TouchBehavior ShouldMakeChildrenInputTransparent="True"
+                                           LongPressCommand="{Binding VideoLongPressCommand}"
+                                           LongPressCommandParameter="{Binding PlayingChannel}" />
+                </BoxView.Behaviors>
                 <BoxView.GestureRecognizers>
                     <TapGestureRecognizer Buttons="Primary" Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
                     <TapGestureRecognizer Buttons="Primary" Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
@@ -280,6 +285,11 @@
                 </VerticalStackLayout>
             </Grid>
             <BoxView Grid.Row="0" Grid.RowSpan="2" Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
+                <BoxView.Behaviors>
+                    <toolkit:TouchBehavior ShouldMakeChildrenInputTransparent="True"
+                                           LongPressCommand="{Binding VideoLongPressCommand}"
+                                           LongPressCommandParameter="{Binding PlayingChannel}" />
+                </BoxView.Behaviors>
                 <BoxView.GestureRecognizers>
                     <TapGestureRecognizer Buttons="Primary" Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
                     <TapGestureRecognizer Buttons="Primary" Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
@@ -292,23 +302,35 @@
             </BoxView>
         </Grid>
 
-        <Image x:Name="CloseVideoImage" Source="quit.png" IsVisible="False" AbsoluteLayout.LayoutBounds="1.0,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent">
-            <Image.GestureRecognizers>
+        <ImageButton x:Name="CloseVideoImage" Source="video_close.svg" IsVisible="False" AbsoluteLayout.LayoutBounds="1.0,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="#CC202833" BorderColor="#66FFFFFF" BorderWidth="1" CornerRadius="28" Padding="12" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
+            <ImageButton.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnCloseVideoTapped" NumberOfTapsRequired="1" />
-            </Image.GestureRecognizers>
-        </Image>
+            </ImageButton.GestureRecognizers>
+        </ImageButton>
 
-        <Image x:Name="MinimizeVideoImage" Source="minimize.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.9,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent">
-            <Image.GestureRecognizers>
+        <ImageButton x:Name="MinimizeVideoImage" Source="video_minimize.svg" IsVisible="False" AbsoluteLayout.LayoutBounds="0.9,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="#CC202833" BorderColor="#66FFFFFF" BorderWidth="1" CornerRadius="28" Padding="12" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
+            <ImageButton.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnMinimizeVideoTapped" NumberOfTapsRequired="1" />
-            </Image.GestureRecognizers>
-        </Image>
+            </ImageButton.GestureRecognizers>
+        </ImageButton>
 
-        <Image x:Name="ClosePreviewVideoImage" Source="quit.png" IsVisible="False" AbsoluteLayout.LayoutBounds="1.0,0.7,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent">
-            <Image.GestureRecognizers>
+        <ImageButton x:Name="MaximizePreviewVideoImage" Source="video_maximize.svg" IsVisible="False" AbsoluteLayout.LayoutBounds="0.9,0.7,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="#CC202833" BorderColor="#66FFFFFF" BorderWidth="1" CornerRadius="28" Padding="12" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
+            <ImageButton.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnMaximizeVideoTapped" NumberOfTapsRequired="1" />
+            </ImageButton.GestureRecognizers>
+        </ImageButton>
+
+        <ImageButton x:Name="ClosePreviewVideoImage" Source="video_close.svg" IsVisible="False" AbsoluteLayout.LayoutBounds="1.0,0.7,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="#CC202833" BorderColor="#66FFFFFF" BorderWidth="1" CornerRadius="28" Padding="12" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
+            <ImageButton.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnCloseVideoTapped" NumberOfTapsRequired="1" />
-            </Image.GestureRecognizers>
-        </Image>
+            </ImageButton.GestureRecognizers>
+        </ImageButton>
+
+        <ImageButton x:Name="VideoMenuImage" Source="video_menu.svg" IsVisible="False" AbsoluteLayout.LayoutBounds="0.8,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="#CC202833" BorderColor="#66FFFFFF" BorderWidth="1" CornerRadius="28" Padding="12" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
+            <ImageButton.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnVideoMenuTapped" NumberOfTapsRequired="1" />
+            </ImageButton.GestureRecognizers>
+        </ImageButton>
 
         <Label Text="{Binding TimerText}" IsVisible="{Binding TimerTextVisible}" x:Name="TimerLabel" AbsoluteLayout.LayoutBounds="0,1,1,0.1" AbsoluteLayout.LayoutFlags="All" Style="{DynamicResource TimerTextStyle}" FontSize="{Binding FontSizeForTimer}" BackgroundColor="Transparent">
             <Label.GestureRecognizers>

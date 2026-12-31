@@ -87,6 +87,14 @@ namespace OnlineTelevizor.Views
             _loggingService.Info($"Initializing MainPage");
 
             BindingContext = _viewModel = new MainPageViewModel(loggingService, config, _dialogService);
+            _viewModel.PropertyChanged += (_, args) =>
+            {
+                if (args.PropertyName == nameof(MainPageViewModel.SelectedChannelEPGTitle) ||
+                    args.PropertyName == nameof(MainPageViewModel.SelectedChannelEPGDescription))
+                {
+                    MainThread.BeginInvokeOnMainThread(ApplyGUI);
+                }
+            };
 
             ScrollViewChannelEPGDescription.Scrolled += ScrollViewChannelEPGDescription_Scrolled;
             Appearing += MainPage_Appearing;
@@ -390,6 +398,9 @@ namespace OnlineTelevizor.Views
             {
                 case PlayingStateEnum.PlayingInternal:
 
+                    AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.8, 0.0, 0.1, 0.1));
+
                     // turn off tool bar
                     NavigationPage.SetHasNavigationBar(this, false);
 
@@ -440,8 +451,10 @@ namespace OnlineTelevizor.Views
                     }
 
                     ClosePreviewVideoImage.IsVisible = false;
+                    MaximizePreviewVideoImage.IsVisible = false;
                     CloseVideoImage.IsVisible = false;
                     MinimizeVideoImage.IsVisible = false;
+                    VideoMenuImage.IsVisible = false;
 
                     break;
                 case PlayingStateEnum.PlayingInPreview:
@@ -455,7 +468,7 @@ namespace OnlineTelevizor.Views
 
                     LayoutGrid.IsVisible = true;
 
-                    var epgEnabled = _viewModel?.TVService?.EPGEnabled ?? false;
+                    var epgEnabled = HasEPGData();
 
                     if (_viewModel.IsPortrait)
                     {
@@ -475,12 +488,18 @@ namespace OnlineTelevizor.Views
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(1.0, 0.7, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutFlags(MaximizePreviewVideoImage, AbsoluteLayoutFlags.All);
+                        AbsoluteLayout.SetLayoutBounds(MaximizePreviewVideoImage, new Rect(0.9, 0.7, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
+                        AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.8, 0.7, 0.1, 0.1));
                     }
                     else
                     {
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
-                        LayoutGrid.ColumnDefinitions[1].Width = new GridLength(1, GridUnitType.Star);
-                        Grid.SetColumnSpan(ChannelsRefreshView, 1);
+                        LayoutGrid.ColumnDefinitions[1].Width = epgEnabled
+                            ? new GridLength(1, GridUnitType.Star)
+                            : new GridLength(0, GridUnitType.Absolute);
+                        Grid.SetColumnSpan(ChannelsRefreshView, epgEnabled ? 1 : 2);
                         StackLayoutEPGDetail.IsVisible = epgEnabled;
 
                         StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(30, GridUnitType.Star);
@@ -497,6 +516,10 @@ namespace OnlineTelevizor.Views
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(1.0, closeButtonY, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutFlags(MaximizePreviewVideoImage, AbsoluteLayoutFlags.All);
+                        AbsoluteLayout.SetLayoutBounds(MaximizePreviewVideoImage, new Rect(0.9, closeButtonY, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
+                        AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.8, closeButtonY, 0.1, 0.1));
                     }
 
                     AbsoluteLayout.SetLayoutFlags(LayoutGrid, AbsoluteLayoutFlags.All);
@@ -508,8 +531,10 @@ namespace OnlineTelevizor.Views
                     CheckStreamCommand.Execute(null);
 
                     ClosePreviewVideoImage.IsVisible = false;
+                    MaximizePreviewVideoImage.IsVisible = false;
                     CloseVideoImage.IsVisible = false;
                     MinimizeVideoImage.IsVisible = false;
+                    VideoMenuImage.IsVisible = false;
 
                     break;
                 case PlayingStateEnum.Stopped:
@@ -534,9 +559,11 @@ namespace OnlineTelevizor.Views
                     else
                     {
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
-                        LayoutGrid.ColumnDefinitions[1].Width = new GridLength(1, GridUnitType.Star);
-                        Grid.SetColumnSpan(ChannelsRefreshView, 1);
-                        StackLayoutEPGDetail.IsVisible = _viewModel?.TVService?.EPGEnabled ?? false;
+                        LayoutGrid.ColumnDefinitions[1].Width = HasEPGData()
+                            ? new GridLength(1, GridUnitType.Star)
+                            : new GridLength(0, GridUnitType.Absolute);
+                        Grid.SetColumnSpan(ChannelsRefreshView, HasEPGData() ? 1 : 2);
+                        StackLayoutEPGDetail.IsVisible = HasEPGData();
                     }
 
                     StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(80, GridUnitType.Star);
@@ -567,8 +594,10 @@ namespace OnlineTelevizor.Views
                     NoVideoStackLayout.IsVisible = false;
                     UpdateVideoWindowVisibility(false);
                     ClosePreviewVideoImage.IsVisible = false;
+                    MaximizePreviewVideoImage.IsVisible = false;
                     CloseVideoImage.IsVisible = false;
                     MinimizeVideoImage.IsVisible = false;
+                    VideoMenuImage.IsVisible = false;
 
                     break;
             }
@@ -699,6 +728,23 @@ namespace OnlineTelevizor.Views
             ActionStop(false);
         }
 
+        private void OnMaximizeVideoTapped(object sender, EventArgs e)
+        {
+            if (PlayingState != PlayingStateEnum.PlayingInPreview)
+                return;
+
+            PlayingState = PlayingStateEnum.PlayingInternal;
+            if (_viewModel.PlayingChannel != null && _viewModel.SelectedItem?.Id != _viewModel.PlayingChannel.Id)
+            {
+                _viewModel.SelectedItem = _viewModel.PlayingChannel;
+            }
+        }
+
+        private async void OnVideoMenuTapped(object sender, EventArgs e)
+        {
+            await _viewModel.ShowPopupMenu(_viewModel.PlayingChannel);
+        }
+
         private async void OnTimerLabelTapped(object sender, EventArgs e)
         {
             await _viewModel.StopTimer();
@@ -773,6 +819,11 @@ namespace OnlineTelevizor.Views
                 ScrollViewChannelEPGDescription.IsVisible = false;
                 ScrollViewChannelEPGDescription.IsVisible = true;
             }
+        }
+
+        private bool HasEPGData()
+        {
+            return _viewModel?.Channels?.Any(channel => channel.CurrentEPGItem != null) == true;
         }
 
         private void EnsureChannelsListItemWidths()
@@ -2004,7 +2055,8 @@ namespace OnlineTelevizor.Views
                         MainThread.BeginInvokeOnMainThread(() =>
                         {
                             CloseVideoImage.IsVisible = MinimizeVideoImage.IsVisible = PlayingState == PlayingStateEnum.PlayingInternal;
-                            ClosePreviewVideoImage.IsVisible = PlayingState == PlayingStateEnum.PlayingInPreview;
+                            ClosePreviewVideoImage.IsVisible = MaximizePreviewVideoImage.IsVisible = PlayingState == PlayingStateEnum.PlayingInPreview;
+                            VideoMenuImage.IsVisible = PlayingState == PlayingStateEnum.PlayingInternal || PlayingState == PlayingStateEnum.PlayingInPreview;
                         });
 
                         Task.Run(async () =>
@@ -2015,7 +2067,9 @@ namespace OnlineTelevizor.Views
                             {
                                 CloseVideoImage.IsVisible = false;
                                 ClosePreviewVideoImage.IsVisible = false;
+                                MaximizePreviewVideoImage.IsVisible = false;
                                 MinimizeVideoImage.IsVisible = false;
+                                VideoMenuImage.IsVisible = false;
                             });
                         });
                     }
