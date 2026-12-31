@@ -250,6 +250,9 @@
   <data name="ToastPressAgainToExit" xml:space="preserve">
     <value>Nhấn lần nữa để thoát</value>
   </data>
+  <data name="ToastNoStreamAvailable" xml:space="preserve">
+    <value>Luồng đang ngoại tuyến</value>
+  </data>
   <data name="ShareLinkTitle" xml:space="preserve">
     <value>Chia sẻ liên kết</value>
   </data>

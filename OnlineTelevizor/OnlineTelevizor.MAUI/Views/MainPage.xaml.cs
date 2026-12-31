@@ -49,8 +49,10 @@ namespace OnlineTelevizor.Views
         private Media _media = null;
         private readonly object _mediaPlayerLock = new object();
         private CancellationTokenSource _playbackCts = null;
+        private CancellationTokenSource _streamUnavailableCts = null;
         private long _playSessionId = 0;
         private volatile bool _isStartingPlayback = false;
+        private volatile bool _hasStreamBeenAvailable = false;
 
         private Size _lastAllocatedSize = new Size(-1, -1);
 
@@ -92,6 +94,7 @@ namespace OnlineTelevizor.Views
             _mediaPlayer = new MediaPlayer(_libVLC) { EnableHardwareDecoding = true };
             _mediaPlayer.Opening += _mediaPlayer_Opening;
             _mediaPlayer.Buffering += _mediaPlayer_Buffering;
+            _mediaPlayer.Playing += _mediaPlayer_Playing;
             videoView.MediaPlayer = _mediaPlayer;
 
             _loggingService.Info($"Initializing MainPage");
@@ -193,6 +196,15 @@ namespace OnlineTelevizor.Views
         private void _mediaPlayer_Opening(object sender, EventArgs e)
         {
             _loggingService.Info($"_mediaPlayer_Opening");
+        }
+
+        private void _mediaPlayer_Playing(object sender, EventArgs e)
+        {
+            if (sender is MediaPlayer player && ReferenceEquals(player, _mediaPlayer))
+            {
+                _hasStreamBeenAvailable = true;
+                MainThread.BeginInvokeOnMainThread(CancelStreamUnavailableTimeout);
+            }
         }
 
         ~MainPage()
@@ -1398,6 +1410,7 @@ namespace OnlineTelevizor.Views
             var player = new MediaPlayer(_libVLC) { EnableHardwareDecoding = true };
             player.Opening += _mediaPlayer_Opening;
             player.Buffering += _mediaPlayer_Buffering;
+            player.Playing += _mediaPlayer_Playing;
             return player;
         }
 
@@ -1471,6 +1484,7 @@ namespace OnlineTelevizor.Views
             {
                 player.Opening -= _mediaPlayer_Opening;
                 player.Buffering -= _mediaPlayer_Buffering;
+                player.Playing -= _mediaPlayer_Playing;
                 try
                 {
                     player.Dispose();
@@ -1666,8 +1680,73 @@ namespace OnlineTelevizor.Views
 #endif
         }
 
+        private void CancelStreamUnavailableTimeout()
+        {
+            var cts = _streamUnavailableCts;
+            _streamUnavailableCts = null;
+
+            if (cts != null)
+            {
+                try
+                {
+                    cts.Cancel();
+                    cts.Dispose();
+                }
+                catch { }
+            }
+        }
+
+        private void StartStreamUnavailableTimeout(long sessionId)
+        {
+            if (_hasStreamBeenAvailable || _streamUnavailableCts != null)
+                return;
+
+            var cts = new CancellationTokenSource();
+            _streamUnavailableCts = cts;
+            var token = cts.Token;
+
+            Task.Run(async () =>
+            {
+                try
+                {
+                    await Task.Delay(5000, token);
+
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (token.IsCancellationRequested ||
+                            sessionId != Interlocked.Read(ref _playSessionId) ||
+                            PlayingState == PlayingStateEnum.Stopped ||
+                            _isStartingPlayback ||
+                            _hasStreamBeenAvailable)
+                        {
+                            return;
+                        }
+
+                        var currentPlayer = _mediaPlayer;
+                        if (currentPlayer == null || !currentPlayer.IsPlaying)
+                        {
+                            CancelStreamUnavailableTimeout();
+                            AppMessenger.Send(BaseViewModel.MSG_ToastMessage, AppResources.ToastNoStreamAvailable, this);
+                            ActionStop(true);
+                        }
+                    });
+                }
+                catch (OperationCanceledException)
+                {
+                    // Stream recovered or playback stopped/changed.
+                }
+                catch (Exception ex)
+                {
+                    _loggingService.Error(ex, "Stream unavailable timeout error");
+                }
+            }, token);
+        }
+
         private CancellationToken ResetPlaybackCts()
         {
+            _hasStreamBeenAvailable = false;
+            CancelStreamUnavailableTimeout();
+
             var oldCts = _playbackCts;
             var newCts = new CancellationTokenSource();
             _playbackCts = newCts;
@@ -2590,6 +2669,7 @@ namespace OnlineTelevizor.Views
                 {
                     if (PlayingState == PlayingStateEnum.Stopped)
                     {
+                        CancelStreamUnavailableTimeout();
                         NoVideoStackLayout.IsVisible = false;
                         if (videoView != null)
                         {
@@ -2636,13 +2716,24 @@ namespace OnlineTelevizor.Views
                     var isAudioOnly = radio || (currentPlayer.IsPlaying && currentPlayer.Time > 5000 && currentPlayer.VideoTrackCount == 0);
                     var isStreamUnavailable = state == VLCState.Error || state == VLCState.Ended || state == VLCState.Stopped;
 
-                    // Show NoVideoStackLayout for radio/audio-only streams (with title + pulse)
-                    // and for unavailable/errored streams (logo only, without title or pulse).
+                    if (currentPlayer.IsPlaying)
+                    {
+                        _hasStreamBeenAvailable = true;
+                        CancelStreamUnavailableTimeout();
+                    }
+
+                    // Show NoVideoStackLayout with channel name and icon for radio/audio-only streams (with pulse)
+                    // and for unavailable/errored streams (without pulse; auto-stop after 5s only if stream was never available).
                     if (isAudioOnly || isStreamUnavailable)
                     {
-                        NoVideoTitleLabel.IsVisible = isAudioOnly;
+                        NoVideoTitleLabel.IsVisible = true;
                         NoVideoStackLayout.IsVisible = true;
                         UpdateNoVideoAnimation(isAudioOnly);
+
+                        if (isStreamUnavailable && !_hasStreamBeenAvailable)
+                        {
+                            StartStreamUnavailableTimeout(Interlocked.Read(ref _playSessionId));
+                        }
 
                         if (videoView != null)
                         {

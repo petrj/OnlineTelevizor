@@ -250,6 +250,9 @@
   <data name="ToastPressAgainToExit" xml:space="preserve">
     <value>Çıxmaq üçün yenidən basın</value>
   </data>
+  <data name="ToastNoStreamAvailable" xml:space="preserve">
+    <value>Yayım oflayndır</value>
+  </data>
   <data name="ShareLinkTitle" xml:space="preserve">
     <value>Linki paylaş</value>
   </data>

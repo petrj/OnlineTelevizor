@@ -216,5 +216,6 @@ namespace OnlineTelevizor.Resources.Strings
         public static string NotificationStopRecording => GetString("NotificationStopRecording");
         public static string SettingsLanguage => GetString("SettingsLanguage");
         public static string SettingsLanguageSystem => GetString("SettingsLanguageSystem");
+        public static string ToastNoStreamAvailable => GetString("ToastNoStreamAvailable");
     }
 }

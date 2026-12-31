@@ -250,6 +250,9 @@
   <data name="ToastPressAgainToExit" xml:space="preserve">
     <value>Naciśnij ponownie, aby wyjść</value>
   </data>
+  <data name="ToastNoStreamAvailable" xml:space="preserve">
+    <value>Strumień jest offline</value>
+  </data>
   <data name="ShareLinkTitle" xml:space="preserve">
     <value>Udostępnij link</value>
   </data>

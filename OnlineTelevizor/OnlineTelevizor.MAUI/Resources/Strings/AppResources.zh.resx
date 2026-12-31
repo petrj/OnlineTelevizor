@@ -250,6 +250,9 @@
   <data name="ToastPressAgainToExit" xml:space="preserve">
     <value>再按一次退出</value>
   </data>
+  <data name="ToastNoStreamAvailable" xml:space="preserve">
+    <value>流已离线</value>
+  </data>
   <data name="ShareLinkTitle" xml:space="preserve">
     <value>分享链接</value>
   </data>

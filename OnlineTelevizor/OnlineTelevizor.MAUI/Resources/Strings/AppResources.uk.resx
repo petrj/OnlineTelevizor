@@ -250,6 +250,9 @@
   <data name="ToastPressAgainToExit" xml:space="preserve">
     <value>Натисніть ще раз для виходу</value>
   </data>
+  <data name="ToastNoStreamAvailable" xml:space="preserve">
+    <value>Потік офлайн</value>
+  </data>
   <data name="ShareLinkTitle" xml:space="preserve">
     <value>Поділитися посиланням</value>
   </data>

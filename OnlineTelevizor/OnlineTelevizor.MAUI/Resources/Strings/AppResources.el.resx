@@ -250,6 +250,9 @@
   <data name="ToastPressAgainToExit" xml:space="preserve">
     <value>Πατήστε ξανά για έξοδο</value>
   </data>
+  <data name="ToastNoStreamAvailable" xml:space="preserve">
+    <value>Η ροή είναι εκτός σύνδεσης</value>
+  </data>
   <data name="ShareLinkTitle" xml:space="preserve">
     <value>Κοινοποίηση συνδέσμου</value>
   </data>

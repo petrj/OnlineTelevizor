@@ -250,6 +250,9 @@
   <data name="ToastPressAgainToExit" xml:space="preserve">
     <value>Stiskněte ještě jednou pro ukončení</value>
   </data>
+  <data name="ToastNoStreamAvailable" xml:space="preserve">
+    <value>Stream je offline</value>
+  </data>
   <data name="ShareLinkTitle" xml:space="preserve">
     <value>Sdílet odkaz</value>
   </data>
