@@ -29,6 +29,35 @@ Android and Windows (.NET MAUI) application for playing live TV and internet rad
 - remote access from other device
 - multi-language UI (21 languages)
 
+## Technical Information
+
+### Platform & Frameworks
+- **Framework:** .NET 10 / .NET MAUI (`OnlineTelevizor.MAUI`)
+- **Targets:**
+  - **Android:** `net10.0-android` (minimum API 23 / Android 6.0; ABIs: `android-arm`, `android-arm64`, `android-x86`, `android-x64`; 16 KB page support enabled)
+  - **Windows:** `net10.0-windows10.0.26100.0` (minimum Windows 10 `10.0.19041.0`)
+
+### Solution Structure
+- `OnlineTelevizor/OnlineTelevizor.MAUI` — MAUI UI (`Views`), MVVM `ViewModels`, `Services`, `Models`, platform-specific configuration/services (`Platforms/Android`, `Platforms/Windows`), and localized `Resources/Strings/*.resx` (21 languages).
+- `TVAPI` — Shared `ITVAPI` abstraction and data models (`Channel`, `EPGItem`, `Quality`, `StatusEnum`).
+- `M3UTVAPI` — Public playlist and radio APIs (`M3UTV` for Free-TV / iptv-org / custom M3U, `IcecastTV` for CESNET Icecast JSON, `CzechStreamsTV` for `stations.json`).
+- `SledovaniTVApi` — SledovaniTV provider client.
+- `KUKITVAPI` — Kuki provider client.
+- `O2TVAPI` — O2TV provider client.
+
+### Key Dependencies
+- **Media Playback & Casting:** `LibVLCSharp` / `LibVLCSharp.MAUI` / `LibVLCSharp.WinUI` (`3.10.0`), `VideoLAN.LibVLC.Android` (`3.6.5`), `VideoLAN.LibVLC.Windows` (`3.0.23.1`)
+- **UI & MVVM:** `CommunityToolkit.Maui` (`15.0.0`), `CommunityToolkit.Mvvm` (`8.4.2`)
+- **In-App Billing:** `Plugin.InAppBilling` (`10.0.0`)
+- **Logging, Serialization & Remote Control:** `NLog` (`6.1.4`), `LoggerService` (`1.0.4`), `Newtonsoft.Json` (`13.0.4`), `RemoteAccessService` (`1.0.4`)
+
+### Build
+- **Android (Linux/macOS/Windows):**
+  ```bash
+  dotnet build OnlineTelevizor/OnlineTelevizor.MAUI/OnlineTelevizor.MAUI.csproj -f net10.0-android -c Debug -p:AndroidSdkDirectory="<android-sdk>" -p:JavaSdkDirectory="<jdk>"
+  ```
+- **Release Deployment Scripts:** `MAUI-Deploy-Linux-aab.ps1` and `MAUI-Deploy-Windows-aab.ps1`
+
 <img src="https://raw.github.com/petrj/OnlineTelevizor/master/Graphics/Screenshot.png" width="400" alt="Screenshot"/>
 <img src="https://raw.github.com/petrj/OnlineTelevizor/master/Graphics/Screenshot2.png" width="400" alt="Screenshot2"/>
 <img src="https://raw.github.com/petrj/OnlineTelevizor/master/Graphics/Screenshot3.png" width="400" alt="Screenshot3"/>
