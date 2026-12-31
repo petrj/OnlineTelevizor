@@ -634,4 +634,16 @@
   <data name="ErrorInvalidChannelNumber" xml:space="preserve">
     <value>Digite um número de canal válido entre 1 e {0}.</value>
   </data>
+  <data name="SettingsSledovaniTVNote" xml:space="preserve">
+    <value>SledovaniTV é um provedor comercial checo de IPTV</value>
+  </data>
+  <data name="SettingsKukiNote" xml:space="preserve">
+    <value>Kuki é um provedor comercial checo de IPTV</value>
+  </data>
+  <data name="SettingsCesnetIcecastNote" xml:space="preserve">
+    <value>icecast2 play.cz</value>
+  </data>
+  <data name="SettingsCzechStreamsNote" xml:space="preserve">
+    <value>Seleção de rádios checas disponíveis em https://www.petrjanousek.net/iradio/stations.json.</value>
+  </data>
 </root>

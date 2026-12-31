@@ -220,5 +220,9 @@ namespace OnlineTelevizor.Resources.Strings
         public static string MenuGoToChannelNumber => GetString("MenuGoToChannelNumber");
         public static string PromptEnterChannelNumber => GetString("PromptEnterChannelNumber");
         public static string ErrorInvalidChannelNumber => GetString("ErrorInvalidChannelNumber");
+        public static string SettingsSledovaniTVNote => GetString("SettingsSledovaniTVNote");
+        public static string SettingsKukiNote => GetString("SettingsKukiNote");
+        public static string SettingsCesnetIcecastNote => GetString("SettingsCesnetIcecastNote");
+        public static string SettingsCzechStreamsNote => GetString("SettingsCzechStreamsNote");
     }
 }

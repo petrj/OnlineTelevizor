@@ -634,4 +634,16 @@
   <data name="ErrorInvalidChannelNumber" xml:space="preserve">
     <value>कृपया 1 से {0} के बीच एक मान्य चैनल नंबर दर्ज करें।</value>
   </data>
+  <data name="SettingsSledovaniTVNote" xml:space="preserve">
+    <value>SledovaniTV एक चेक वाणिज्यिक IPTV प्रदाता है</value>
+  </data>
+  <data name="SettingsKukiNote" xml:space="preserve">
+    <value>Kuki एक चेक वाणिज्यिक IPTV प्रदाता है</value>
+  </data>
+  <data name="SettingsCesnetIcecastNote" xml:space="preserve">
+    <value>icecast2 play.cz</value>
+  </data>
+  <data name="SettingsCzechStreamsNote" xml:space="preserve">
+    <value>https://www.petrjanousek.net/iradio/stations.json पर उपलब्ध चेक रेडियो का चयन।</value>
+  </data>
 </root>

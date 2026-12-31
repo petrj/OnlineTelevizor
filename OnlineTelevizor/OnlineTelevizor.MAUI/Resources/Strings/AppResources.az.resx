@@ -634,4 +634,16 @@
   <data name="ErrorInvalidChannelNumber" xml:space="preserve">
     <value>Zəhmət olmasa 1 ilə {0} arasında düzgün kanal nömrəsi daxil edin.</value>
   </data>
+  <data name="SettingsSledovaniTVNote" xml:space="preserve">
+    <value>SledovaniTV Çexiyanın kommersiya IPTV provayderidir</value>
+  </data>
+  <data name="SettingsKukiNote" xml:space="preserve">
+    <value>Kuki Çexiyanın kommersiya IPTV provayderidir</value>
+  </data>
+  <data name="SettingsCesnetIcecastNote" xml:space="preserve">
+    <value>icecast2 play.cz</value>
+  </data>
+  <data name="SettingsCzechStreamsNote" xml:space="preserve">
+    <value>https://www.petrjanousek.net/iradio/stations.json ünvanında mövcud olan Çexiya radiolarının seçimi.</value>
+  </data>
 </root>

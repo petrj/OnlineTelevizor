@@ -11,6 +11,7 @@ namespace OnlineTelevizor.Models
         FreeTV = 2,
         O2TV = 3,
         IPTVOrg = 4,
-        CesnetIcecast = 5
+        CesnetIcecast = 5,
+        CzechStreams = 6
     }
 }

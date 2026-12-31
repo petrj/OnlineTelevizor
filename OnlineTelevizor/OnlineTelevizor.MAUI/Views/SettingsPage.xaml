@@ -95,6 +95,7 @@
                                 <x:String>SledovaniTV</x:String>
                                 <x:String>Kuki</x:String>
                                 <x:String>CESNET Icecast (czech)</x:String>
+                                <x:String>Czech streams (petrjanousek.net)</x:String>
                             </Picker.Items>
                         </Picker>
                     </Grid>
@@ -113,6 +114,8 @@
                     <StackLayout x:Name="SledovaniTVStackLayout" IsVisible="{Binding IsSledovaniTVVisible}">
 
                         <Label x:Name="SledovaniTVCaptionLabel" Margin="10,10,0,0" Text="{x:Static strings:AppResources.SettingsSledovaniTVCredentials}" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsSledovaniTVNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
 
                         <Grid x:Name="SledovaniTVUserCredentialsGrid" Margin="30,10,0,0">
                             <Grid.RowDefinitions>
@@ -235,6 +238,8 @@
 
                         <Label Margin="10,10,0,0" Text="{x:Static strings:AppResources.SettingsKukiCredentials}" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
 
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsKukiNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+
                         <Grid Margin="30,10,0,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="auto" />
@@ -251,6 +256,16 @@
 
                         <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsKukiSNNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
 
+                    </StackLayout>
+
+                    <!-- CESNET Icecast -->
+                    <StackLayout x:Name="CesnetIcecastStackLayout" IsVisible="{Binding IsCesnetIcecastVisible}">
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsCesnetIcecastNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+                    </StackLayout>
+
+                    <!-- Czech streams -->
+                    <StackLayout x:Name="CzechStreamsStackLayout" IsVisible="{Binding IsCzechStreamsVisible}">
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsCzechStreamsNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
                     </StackLayout>
 
                     <!-- O2 -->

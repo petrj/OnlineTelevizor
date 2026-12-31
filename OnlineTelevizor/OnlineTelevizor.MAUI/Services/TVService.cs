@@ -57,6 +57,9 @@ namespace OnlineTelevizor.Services
                 case TVAPIEnum.CesnetIcecast:
                     _service = new IcecastTV(_log, IcecastTV.CesnetIcecastUrl);
                     break;
+                case TVAPIEnum.CzechStreams:
+                    _service = new CzechStreamsTV(_log, CzechStreamsTV.DefaultUrl);
+                    break;
                 case TVAPIEnum.O2TV:
                     _service = new O2TV(_log);
                     _service.SetConnection(_config.O2TVUsername, _config.O2TVPassword);

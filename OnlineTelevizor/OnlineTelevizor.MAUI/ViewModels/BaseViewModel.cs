@@ -172,7 +172,7 @@ public async Task Play(ChannelItem channel)
         {
             get
             {
-                if (Config.TVApi == TVAPIEnum.FreeTV || Config.TVApi == TVAPIEnum.IPTVOrg || Config.TVApi == TVAPIEnum.CesnetIcecast)
+                if (Config.TVApi == TVAPIEnum.FreeTV || Config.TVApi == TVAPIEnum.IPTVOrg || Config.TVApi == TVAPIEnum.CesnetIcecast || Config.TVApi == TVAPIEnum.CzechStreams)
                     return false;
 
                 if (Config.TVApi == TVAPIEnum.SledovaniTV &&

@@ -634,4 +634,16 @@
   <data name="ErrorInvalidChannelNumber" xml:space="preserve">
     <value>Vui lòng nhập số kênh hợp lệ từ 1 đến {0}.</value>
   </data>
+  <data name="SettingsSledovaniTVNote" xml:space="preserve">
+    <value>SledovaniTV là nhà cung cấp IPTV thương mại của Séc</value>
+  </data>
+  <data name="SettingsKukiNote" xml:space="preserve">
+    <value>Kuki là nhà cung cấp IPTV thương mại của Séc</value>
+  </data>
+  <data name="SettingsCesnetIcecastNote" xml:space="preserve">
+    <value>icecast2 play.cz</value>
+  </data>
+  <data name="SettingsCzechStreamsNote" xml:space="preserve">
+    <value>Tuyển chọn các đài phát thanh Séc có sẵn tại https://www.petrjanousek.net/iradio/stations.json.</value>
+  </data>
 </root>
