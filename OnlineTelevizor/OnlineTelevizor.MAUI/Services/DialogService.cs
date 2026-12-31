@@ -83,5 +83,22 @@ namespace OnlineTelevizor.Services
 
             return await dp.DisplayActionSheetAsync(title ?? AppResources.DialogSelectTitle, cancel ?? AppResources.CommonCancel, null, options.ToArray());
         }
+
+        public async Task<string> Prompt(string message, string title = null, string placeholder = null, string initialValue = "", Microsoft.Maui.Keyboard keyboard = null)
+        {
+            var dp = await GetReadyPageAsync();
+            if (dp == null)
+                return null;
+
+            return await dp.DisplayPromptAsync(
+                title ?? AppResources.DialogSelectTitle,
+                message,
+                AppResources.CommonOK,
+                AppResources.CommonCancel,
+                placeholder,
+                -1,
+                keyboard,
+                initialValue);
+        }
     }
 }

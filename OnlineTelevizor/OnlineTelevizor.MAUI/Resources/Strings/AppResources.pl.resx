@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>Domyślny systemowy</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>Przejdź do numeru kanału..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>Wpisz numer kanału (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>Wpisz prawidłowy numer kanału od 1 do {0}.</value>
+  </data>
 </root>

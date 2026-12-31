@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>Default sistem</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>Buka nomor saluran..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>Masukkan nomor saluran (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>Silakan masukkan nomor saluran yang valid antara 1 dan {0}.</value>
+  </data>
 </root>

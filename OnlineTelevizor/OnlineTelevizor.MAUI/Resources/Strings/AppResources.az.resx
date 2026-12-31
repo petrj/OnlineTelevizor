@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>Sistem standartı</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>Kanal nömrəsinə keç..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>Kanal nömrəsini daxil edin (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>Zəhmət olmasa 1 ilə {0} arasında düzgün kanal nömrəsi daxil edin.</value>
+  </data>
 </root>

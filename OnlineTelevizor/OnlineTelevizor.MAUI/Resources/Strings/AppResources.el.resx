@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>Προεπιλογή συστήματος</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>Μετάβαση στον αριθμό καναλιού..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>Εισαγάγετε αριθμό καναλιού (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>Παρακαλώ εισαγάγετε έναν έγκυρο αριθμό καναλιού μεταξύ 1 και {0}.</value>
+  </data>
 </root>

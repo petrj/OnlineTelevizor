@@ -217,5 +217,8 @@ namespace OnlineTelevizor.Resources.Strings
         public static string SettingsLanguage => GetString("SettingsLanguage");
         public static string SettingsLanguageSystem => GetString("SettingsLanguageSystem");
         public static string ToastNoStreamAvailable => GetString("ToastNoStreamAvailable");
+        public static string MenuGoToChannelNumber => GetString("MenuGoToChannelNumber");
+        public static string PromptEnterChannelNumber => GetString("PromptEnterChannelNumber");
+        public static string ErrorInvalidChannelNumber => GetString("ErrorInvalidChannelNumber");
     }
 }

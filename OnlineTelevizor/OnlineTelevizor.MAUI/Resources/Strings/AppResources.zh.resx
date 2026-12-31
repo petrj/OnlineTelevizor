@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>系统默认</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>转到频道号..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>输入频道号 (1–{0})：</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>请输入 1 到 {0} 之间的有效频道号。</value>
+  </data>
 </root>

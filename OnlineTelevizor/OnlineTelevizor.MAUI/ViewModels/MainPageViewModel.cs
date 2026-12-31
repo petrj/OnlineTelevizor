@@ -412,6 +412,7 @@ namespace OnlineTelevizor.ViewModels
 
             string optionAddToFav = AppResources.MenuAddToFav;
             string optionRemoveFromFav = AppResources.MenuRemoveFromFav;
+            string optionGoToChannelNumber = AppResources.MenuGoToChannelNumber;
 
             string optionRecord = AppResources.MenuRecordToFile;
             string optionStopRecord = AppResources.MenuStopRecord;
@@ -497,6 +498,11 @@ namespace OnlineTelevizor.ViewModels
                 {
                     actions.Add(optionAddToFav);
                 }
+            }
+
+            if (Channels != null && Channels.Count > 0)
+            {
+                actions.Add(optionGoToChannelNumber);
             }
 
             if (_shutdownTime == DateTime.MinValue)
@@ -585,6 +591,10 @@ namespace OnlineTelevizor.ViewModels
             {
                 RemoveFromFav(item);
             }
+            else if (selectedvalue == optionGoToChannelNumber)
+            {
+                await GoToChannelNumber();
+            }
             else if (selectedvalue == optionSetTimer)
             {
                 AppMessenger.Send(BaseViewModel.MSG_ShowTimer, this, this);
@@ -592,6 +602,37 @@ namespace OnlineTelevizor.ViewModels
             else if (selectedvalue == optionStopTimer)
             {
                 await StopTimer();
+            }
+        }
+
+        private async Task GoToChannelNumber()
+        {
+            if (Channels == null || Channels.Count == 0)
+                return;
+
+            var maxNumber = Channels.Count;
+            var message = string.Format(AppResources.PromptEnterChannelNumber, maxNumber);
+            var result = await _dialogService.Prompt(
+                message,
+                AppResources.MenuGoToChannelNumber,
+                placeholder: $"1..{maxNumber}",
+                keyboard: Microsoft.Maui.Keyboard.Numeric);
+
+            if (string.IsNullOrWhiteSpace(result))
+                return;
+
+            if (!int.TryParse(result.Trim(), out int channelIndex) || channelIndex < 1 || channelIndex > maxNumber)
+            {
+                await _dialogService.Information(string.Format(AppResources.ErrorInvalidChannelNumber, maxNumber));
+                return;
+            }
+
+            var targetChannel = Channels[channelIndex - 1];
+            if (targetChannel != null)
+            {
+                DoNotScrollToChannel = false;
+                SelectedItemSafe = null;
+                SelectedItemSafe = targetChannel;
             }
         }
 

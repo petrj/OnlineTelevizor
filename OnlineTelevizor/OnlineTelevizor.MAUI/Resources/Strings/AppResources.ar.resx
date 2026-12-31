@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>لغة النظام الافتراضية</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>انتقل إلى رقم القناة..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>أدخل رقم القناة (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>يرجى إدخال رقم قناة صالح بين 1 و {0}.</value>
+  </data>
 </root>

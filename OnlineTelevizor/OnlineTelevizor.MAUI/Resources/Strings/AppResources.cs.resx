@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>Výchozí systémový</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>Přejít na číslo kanálu..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>Zadejte číslo kanálu (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>Zadejte prosím platné číslo kanálu od 1 do {0}.</value>
+  </data>
 </root>

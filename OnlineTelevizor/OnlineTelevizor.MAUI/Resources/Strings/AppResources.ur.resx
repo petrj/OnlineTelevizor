@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>سسٹم ڈیفالٹ</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>چینل نمبر پر جائیں..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>چینل نمبر درج کریں (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>براہ کرم 1 سے {0} کے درمیان درست چینل نمبر درج کریں۔</value>
+  </data>
 </root>

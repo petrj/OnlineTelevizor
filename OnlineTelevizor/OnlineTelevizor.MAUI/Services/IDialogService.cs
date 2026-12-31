@@ -15,5 +15,6 @@ namespace OnlineTelevizor.Services
         Task Information(string message, string title = null);
         Task ConfirmSingleButton(string message, string title = null, string btnOK = null);
         Task<string> Select(List<string> options, string title = null, string cancel = null);
+        Task<string> Prompt(string message, string title = null, string placeholder = null, string initialValue = "", Microsoft.Maui.Keyboard keyboard = null);
     }
 }

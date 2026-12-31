@@ -625,4 +625,13 @@
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>システムのデフォルト</value>
   </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>チャンネル番号へ移動..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>チャンネル番号を入力してください (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>1から{0}までの有効なチャンネル番号を入力してください。</value>
+  </data>
 </root>
