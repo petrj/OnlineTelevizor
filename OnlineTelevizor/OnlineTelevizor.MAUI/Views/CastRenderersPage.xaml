@@ -47,7 +47,21 @@
                         BackgroundColor="Black">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid RowDefinitions="50" ColumnDefinitions="*,50">
+                    <Grid RowDefinitions="50" ColumnDefinitions="*,50" BackgroundColor="Transparent">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="Transparent" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#005996" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
                         <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" Style="{DynamicResource ListItemLabelStyle}" FontSize="{Binding Source={x:Reference RenderersView}, Path=BindingContext.FontSizeForRendererItem}" />
                         <Image Grid.Row="0" Grid.Column="1" Source="{Binding IconUri}" Style="{DynamicResource IconStyle}"/>
                         <BoxView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HeightRequest="1" VerticalOptions="End" BackgroundColor="White" Opacity="0.3"/>
