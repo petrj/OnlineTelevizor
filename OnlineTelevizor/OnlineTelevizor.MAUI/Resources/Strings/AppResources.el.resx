@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>Η πληρωμή βρίσκεται σε επεξεργασία.</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Έκδοση</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Αναπαραγωγή ζωντανής τηλεόρασης και ραδιοφώνου για Android και Windows.</value>
+  </data>
 </root>

@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>正在处理付款。</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>适用于 Android 和 Windows 的直播电视和广播播放器。</value>
+  </data>
 </root>

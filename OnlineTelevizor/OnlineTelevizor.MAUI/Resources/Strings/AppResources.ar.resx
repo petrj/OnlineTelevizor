@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>جاري معالجة الدفع.</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>الإصدار</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>مشغل تلفزيون وراديو مباشر لأجهزة Android و Windows.</value>
+  </data>
 </root>

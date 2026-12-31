@@ -7,10 +7,11 @@
              Title="{x:Static strings:AppResources.AboutPageTitle}">
 
     <ContentPage.Content>
-        <Grid BackgroundColor="Black" Padding="24">
-            <VerticalStackLayout Spacing="24"
+        <ScrollView BackgroundColor="Black">
+            <VerticalStackLayout Spacing="16"
                                  VerticalOptions="Center"
-                                 HorizontalOptions="Center">
+                                 HorizontalOptions="Center"
+                                 Padding="24">
                 <Image Source="largeicon.png"
                        HeightRequest="128"
                        WidthRequest="128"
@@ -23,6 +24,40 @@
                        FontSize="{Binding FontSizeForGroupCaption}"
                        HorizontalTextAlignment="Center" />
 
+                <Label Text="{Binding AppVersionText}"
+                       TextColor="White"
+                       FontSize="{Binding FontSizeForText}"
+                       HorizontalTextAlignment="Center" />
+
+                <Label Text="{x:Static strings:AppResources.AboutDescription}"
+                       TextColor="Gray"
+                       FontSize="{Binding FontSizeForText}"
+                       HorizontalTextAlignment="Center" />
+
+                <Label x:Name="WebLinkLabel"
+                       Text="https://onlinetelevizor.petrjanousek.net"
+                       TextColor="#41b3ff"
+                       TextDecorations="Underline"
+                       FontSize="{Binding FontSizeForText}"
+                       HorizontalTextAlignment="Center"
+                       Padding="8,4">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="WebLink_Tapped" NumberOfTapsRequired="1" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label x:Name="GitHubLinkLabel"
+                       Text="https://github.com/petrj/OnlineTelevizor"
+                       TextColor="#41b3ff"
+                       TextDecorations="Underline"
+                       FontSize="{Binding FontSizeForText}"
+                       HorizontalTextAlignment="Center"
+                       Padding="8,4">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GitHubLink_Tapped" NumberOfTapsRequired="1" />
+                    </Label.GestureRecognizers>
+                </Label>
+
                 <Button x:Name="DonateButton"
                         Text="{x:Static strings:AppResources.AboutDonate}"
                         Clicked="DonateButton_Clicked"
@@ -30,10 +65,11 @@
                         TextColor="White"
                         FontAttributes="Bold"
                         FontSize="{Binding FontSizeForEntry}"
+                        Margin="0,8,0,0"
                         Padding="24,12"
                         HorizontalOptions="Center" />
             </VerticalStackLayout>
-        </Grid>
+        </ScrollView>
     </ContentPage.Content>
 
 </ContentPage>

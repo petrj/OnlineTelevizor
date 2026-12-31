@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>Płatność jest przetwarzana.</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Wersja</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Odtwarzacz telewizji i radia na żywo dla systemów Android i Windows.</value>
+  </data>
 </root>

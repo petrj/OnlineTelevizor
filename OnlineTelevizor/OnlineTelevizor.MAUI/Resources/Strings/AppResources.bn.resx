@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>পেমেন্ট প্রক্রিয়াধীন রয়েছে।</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>সংস্করণ</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Android এবং Windows এর জন্য লাইভ টিভি এবং রেডিও প্লেয়ার।</value>
+  </data>
 </root>

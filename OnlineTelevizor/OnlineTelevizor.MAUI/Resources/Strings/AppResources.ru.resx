@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>Платёж обрабатывается.</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Плеер прямого эфира ТВ и радио для Android и Windows.</value>
+  </data>
 </root>

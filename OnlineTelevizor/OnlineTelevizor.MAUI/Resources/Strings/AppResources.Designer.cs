@@ -230,5 +230,7 @@ namespace OnlineTelevizor.Resources.Strings
         public static string BillingConnectionFailed => GetString("BillingConnectionFailed");
         public static string BillingThankYou => GetString("BillingThankYou");
         public static string BillingPaymentPending => GetString("BillingPaymentPending");
+        public static string AboutVersion => GetString("AboutVersion");
+        public static string AboutDescription => GetString("AboutDescription");
     }
 }

@@ -1,4 +1,5 @@
 using LoggerService;
+using Microsoft.Maui.ApplicationModel;
 using OnlineTelevizor.Models;
 using OnlineTelevizor.Resources.Strings;
 using OnlineTelevizor.Services;
@@ -14,6 +15,8 @@ namespace OnlineTelevizor.ViewModels
             : base(loggingService, config, dialogService)
         {
         }
+
+        public string AppVersionText => $"{AppResources.AboutVersion}: {AppInfo.Current.VersionString}";
 
         public async Task<bool> Donate(string productId = "donation.2027.1")
         {

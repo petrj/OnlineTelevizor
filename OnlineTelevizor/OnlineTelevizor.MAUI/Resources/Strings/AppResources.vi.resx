@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>Thanh toán đang được xử lý.</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Phiên bản</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Trình phát TV và radio trực tiếp cho Android và Windows.</value>
+  </data>
 </root>

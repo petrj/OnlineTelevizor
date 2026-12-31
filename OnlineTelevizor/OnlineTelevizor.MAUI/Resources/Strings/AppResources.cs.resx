@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>Platba se zpracovává.</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Verze</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Přehrávač živého vysílání televize a rádia pro Android a Windows.</value>
+  </data>
 </root>

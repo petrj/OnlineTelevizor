@@ -664,4 +664,10 @@
   <data name="BillingPaymentPending" xml:space="preserve">
     <value>भुगतान संसाधित किया जा रहा है।</value>
   </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>संस्करण</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Android और Windows के लिए लाइव टीवी और रेडियो प्लेयर।</value>
+  </data>
 </root>
