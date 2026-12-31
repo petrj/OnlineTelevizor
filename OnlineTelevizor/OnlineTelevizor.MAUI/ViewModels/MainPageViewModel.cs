@@ -1090,6 +1090,7 @@ namespace OnlineTelevizor.ViewModels
 
             MainThread.BeginInvokeOnMainThread(() =>
             {
+                OnPropertyChanged(nameof(TitleIconBackgroundColor));
                 OnPropertyChanged(nameof(ToolbarItemFilterIcon));
                 OnPropertyChanged(nameof(ToolbarItemHelpIcon));
                 OnPropertyChanged(nameof(ToolbarItemQualityIcon));
@@ -2058,6 +2059,17 @@ namespace OnlineTelevizor.ViewModels
 
             _emptyCredentialsChecked = true;
             return false;
+        }
+
+        public Microsoft.Maui.Graphics.Color TitleIconBackgroundColor
+        {
+            get
+            {
+                if (SelectedToolbarItemName == "ToolbarItemAbout")
+                    return Microsoft.Maui.Graphics.Color.FromArgb("#005996");
+
+                return Microsoft.Maui.Graphics.Colors.Transparent;
+            }
         }
 
         public string ToolbarItemHelpIcon

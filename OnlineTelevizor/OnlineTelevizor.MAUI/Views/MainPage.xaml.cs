@@ -73,19 +73,6 @@ namespace OnlineTelevizor.Views
 
             InitializeComponent();
 
-#if WINDOWS
-            NavigationPage.SetTitleIconImageSource(this, null);
-            NavigationPage.SetTitleView(this, new Image
-            {
-                Source = "smallicon.png",
-                HeightRequest = 32,
-                WidthRequest = 32,
-                Aspect = Aspect.AspectFit,
-                HorizontalOptions = LayoutOptions.Start,
-                VerticalOptions = LayoutOptions.Center
-            });
-#endif
-
             _dialogService = new DialogService(this);
 
             Core.Initialize();
@@ -2206,6 +2193,15 @@ namespace OnlineTelevizor.Views
                             _viewModel.SelectedPart = SelectedPartEnum.ChannelsList;
                         });
                     }
+                    else if (_viewModel.SelectedToolbarItemName == "ToolbarItemAbout")
+                    {
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            AppIcon_Clicked(this, null);
+                            _viewModel.SelectedToolbarItemName = null;
+                            _viewModel.SelectedPart = SelectedPartEnum.ChannelsList;
+                        });
+                    }
                 }
             }
             catch (Exception ex)
@@ -2452,6 +2448,11 @@ namespace OnlineTelevizor.Views
             else
             if (_viewModel.SelectedToolbarItemName == "ToolbarItemHelp")
             {
+                _viewModel.SelectedToolbarItemName = "ToolbarItemAbout";
+            }
+            else
+            if (_viewModel.SelectedToolbarItemName == "ToolbarItemAbout")
+            {
                 _viewModel.SelectedPart = SelectedPartEnum.ChannelsList;
                 _viewModel.SelectedToolbarItemName = null;
             }
@@ -2475,8 +2476,12 @@ namespace OnlineTelevizor.Views
                     _viewModel.SelectedToolbarItemName = null;
                 } else
                 {
-                    _viewModel.SelectedToolbarItemName = "ToolbarItemHelp";
+                    _viewModel.SelectedToolbarItemName = "ToolbarItemAbout";
                 }
+            } else
+            if (_viewModel.SelectedToolbarItemName == "ToolbarItemAbout")
+            {
+                _viewModel.SelectedToolbarItemName = "ToolbarItemHelp";
             } else
             if (_viewModel.SelectedToolbarItemName == "ToolbarItemHelp")
             {
@@ -2514,6 +2519,17 @@ namespace OnlineTelevizor.Views
                 return true;
 
             return false;
+        }
+
+        private async void AppIcon_Clicked(object sender, EventArgs e)
+        {
+            _loggingService.Info($"AppIcon_Clicked");
+
+            if (IsPageOnTop(typeof(AboutPage)))
+                return;
+
+            var aboutPage = new AboutPage(_loggingService, _config, _dialogService);
+            await Navigation.PushAsync(aboutPage);
         }
 
         private async void ToolbarItemHelp_Clicked(object sender, EventArgs e)

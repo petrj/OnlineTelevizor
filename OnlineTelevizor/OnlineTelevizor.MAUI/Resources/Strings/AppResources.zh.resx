@@ -646,4 +646,10 @@
   <data name="SettingsCzechStreamsNote" xml:space="preserve">
     <value>https://www.petrjanousek.net/iradio/stations.json 上提供的捷克电台精选。</value>
   </data>
+  <data name="AboutPageTitle" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="AboutDonate" xml:space="preserve">
+    <value>捐赠</value>
+  </data>
 </root>

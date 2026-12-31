@@ -646,4 +646,10 @@
   <data name="SettingsCzechStreamsNote" xml:space="preserve">
     <value>Επιλογή τσεχικών ραδιοφώνων διαθέσιμων στο https://www.petrjanousek.net/iradio/stations.json.</value>
   </data>
+  <data name="AboutPageTitle" xml:space="preserve">
+    <value>Σχετικά</value>
+  </data>
+  <data name="AboutDonate" xml:space="preserve">
+    <value>Δωρεά</value>
+  </data>
 </root>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:OnlineTelevizor.Resources.Strings"
+             x:Class="OnlineTelevizor.Views.AboutPage"
+             BackgroundColor="Black"
+             Title="{x:Static strings:AppResources.AboutPageTitle}">
+
+    <ContentPage.Content>
+        <Grid BackgroundColor="Black" Padding="24">
+            <VerticalStackLayout Spacing="24"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center">
+                <Image Source="largeicon.png"
+                       HeightRequest="128"
+                       WidthRequest="128"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center" />
+
+                <Label Text="{x:Static strings:AppResources.AppTitle}"
+                       TextColor="#41b3ff"
+                       FontAttributes="Bold"
+                       FontSize="{Binding FontSizeForGroupCaption}"
+                       HorizontalTextAlignment="Center" />
+
+                <Button x:Name="DonateButton"
+                        Text="{x:Static strings:AppResources.AboutDonate}"
+                        Clicked="DonateButton_Clicked"
+                        BackgroundColor="#005996"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="{Binding FontSizeForEntry}"
+                        Padding="24,12"
+                        HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
+    </ContentPage.Content>
+
+</ContentPage>

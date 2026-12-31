@@ -646,4 +646,10 @@
   <data name="SettingsCzechStreamsNote" xml:space="preserve">
     <value>https://www.petrjanousek.net/iradio/stations.json پر دستیاب چیک ریڈیوز کا انتخاب۔</value>
   </data>
+  <data name="AboutPageTitle" xml:space="preserve">
+    <value>تعارف</value>
+  </data>
+  <data name="AboutDonate" xml:space="preserve">
+    <value>عطیہ کریں</value>
+  </data>
 </root>

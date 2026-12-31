@@ -646,4 +646,10 @@
   <data name="SettingsCzechStreamsNote" xml:space="preserve">
     <value>Tuyển chọn các đài phát thanh Séc có sẵn tại https://www.petrjanousek.net/iradio/stations.json.</value>
   </data>
+  <data name="AboutPageTitle" xml:space="preserve">
+    <value>Giới thiệu</value>
+  </data>
+  <data name="AboutDonate" xml:space="preserve">
+    <value>Ủng hộ</value>
+  </data>
 </root>

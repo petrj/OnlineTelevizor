@@ -224,5 +224,7 @@ namespace OnlineTelevizor.Resources.Strings
         public static string SettingsKukiNote => GetString("SettingsKukiNote");
         public static string SettingsCesnetIcecastNote => GetString("SettingsCesnetIcecastNote");
         public static string SettingsCzechStreamsNote => GetString("SettingsCzechStreamsNote");
+        public static string AboutPageTitle => GetString("AboutPageTitle");
+        public static string AboutDonate => GetString("AboutDonate");
     }
 }

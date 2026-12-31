@@ -6,8 +6,25 @@
              xmlns:strings="clr-namespace:OnlineTelevizor.Resources.Strings"
              x:Class="OnlineTelevizor.Views.MainPage"
              x:Name="ContentPage"
-             BackgroundColor="Black"
-             NavigationPage.TitleIconImageSource="largeicon.png">
+             BackgroundColor="Black">
+
+    <NavigationPage.TitleView>
+        <Grid HorizontalOptions="Start"
+              VerticalOptions="Center"
+              Padding="4"
+              BackgroundColor="{Binding TitleIconBackgroundColor}">
+            <Image x:Name="AppIconImage"
+                   Source="smallicon.png"
+                   HeightRequest="32"
+                   WidthRequest="32"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center" />
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="AppIcon_Clicked" NumberOfTapsRequired="1" />
+            </Grid.GestureRecognizers>
+        </Grid>
+    </NavigationPage.TitleView>
 
     <ContentPage.Resources>
         <ResourceDictionary>
