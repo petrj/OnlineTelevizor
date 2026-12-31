@@ -61,6 +61,7 @@ namespace OnlineTelevizor.Views
         private ChannelItem[] _lastPlayedChannels = new ChannelItem[2];
 
         public Command CheckStreamCommand { get; set; }
+        public Command VideoTapCommand { get; set; }
 
         public string AppVersion { get; set; } = String.Empty;
 
@@ -71,6 +72,7 @@ namespace OnlineTelevizor.Views
             _config = config;
             _loggingService = loggingService;
 
+            VideoTapCommand = new Command(() => OnSingleTapped(this, EventArgs.Empty));
             InitializeComponent();
 
             _dialogService = new DialogService(this);
