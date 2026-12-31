@@ -121,9 +121,15 @@ namespace OnlineTelevizor.ViewModels
             {
                 _playingChannel = value;
 
+                OnPropertyChanged(nameof(PlayingChannelFavIcon));
                 OnPropertyChanged(nameof(PlayingChannelLogoIcon));
                 OnPropertyChanged(nameof(PlayingChannelName));
             }
+        }
+
+        public string PlayingChannelFavIcon
+        {
+            get => PlayingChannel?.IsFav == true ? "fav.png" : "fav_outline.svg";
         }
 
         public string PlayingChannelName

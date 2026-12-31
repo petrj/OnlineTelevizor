@@ -426,6 +426,8 @@ namespace OnlineTelevizor.Views
 
                     AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
                     AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.5, 0.02, 0.13, 0.14));
+                    AbsoluteLayout.SetLayoutFlags(VideoFavoriteImage, AbsoluteLayoutFlags.All);
+                    AbsoluteLayout.SetLayoutBounds(VideoFavoriteImage, new Rect(0.32, 0.02, 0.13, 0.14));
 
                     // turn off tool bar
                     NavigationPage.SetHasNavigationBar(this, false);
@@ -481,6 +483,7 @@ namespace OnlineTelevizor.Views
                     CloseVideoImage.IsVisible = false;
                     MinimizeVideoImage.IsVisible = false;
                     VideoMenuImage.IsVisible = false;
+                    VideoFavoriteImage.IsVisible = false;
 
                     break;
                 case PlayingStateEnum.PlayingInPreview:
@@ -518,6 +521,8 @@ namespace OnlineTelevizor.Views
                         AbsoluteLayout.SetLayoutBounds(MaximizePreviewVideoImage, new Rect(0.68, 0.7, 0.13, 0.14));
                         AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.5, 0.7, 0.13, 0.14));
+                        AbsoluteLayout.SetLayoutFlags(VideoFavoriteImage, AbsoluteLayoutFlags.All);
+                        AbsoluteLayout.SetLayoutBounds(VideoFavoriteImage, new Rect(0.32, 0.7, 0.13, 0.14));
                     }
                     else
                     {
@@ -546,6 +551,8 @@ namespace OnlineTelevizor.Views
                         AbsoluteLayout.SetLayoutBounds(MaximizePreviewVideoImage, new Rect(0.68, closeButtonY, 0.13, 0.14));
                         AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.5, closeButtonY, 0.13, 0.14));
+                        AbsoluteLayout.SetLayoutFlags(VideoFavoriteImage, AbsoluteLayoutFlags.All);
+                        AbsoluteLayout.SetLayoutBounds(VideoFavoriteImage, new Rect(0.32, closeButtonY, 0.13, 0.14));
                     }
 
                     AbsoluteLayout.SetLayoutFlags(LayoutGrid, AbsoluteLayoutFlags.All);
@@ -561,6 +568,7 @@ namespace OnlineTelevizor.Views
                     CloseVideoImage.IsVisible = false;
                     MinimizeVideoImage.IsVisible = false;
                     VideoMenuImage.IsVisible = false;
+                    VideoFavoriteImage.IsVisible = false;
 
                     break;
                 case PlayingStateEnum.Stopped:
@@ -624,6 +632,7 @@ namespace OnlineTelevizor.Views
                     CloseVideoImage.IsVisible = false;
                     MinimizeVideoImage.IsVisible = false;
                     VideoMenuImage.IsVisible = false;
+                    VideoFavoriteImage.IsVisible = false;
 
                     break;
             }
@@ -769,6 +778,11 @@ namespace OnlineTelevizor.Views
         private async void OnVideoMenuTapped(object sender, EventArgs e)
         {
             await _viewModel.ShowPopupMenu(_viewModel.PlayingChannel);
+        }
+
+        private void OnVideoFavoriteTapped(object sender, EventArgs e)
+        {
+            _viewModel.ToggleFav(_viewModel.PlayingChannel);
         }
 
         private async void OnTimerLabelTapped(object sender, EventArgs e)
@@ -2094,6 +2108,7 @@ namespace OnlineTelevizor.Views
                             CloseVideoImage.IsVisible = MinimizeVideoImage.IsVisible = PlayingState == PlayingStateEnum.PlayingInternal;
                             ClosePreviewVideoImage.IsVisible = MaximizePreviewVideoImage.IsVisible = PlayingState == PlayingStateEnum.PlayingInPreview;
                             VideoMenuImage.IsVisible = PlayingState == PlayingStateEnum.PlayingInternal || PlayingState == PlayingStateEnum.PlayingInPreview;
+                            VideoFavoriteImage.IsVisible = PlayingState == PlayingStateEnum.PlayingInternal || PlayingState == PlayingStateEnum.PlayingInPreview;
                         });
 
                         Task.Run(async () =>
@@ -2107,6 +2122,7 @@ namespace OnlineTelevizor.Views
                                 MaximizePreviewVideoImage.IsVisible = false;
                                 MinimizeVideoImage.IsVisible = false;
                                 VideoMenuImage.IsVisible = false;
+                                VideoFavoriteImage.IsVisible = false;
                             });
                         });
                     }

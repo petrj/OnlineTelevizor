@@ -684,9 +684,13 @@ namespace OnlineTelevizor.ViewModels
 
         public void ToggleFav()
         {
+            ToggleFav(SelectedItemSafe);
+        }
+
+        public void ToggleFav(ChannelItem item)
+        {
             _loggingService.Info("ToggleFav");
 
-            var item = SelectedItemSafe;
             if (item != null)
             {
                 if (Config.FavouriteChannelNames.Contains(item.Name.Replace(";", ",")))
@@ -717,6 +721,8 @@ namespace OnlineTelevizor.ViewModels
 
                 item.IsFav = true;
                 item.NotifyStateChange();
+                if (ReferenceEquals(item, PlayingChannel))
+                    OnPropertyChanged(nameof(PlayingChannelFavIcon));
 
                 AppMessenger.Send(BaseViewModel.MSG_ToastMessage, string.Format(AppResources.ToastAddedToFav, item.Name), this);
             }
@@ -739,6 +745,8 @@ namespace OnlineTelevizor.ViewModels
 
                 item.IsFav = false;
                 item.NotifyStateChange();
+                if (ReferenceEquals(item, PlayingChannel))
+                    OnPropertyChanged(nameof(PlayingChannelFavIcon));
 
                 AppMessenger.Send(BaseViewModel.MSG_ToastMessage, string.Format(AppResources.ToastRemovedFromFav, item.Name), this);
             }
