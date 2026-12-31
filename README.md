@@ -2,49 +2,32 @@
 
 ![Icon](https://raw.github.com/petrj/OnlineTelevizor/master/Graphics/Icon.png)
 
-#### CZ
-Android, UWP a iOS aplikace pro příjem TV a rádia pomocí služeb:
-- SledovaniTV
-- Kuki
+Android and Windows (.NET MAUI) application for playing live TV and internet radio through the following sources:
+- **SledovaniTV** (Czech commercial IPTV provider)
+- **Kuki** (Czech commercial IPTV provider)
+- **Free-TV** (public M3U playlist)
+- **iptv-org** (public M3U playlist with custom URL support)
+- **CESNET Icecast (czech)** (`icecast2 play.cz`)
+- **Czech streams (petrjanousek.net)** (`http://www.petrjanousek.net/iradio/stations.json`)
 <br/>
-- nejedná se o oficiální aplikaci služeb SledovaniTV.cz ani Kuki
-<br/>
-
-- podpora klávesnic a dálkových ovladačů připojených jako klávesnice (usb, bluetooth, pouze Android a UWP)
-- automatické spuštění vybraného kanálu po startu
-- možnost nastavení velikosti písma pro lepší čitelnost na tabletu nebo TV (pouze Android)
-- v Android zařízení se pro přehrávání používá nainstalovaná externí aplikace, případně interní přehrávač (libVLCSharp)
-- v UWP a iOS se pro přehrávání používá VLC
-- pouze živé vysílání
-- možnost nahrávání streamu do souboru
-- podporován Android 5.1 a vyšší (architektury: armeabi, armeabi-v7a, x86, x86_x64, arm64-v8a) + Android TV
-- možnost odeslat obraz do Chromecastu nebo kompatibilního zařízení
-- volba zvukové stopy
-- uživatelsky definovatelné oblíbené kanály
-- časovač vypnutí
-- podpora vzdáleného ovládání z jiného zařízení
-
-#### EN
-Android, UWP and iOS application for playing internet TV and radio through czech IPTV services
-- SledovaniTV
-- Kuki
-<br/>
-- this is not official application of SledovaniTV.cz or Kuki
+- this is not an official application of SledovaniTV.cz or Kuki
 <br/>
 
-- supporting external keyboards and remote controls connected as keyboard (usb, bluetooth, only Android and UWP)
-- possibility to play selected channel after application start 
-- user can change font size (Android only)
-- in Android using installed external player or internal player based on libVLCSharp
-- in UWP and iOS using VLC player 
+- supporting external keyboards and remote controls connected as keyboard (USB, Bluetooth)
+- possibility to play selected channel after application start
+- user can change font size for better readability on tablet or TV
+- on Android using internal player (libVLCSharp) or installed external player
+- on Windows using internal player (libVLCSharp)
 - only live broadcasting
-- possibility to record stream to file
-- supported Android 5.1 and higher (architectures: armeabi, armeabi-v7a, x86, x86_x64, arm64-v8a) + Android TV
-- Chromecast support
+- possibility to record stream to file (Android)
+- Android TV support
+- Chromecast support (Android)
 - switching audio track
-- user defined favourite channels
+- user defined favourite channels and filtering by type and group
+- quick jump to channel number from the application menu
 - application shutdown timer
 - remote access from other device
+- multi-language UI (21 languages)
 
 <img src="https://raw.github.com/petrj/OnlineTelevizor/master/Graphics/Screenshot.png" width="400" alt="Screenshot"/>
 <img src="https://raw.github.com/petrj/OnlineTelevizor/master/Graphics/Screenshot2.png" width="400" alt="Screenshot2"/>
@@ -59,4 +42,4 @@ Android, UWP and iOS application for playing internet TV and radio through czech
 
 https://play.google.com/store/apps/details?id=net.petrjanousek.OnlineTelevizor
 <br/>
-http://onlinetelevizor.eu/
+https://onlinetelevizor.petrjanousek.net
