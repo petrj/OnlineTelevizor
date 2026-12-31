@@ -430,6 +430,7 @@ namespace OnlineTelevizor
 
                     if (OperatingSystem.IsAndroidVersionAtLeast(30))
                     {
+                        Window.SetDecorFitsSystemWindows(false);
                         var controller = Window.DecorView.WindowInsetsController;
                         if (controller != null)
                         {
@@ -453,6 +454,7 @@ namespace OnlineTelevizor
 
                     if (OperatingSystem.IsAndroidVersionAtLeast(30))
                     {
+                        Window.SetDecorFitsSystemWindows(true);
                         Window.DecorView.WindowInsetsController?.Show(WindowInsets.Type.StatusBars() | WindowInsets.Type.NavigationBars());
                     }
                     else

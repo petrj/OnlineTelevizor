@@ -510,10 +510,10 @@ namespace OnlineTelevizor.Views
                         StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(0, GridUnitType.Absolute);
 
                         AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(1, 1, 0.5, 0.35));
+                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0.5, 0.55, 0.5, 0.35));
 
                         AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(1, 1, 0.5, 0.35));
+                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0.5, 0.55, 0.5, 0.35));
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(0.86, 0.7, 0.13, 0.14));
@@ -536,14 +536,14 @@ namespace OnlineTelevizor.Views
                         StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(30, GridUnitType.Star);
                         StackLayoutEPGDetail.RowDefinitions[4].Height = new GridLength(50, GridUnitType.Star);
 
-                        var previewY = epgEnabled ? 1.0 : 0.5;
+                        var previewY = epgEnabled ? 0.5 : 0.0;
                         var closeButtonY = epgEnabled ? 0.7 : 0.35;
 
                         AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(1, previewY, 0.5, 0.35));
+                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0.5, previewY, 0.5, 0.35));
 
                         AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(1, previewY, 0.5, 0.35));
+                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0.5, previewY, 0.5, 0.35));
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
                         AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(0.86, closeButtonY, 0.13, 0.14));
@@ -2802,7 +2802,23 @@ namespace OnlineTelevizor.Views
 
             if (PlayingState == PlayingStateEnum.PlayingInternal || PlayingState == PlayingStateEnum.PlayingInPreview)
             {
-                ActionStop(longPress);
+                if (PlayingState == PlayingStateEnum.PlayingInternal && !longPress)
+                {
+                    // Keep playback running in the preview so the channel list
+                    // remains available for selecting another channel.
+                    if (_viewModel.PlayingChannel != null &&
+                        _viewModel.SelectedItem?.Id != _viewModel.PlayingChannel.Id)
+                    {
+                        _viewModel.SelectedItem = _viewModel.PlayingChannel;
+                    }
+
+                    ActionStop(false);
+                }
+                else
+                {
+                    ActionStop(longPress);
+                }
+
                 _lastBackPressedTime = DateTime.MinValue;
                 return;
             }
