@@ -178,7 +178,7 @@ To create an Android TV release, pass `-AndroidTV` and a distinct numeric versio
 pwsh -File ./MAUI-Deploy-Linux-aab.ps1 -AndroidTV -AndroidTVVersion 2027002
 ```
 
-The TV version is used for both `ApplicationVersion` and `ApplicationDisplayVersion`. The TV build selects `Platforms/Android/AndroidTVManifest.xml` (Leanback required, touchscreen and faketouch optional) and the Leanback launcher activity configuration. Standard Android builds retain the normal manifest and activity configuration. Keep the two version codes distinct so the generated release artifacts can be identified separately.
+The TV version is used for both `ApplicationVersion` and `ApplicationDisplayVersion`. The TV build selects `Platforms/Android/AndroidTVManifest.xml` (Leanback required, touchscreen and faketouch optional) and the Leanback launcher activity configuration. Standard Android builds retain the normal manifest and activity configuration. Every TV release artifact filename receives an `.AndroidTV` suffix before its extension (for example, `net.petrjanousek.OnlineTelevizor.2027002-Signed.AndroidTV.aab`). Keep the two version codes distinct as well.
 
 ### Key dispatch
 
