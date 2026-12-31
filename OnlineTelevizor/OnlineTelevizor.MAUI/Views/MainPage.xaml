@@ -205,7 +205,7 @@
                                 <Label Grid.Row="2" Grid.Column="1" Text="{Binding EPGTime}" Style="{DynamicResource TimeTextStyle}" FontSize="{Binding Source={x:Reference ChannelsListView}, Path=BindingContext.FontSizeForTime}"/>
                                 <Label Grid.Row="3" Grid.Column="1" MaxLines="1" Text="{Binding NextTitle}" Style="{DynamicResource NextTitleTextStyle}" FontSize="{Binding Source={x:Reference ChannelsListView}, Path=BindingContext.FontSizeForNextTitle}"/>
 
-                                <Image Grid.Row="0" Grid.Column="2" Source="{Binding LogoUrl}" Style="{DynamicResource IconStyle}" Aspect="AspectFit" HeightRequest="50"/>
+                                <Image Grid.Row="0" Grid.Column="2" Source="{Binding LogoUrl}" Style="{DynamicResource IconStyle}" Aspect="AspectFit" HeightRequest="50" Margin="0,5,0,0"/>
                                 <Image Grid.Row="1" Grid.Column="2" Source="{Binding FavStateIcon}" Style="{DynamicResource IconStyle}" HeightRequest="30" VerticalOptions="End"/>
                                 <Image Grid.Row="2" Grid.Column="2" Source="{Binding RecordStateIcon}" Style="{DynamicResource IconStyle}" HeightRequest="30"/>
                                 <Image Grid.Row="3" Grid.Column="2" Source="{Binding CastingStateIcon}" Style="{DynamicResource IconStyle}" HeightRequest="30"/>
