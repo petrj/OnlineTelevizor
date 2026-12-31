@@ -58,10 +58,26 @@ namespace OnlineTelevizor.Views
 
         private DateTime _lastSingleClicked = DateTime.MinValue;
 
+#if ANDROID
+        private readonly VideoLongPressListener _videoLongPressListener;
+
+        private sealed class VideoLongPressListener : Java.Lang.Object, Android.Views.View.IOnLongClickListener
+        {
+            private readonly Action _onLongPress;
+
+            public VideoLongPressListener(Action onLongPress) => _onLongPress = onLongPress;
+
+            public bool OnLongClick(Android.Views.View view)
+            {
+                _onLongPress();
+                return true;
+            }
+        }
+#endif
+
         private ChannelItem[] _lastPlayedChannels = new ChannelItem[2];
 
         public Command CheckStreamCommand { get; set; }
-        public Command VideoTapCommand { get; set; }
 
         public string AppVersion { get; set; } = String.Empty;
 
@@ -72,8 +88,16 @@ namespace OnlineTelevizor.Views
             _config = config;
             _loggingService = loggingService;
 
-            VideoTapCommand = new Command(() => OnSingleTapped(this, EventArgs.Empty));
             InitializeComponent();
+
+#if ANDROID
+            _videoLongPressListener = new VideoLongPressListener(() =>
+                MainThread.BeginInvokeOnMainThread(async () => await _viewModel.ShowPopupMenu(_viewModel.PlayingChannel)));
+            VideoGestureSurface.HandlerChanged += (_, _) => AttachVideoLongPress(VideoGestureSurface);
+            NoVideoGestureSurface.HandlerChanged += (_, _) => AttachVideoLongPress(NoVideoGestureSurface);
+            AttachVideoLongPress(VideoGestureSurface);
+            AttachVideoLongPress(NoVideoGestureSurface);
+#endif
 
             _dialogService = new DialogService(this);
 
@@ -401,7 +425,7 @@ namespace OnlineTelevizor.Views
                 case PlayingStateEnum.PlayingInternal:
 
                     AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
-                    AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.8, 0.0, 0.1, 0.1));
+                    AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.5, 0.02, 0.13, 0.14));
 
                     // turn off tool bar
                     NavigationPage.SetHasNavigationBar(this, false);
@@ -489,11 +513,11 @@ namespace OnlineTelevizor.Views
                         AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(1, 1, 0.5, 0.35));
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(1.0, 0.7, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(0.86, 0.7, 0.13, 0.14));
                         AbsoluteLayout.SetLayoutFlags(MaximizePreviewVideoImage, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(MaximizePreviewVideoImage, new Rect(0.9, 0.7, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutBounds(MaximizePreviewVideoImage, new Rect(0.68, 0.7, 0.13, 0.14));
                         AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.8, 0.7, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.5, 0.7, 0.13, 0.14));
                     }
                     else
                     {
@@ -517,11 +541,11 @@ namespace OnlineTelevizor.Views
                         AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(1, previewY, 0.5, 0.35));
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(1.0, closeButtonY, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutBounds(ClosePreviewVideoImage, new Rect(0.86, closeButtonY, 0.13, 0.14));
                         AbsoluteLayout.SetLayoutFlags(MaximizePreviewVideoImage, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(MaximizePreviewVideoImage, new Rect(0.9, closeButtonY, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutBounds(MaximizePreviewVideoImage, new Rect(0.68, closeButtonY, 0.13, 0.14));
                         AbsoluteLayout.SetLayoutFlags(VideoMenuImage, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.8, closeButtonY, 0.1, 0.1));
+                        AbsoluteLayout.SetLayoutBounds(VideoMenuImage, new Rect(0.5, closeButtonY, 0.13, 0.14));
                     }
 
                     AbsoluteLayout.SetLayoutFlags(LayoutGrid, AbsoluteLayoutFlags.All);
@@ -827,6 +851,17 @@ namespace OnlineTelevizor.Views
         {
             return _viewModel?.Channels?.Any(channel => channel.CurrentEPGItem != null) == true;
         }
+
+#if ANDROID
+        private void AttachVideoLongPress(BoxView surface)
+        {
+            if (surface?.Handler?.PlatformView is Android.Views.View nativeView)
+            {
+                nativeView.LongClickable = true;
+                nativeView.SetOnLongClickListener(_videoLongPressListener);
+            }
+        }
+#endif
 
         private void EnsureChannelsListItemWidths()
         {

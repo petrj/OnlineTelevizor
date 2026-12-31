@@ -259,13 +259,9 @@
 
         <Grid x:Name="VideoStackLayout" IsVisible="True" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
             <vlc:VideoView IsVisible="True" HorizontalOptions="Fill" VerticalOptions="Fill" InputTransparent="True" x:Name="videoView" Margin="0,0,0,0"/>
-            <BoxView Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
-                <BoxView.Behaviors>
-                    <toolkit:TouchBehavior Command="{Binding Source={x:Reference ContentPage}, Path=VideoTapCommand}"
-                                           LongPressCommand="{Binding VideoLongPressCommand}"
-                                           LongPressCommandParameter="{Binding PlayingChannel}" />
-                </BoxView.Behaviors>
+            <BoxView x:Name="VideoGestureSurface" Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
                 <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Buttons="Primary" Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
                     <TapGestureRecognizer Buttons="Primary" Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
                     <TapGestureRecognizer Buttons="Secondary" Tapped="OnRightTapped" NumberOfTapsRequired="1" />
                     <SwipeGestureRecognizer Direction="Left" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
@@ -284,13 +280,9 @@
                     <ActivityIndicator x:Name="VideoLoadingIndicator" IsVisible="False" IsRunning="False" Color="#41b3ff" WidthRequest="48" HeightRequest="48" HorizontalOptions="Center" InputTransparent="True" />
                 </VerticalStackLayout>
             </Grid>
-            <BoxView Grid.Row="0" Grid.RowSpan="2" Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
-                <BoxView.Behaviors>
-                    <toolkit:TouchBehavior Command="{Binding Source={x:Reference ContentPage}, Path=VideoTapCommand}"
-                                           LongPressCommand="{Binding VideoLongPressCommand}"
-                                           LongPressCommandParameter="{Binding PlayingChannel}" />
-                </BoxView.Behaviors>
+            <BoxView x:Name="NoVideoGestureSurface" Grid.Row="0" Grid.RowSpan="2" Color="#01000000" HorizontalOptions="Fill" VerticalOptions="Fill">
                 <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Buttons="Primary" Tapped="OnSingleTapped" NumberOfTapsRequired="1" />
                     <TapGestureRecognizer Buttons="Primary" Tapped="OnDoubleTapped" NumberOfTapsRequired="2" />
                     <TapGestureRecognizer Buttons="Secondary" Tapped="OnRightTapped" NumberOfTapsRequired="1" />
                     <SwipeGestureRecognizer Direction="Left" Threshold="50" Swiped="SwipeGestureRecognizer_Swiped"/>
@@ -301,31 +293,31 @@
             </BoxView>
         </Grid>
 
-        <Image x:Name="CloseVideoImage" Source="video_close.png" IsVisible="False" AbsoluteLayout.LayoutBounds="1.0,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit">
+        <Image x:Name="CloseVideoImage" Source="video_close.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.86,0.02,0.13,0.14" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
             <Image.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnCloseVideoTapped" NumberOfTapsRequired="1" />
             </Image.GestureRecognizers>
         </Image>
 
-        <Image x:Name="MinimizeVideoImage" Source="video_minimize.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.9,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit">
+        <Image x:Name="MinimizeVideoImage" Source="video_minimize.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.68,0.02,0.13,0.14" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
             <Image.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnMinimizeVideoTapped" NumberOfTapsRequired="1" />
             </Image.GestureRecognizers>
         </Image>
 
-        <Image x:Name="MaximizePreviewVideoImage" Source="video_maximize.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.9,0.7,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit">
+        <Image x:Name="MaximizePreviewVideoImage" Source="video_maximize.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.68,0.7,0.13,0.14" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
             <Image.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnMaximizeVideoTapped" NumberOfTapsRequired="1" />
             </Image.GestureRecognizers>
         </Image>
 
-        <Image x:Name="ClosePreviewVideoImage" Source="video_close.png" IsVisible="False" AbsoluteLayout.LayoutBounds="1.0,0.7,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit">
+        <Image x:Name="ClosePreviewVideoImage" Source="video_close.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.86,0.7,0.13,0.14" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
             <Image.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnCloseVideoTapped" NumberOfTapsRequired="1" />
             </Image.GestureRecognizers>
         </Image>
 
-        <Image x:Name="VideoMenuImage" Source="video_menu.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.8,0.0,0.1,0.1" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit">
+        <Image x:Name="VideoMenuImage" Source="video_menu.png" IsVisible="False" AbsoluteLayout.LayoutBounds="0.5,0.02,0.13,0.14" AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center">
             <Image.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnVideoMenuTapped" NumberOfTapsRequired="1" />
             </Image.GestureRecognizers>
