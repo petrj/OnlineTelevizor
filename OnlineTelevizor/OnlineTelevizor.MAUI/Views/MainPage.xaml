@@ -15,8 +15,8 @@
               BackgroundColor="{Binding TitleIconBackgroundColor}">
             <Image x:Name="AppIconImage"
                    Source="smallicon.png"
-                   HeightRequest="32"
-                   WidthRequest="32"
+                   HeightRequest="48"
+                   WidthRequest="48"
                    Aspect="AspectFit"
                    HorizontalOptions="Start"
                    VerticalOptions="Center" />
