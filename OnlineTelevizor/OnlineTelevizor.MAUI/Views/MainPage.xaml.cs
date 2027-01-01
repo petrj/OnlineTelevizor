@@ -501,8 +501,12 @@ namespace OnlineTelevizor.Views
 
                     if (_viewModel.IsPortrait)
                     {
+                        LayoutGrid.RowDefinitions[0].Height = new GridLength(50, GridUnitType.Star);
+                        LayoutGrid.RowDefinitions[1].Height = new GridLength(50, GridUnitType.Star);
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
                         LayoutGrid.ColumnDefinitions[1].Width = new GridLength(0, GridUnitType.Absolute);
+                        Grid.SetRow(ChannelsRefreshView, 0);
+                        Grid.SetRowSpan(ChannelsRefreshView, 1);
                         Grid.SetColumnSpan(ChannelsRefreshView, 2);
                         StackLayoutEPGDetail.IsVisible = false;
 
@@ -527,11 +531,14 @@ namespace OnlineTelevizor.Views
                     }
                     else
                     {
-                        LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
-                        LayoutGrid.ColumnDefinitions[1].Width = epgEnabled
-                            ? new GridLength(1, GridUnitType.Star)
-                            : new GridLength(0, GridUnitType.Absolute);
-                        Grid.SetColumnSpan(ChannelsRefreshView, epgEnabled ? 1 : 2);
+                        LayoutGrid.RowDefinitions[0].Height = new GridLength(65, GridUnitType.Star);
+                        LayoutGrid.RowDefinitions[1].Height = new GridLength(35, GridUnitType.Star);
+                        LayoutGrid.ColumnDefinitions[0].Width = new GridLength(70, GridUnitType.Star);
+                        LayoutGrid.ColumnDefinitions[1].Width = new GridLength(30, GridUnitType.Star);
+                        Grid.SetRow(ChannelsRefreshView, 0);
+                        Grid.SetRowSpan(ChannelsRefreshView, 2);
+                        Grid.SetColumnSpan(ChannelsRefreshView, 1);
+                        Grid.SetRow(StackLayoutEPGDetail, 0);
                         StackLayoutEPGDetail.IsVisible = epgEnabled;
 
                         StackLayoutEPGDetail.RowDefinitions[3].Height = new GridLength(30, GridUnitType.Star);
@@ -541,10 +548,10 @@ namespace OnlineTelevizor.Views
                         const double closeButtonY = 0.78;
 
                         AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0.5, previewY, 0.5, 0.35));
+                        AbsoluteLayout.SetLayoutBounds(VideoStackLayout, new Rect(0.7, previewY, 0.3, 0.35));
 
                         AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.All);
-                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0.5, previewY, 0.5, 0.35));
+                        AbsoluteLayout.SetLayoutBounds(NoVideoStackLayout, new Rect(0.7, previewY, 0.3, 0.35));
                         ApplyLandscapePreviewBounds();
 
                         AbsoluteLayout.SetLayoutFlags(ClosePreviewVideoImage, AbsoluteLayoutFlags.All);
@@ -587,18 +594,27 @@ namespace OnlineTelevizor.Views
 
                     if (_viewModel.IsPortrait)
                     {
+                        LayoutGrid.RowDefinitions[0].Height = new GridLength(1, GridUnitType.Star);
+                        LayoutGrid.RowDefinitions[1].Height = new GridLength(0, GridUnitType.Absolute);
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
                         LayoutGrid.ColumnDefinitions[1].Width = new GridLength(0, GridUnitType.Absolute);
+                        Grid.SetRow(ChannelsRefreshView, 0);
+                        Grid.SetRowSpan(ChannelsRefreshView, 1);
                         Grid.SetColumnSpan(ChannelsRefreshView, 2);
                         StackLayoutEPGDetail.IsVisible = false;
                     }
                     else
                     {
+                        LayoutGrid.RowDefinitions[0].Height = new GridLength(1, GridUnitType.Star);
+                        LayoutGrid.RowDefinitions[1].Height = new GridLength(0, GridUnitType.Absolute);
                         LayoutGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
                         LayoutGrid.ColumnDefinitions[1].Width = HasEPGData()
                             ? new GridLength(1, GridUnitType.Star)
                             : new GridLength(0, GridUnitType.Absolute);
                         Grid.SetColumnSpan(ChannelsRefreshView, HasEPGData() ? 1 : 2);
+                        Grid.SetRow(ChannelsRefreshView, 0);
+                        Grid.SetRowSpan(ChannelsRefreshView, 1);
+                        Grid.SetRow(StackLayoutEPGDetail, 0);
                         StackLayoutEPGDetail.IsVisible = HasEPGData();
                     }
 
@@ -987,7 +1003,7 @@ namespace OnlineTelevizor.Views
             if (width <= 0 || height <= 0)
                 return;
 
-            var bounds = new Rect(width * 0.5, height * 0.65, width * 0.5, height * 0.35);
+            var bounds = new Rect(width * 0.7, height * 0.65, width * 0.3, height * 0.35);
             AbsoluteLayout.SetLayoutFlags(VideoStackLayout, AbsoluteLayoutFlags.None);
             AbsoluteLayout.SetLayoutBounds(VideoStackLayout, bounds);
             AbsoluteLayout.SetLayoutFlags(NoVideoStackLayout, AbsoluteLayoutFlags.None);
