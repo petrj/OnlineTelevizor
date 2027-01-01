@@ -210,29 +210,6 @@
                         <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsFreeTVNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
                     </StackLayout>
 
-                    <!-- iptv-org -->
-                    <StackLayout x:Name="IPTVOrgStackLayout" IsVisible="{Binding IsIPTVOrgVisible}">
-
-                        <Label Margin="10,10,0,0" Text="{x:Static strings:AppResources.SettingsIPTVOrgHeader}" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
-
-                        <Grid Margin="30,10,0,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="auto" />
-                                <RowDefinition Height="auto" />
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-
-                            <BoxView x:Name="IPTVOrgPlaylistUrlBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
-                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsIPTVOrgUrlLabel}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
-                            <Entry Grid.Row="1" Grid.Column="0" BindingContext="{Binding Config}" x:Name="IPTVOrgPlaylistUrlEntry" Text="{Binding IPTVOrgPlaylistUrl, Mode=TwoWay}" Placeholder="https://iptv-org.github.io/iptv/index.m3u" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
-                        </Grid>
-
-                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsIPTVOrgUrlNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
-
-                    </StackLayout>
-
                     <!-- KUKI -->
                     <StackLayout x:Name="KukiTVStackLayout" IsVisible="{Binding IsKUKITVVisible, Mode=TwoWay}">
 

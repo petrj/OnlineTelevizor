@@ -238,7 +238,6 @@ namespace OnlineTelevizor.ViewModels
 
                 OnPropertyChanged(nameof(TVAPIIndex));
                 OnPropertyChanged(nameof(IsFreeTVVisible));
-                OnPropertyChanged(nameof(IsIPTVOrgVisible));
                 OnPropertyChanged(nameof(IsSledovaniTVVisible));
                 OnPropertyChanged(nameof(IsKUKITVVisible));
                 OnPropertyChanged(nameof(IsO2TVVisible));
@@ -268,14 +267,6 @@ namespace OnlineTelevizor.ViewModels
             get
             {
                 return Config.TVApi == TVAPIEnum.CzechStreams;
-            }
-        }
-
-        public bool IsIPTVOrgVisible
-        {
-            get
-            {
-                return Config.TVApi == TVAPIEnum.IPTVOrg;
             }
         }
 
