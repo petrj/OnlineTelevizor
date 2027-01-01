@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:OnlineTelevizor.Resources.Strings"
+             x:Class="OnlineTelevizor.Views.SettingsPage"
+             Title="{x:Static strings:AppResources.SettingsPageTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <Style x:Key="PageBackgroundStyle" TargetType="ScrollView">
+                <Setter Property="BackgroundColor" Value="Black"/>
+            </Style>
+
+            <Style x:Key="CommonEntryTextStyle" TargetType="Entry">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="HorizontalTextAlignment" Value="End"/>
+                <Setter Property="PlaceholderColor" Value="Gray"/>
+                <Setter Property="BackgroundColor" Value="#222222"/>
+                <Setter Property="Margin" Value="3,3,3,3"/>
+            </Style>
+
+            <Style x:Key="CaptionStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="LabelStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+                <Setter Property="HorizontalTextAlignment" Value="End"/>
+            </Style>
+
+            <Style x:Key="NoteStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="Gray"/>
+                <Setter Property="VerticalTextAlignment" Value="Start"/>
+            </Style>
+
+            <Style x:Key="LinkStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="#41b3ff"/>
+                <Setter Property="VerticalTextAlignment" Value="Start"/>
+                <Setter Property="HorizontalTextAlignment" Value="Start"/>
+            </Style>
+
+            <Style x:Key="GroupCaptionStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="#41b3ff"/>
+            </Style>
+
+            <Style x:Key="CommonSwitchTextStyle" TargetType="Switch">
+                <Setter Property="HorizontalOptions" Value="End"/>
+                <Setter Property="Margin" Value="0,20,0,0"/>
+            </Style>
+
+            <Style x:Key="CommonPickerTextStyle" TargetType="Picker">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="HorizontalTextAlignment" Value="End"/>
+                <Setter Property="BackgroundColor" Value="#222222"/>
+                <Setter Property="Margin" Value="3,3,3,3"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+
+        <ContentView>
+
+            <ScrollView x:Name="SettingsPageScrollView" Style="{StaticResource PageBackgroundStyle}">
+
+                <StackLayout x:Name="MainStackLayout" Margin="10,10,10,20">
+
+                    <Grid Margin="0,0,0,0"
+                          x:Name="ActiveIPTVGrid">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto" />
+                            <RowDefinition Height="auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <BoxView x:Name="ActiveIPTVBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                        <Label Grid.Row="0" Grid.Column="0" x:Name="ActiveIPTVLabel" Text="{x:Static strings:AppResources.SettingsActiveIPTV}" Style="{DynamicResource GroupCaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                        <Picker
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            x:Name="TVAPIPicker"
+                            FontSize="{Binding FontSizeForPicker}"
+                            Style="{StaticResource CommonPickerTextStyle}"
+                            SelectedIndex="{Binding TVAPIIndex, Mode=TwoWay}"
+                            Title="{x:Static strings:AppResources.SettingsActiveIPTV}">
+                            <Picker.Items>
+                                <x:String>Free-TV</x:String>
+                                <x:String>iptv-org</x:String>
+                                <x:String>SledovaniTV</x:String>
+                                <x:String>Kuki</x:String>
+                                <x:String>CESNET Icecast (czech)</x:String>
+                                <x:String>Czech streams (petrjanousek.net)</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Grid>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="1" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100*" />
+                        </Grid.ColumnDefinitions>
+                        <BoxView Grid.Row="0" Grid.Column="0" BackgroundColor="#41b3ff"/>
+                    </Grid>
+
+                    <!-- SledovaniTV  -->
+                    <StackLayout x:Name="SledovaniTVStackLayout" IsVisible="{Binding IsSledovaniTVVisible}">
+
+                        <Label x:Name="SledovaniTVCaptionLabel" Margin="10,10,0,0" Text="{x:Static strings:AppResources.SettingsSledovaniTVCredentials}" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsSledovaniTVNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Grid x:Name="SledovaniTVUserCredentialsGrid" Margin="30,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="SledovaniTVUserNameBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsUsernameEmail}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Entry Grid.Row="1" Grid.Column="0" BindingContext="{Binding Config}" x:Name="UsernameEntry" Text="{Binding Username, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.SettingsUsernamePlaceholder}" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+
+                            <BoxView x:Name="SledovaniTVPasswordBoxView" Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="2" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsPassword}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Entry Grid.Row="3" Grid.Column="0" BindingContext="{Binding Config}" x:Name="PasswordEntry" IsPassword="True" Text="{Binding Password, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.SettingsPasswordPlaceholder}" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+                        </Grid>
+
+                        <Grid x:Name="SledovaniTVShowAdultChannelsGrid" Margin="30,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="85*" />
+                                <ColumnDefinition Width="15*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="SledovaniTVShowAdultChannelsBoxView" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsShowAdultChannels}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                            <Switch Grid.Row="0" Grid.Column="1" x:Name="ShowAdultChannelsSwitch" IsToggled="{Binding ShowAdultChannels, Mode=TwoWay}" Style="{StaticResource CommonSwitchTextStyle}" />
+                        </Grid>
+
+                        <Grid x:Name="SledovaniTVPINGrid" Margin="30,10,0,0" IsVisible="{Binding IsPINShowed}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="SledovaniTVPINBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsParentalPIN}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                            <Entry Grid.Row="1" Grid.Column="0" WidthRequest="100" HorizontalOptions="End" BindingContext="{Binding Config}" x:Name="PinEntry" Text="{Binding ChildLockPIN, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.SettingsParentalPINPlaceholder}" IsPassword="True" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+                        </Grid>
+
+                        <Grid x:Name="SledovaniTVShowPairedGrid" Margin="30,0,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80*" />
+                                <ColumnDefinition Width="20*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="ShowPairedCredentialsBoxView" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsShowPairedDevice}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                            <Switch Grid.Row="0" Grid.Column="1" x:Name="ShowSledovaniPairedDeviceSwitch" IsToggled="{Binding ShowSledovaniPairedDevice, Mode=TwoWay}" Style="{StaticResource CommonSwitchTextStyle}" />
+                        </Grid>
+
+                        <Grid x:Name="SledovaniTVPairedDeviceGrid" Margin="60,10,0,0" IsVisible="{Binding ShowSledovaniPairedDevice}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="SledovaniTVDeviceIdBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsDeviceId}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Entry Grid.Row="1" Grid.Column="0" x:Name="DeviceIdEntry" Text="{Binding SledovaniTVDeviceID, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.SettingsDeviceIdPlaceholder}" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+
+                            <BoxView x:Name="SledovaniTVDevicePasswordBoxView" Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="2" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsPassword}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Entry Grid.Row="3" Grid.Column="0" x:Name="DevicePasswordEntry" Text="{Binding SledovaniTVDevicePassword, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.SettingsDevicePasswordPlaceholder}" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+                        </Grid>
+
+                        <Label x:Name="SledovaniTVPairedDeviceNoteLabel" Margin="60,10,0,0" IsVisible="{Binding ShowSledovaniPairedDevice}" Text="{x:Static strings:AppResources.SettingsDeviceIdNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Button x:Name="SledovaniTVUnpairButton" Margin="60,10,0,0" IsVisible="{Binding ShowUnpairButton}" Text="{x:Static strings:AppResources.SettingsDeactivateDevice}" Command="{Binding DeactivateSledovaniTVDeviceCommand}" FontSize="{Binding FontSizeForEntry}" BackgroundColor="Gray" TextColor="Black" />
+
+                    </StackLayout>
+
+                    <!-- Free-TV -->
+                    <StackLayout x:Name="FreeTVStackLayout" IsVisible="{Binding IsFreeTVVisible}">
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsFreeTVNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+                    </StackLayout>
+
+                    <!-- KUKI -->
+                    <StackLayout x:Name="KukiTVStackLayout" IsVisible="{Binding IsKUKITVVisible, Mode=TwoWay}">
+
+                        <Label Margin="10,10,0,0" Text="{x:Static strings:AppResources.SettingsKukiCredentials}" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsKukiNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Grid Margin="30,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="KUKISNBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsKukiSN}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                            <Entry Grid.Row="1" Grid.Column="0" BindingContext="{Binding Config}" x:Name="SNEntry" Text="{Binding KUKIsn, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.SettingsKukiSNPlaceholder}" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+                        </Grid>
+
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsKukiSNNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    </StackLayout>
+
+                    <!-- CESNET Icecast -->
+                    <StackLayout x:Name="CesnetIcecastStackLayout" IsVisible="{Binding IsCesnetIcecastVisible}">
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsCesnetIcecastNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+                    </StackLayout>
+
+                    <!-- Czech streams -->
+                    <StackLayout x:Name="CzechStreamsStackLayout" IsVisible="{Binding IsCzechStreamsVisible}">
+                        <Label Margin="30,10,0,0" Text="{x:Static strings:AppResources.SettingsCzechStreamsNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+                    </StackLayout>
+
+                    <!-- O2 -->
+                    <StackLayout x:Name="O2TVStackLayout" IsVisible="{Binding IsO2TVVisible, Mode=TwoWay}">
+
+                        <Label Margin="10,10,0,0" Text="{x:Static strings:AppResources.SettingsO2TVCredentials}" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+
+                        <Grid Margin="30,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="O2UsernameBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsUsernameEmail}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                            <Entry Grid.Row="1" Grid.Column="0" BindingContext="{Binding Config}" x:Name="O2TVUsernameEntry" Text="{Binding O2TVUsername, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.SettingsUsernamePlaceholder}" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+
+                            <BoxView x:Name="O2PasswordBoxView" Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="2" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsPassword}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                            <Entry Grid.Row="3" Grid.Column="0" BindingContext="{Binding Config}" x:Name="O2TVPasswordEntry" IsPassword="True" Text="{Binding O2TVPassword, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.SettingsPasswordPlaceholder}" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}" />
+
+                        </Grid>
+
+                    </StackLayout>
+
+                    <StackLayout x:Name="OtherSettingsStackLayout">
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100*" />
+                            </Grid.ColumnDefinitions>
+                            <BoxView Grid.Row="0" Grid.Column="0" BackgroundColor="#41b3ff"/>
+                        </Grid>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="AutoPlayBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsAutoPlay}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Picker
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                x:Name="LastChannelAutoPlayPicker"
+                                FontSize="{Binding FontSizeForPicker}"
+                                Style="{StaticResource CommonPickerTextStyle}"
+                                MinimumWidthRequest="200"
+                                SelectedItem="{Binding SelectedChannelItem, Mode=TwoWay}"
+                                ItemsSource="{Binding AutoPlayChannels}"
+                                ItemDisplayBinding="{Binding Name}"
+                                Title="{x:Static strings:AppResources.SettingsAutoPlayTitle}"/>
+
+                            <BoxView x:Name="FontSizeBoxView" Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="2" Grid.Column="0" x:Name="FontSizeLabel" Text="{x:Static strings:AppResources.SettingsFontSize}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Picker
+                                Grid.Row="3"
+                                Grid.Column="0"
+                                x:Name="FontSizePicker"
+                                FontSize="{Binding FontSizeForPicker}"
+                                Style="{StaticResource CommonPickerTextStyle}"
+                                ItemsSource="{Binding FontSizeOptions}"
+                                SelectedIndex="{Binding AppFontSizeIndex, Mode=TwoWay}"
+                                Title="{x:Static strings:AppResources.SettingsFontSize}"/>
+
+                            <BoxView x:Name="LanguageBoxView" Grid.Row="4" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="4" Grid.Column="0" x:Name="LanguageLabel" Text="{x:Static strings:AppResources.SettingsLanguage}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Picker
+                                Grid.Row="5"
+                                Grid.Column="0"
+                                x:Name="LanguagePicker"
+                                FontSize="{Binding FontSizeForPicker}"
+                                Style="{StaticResource CommonPickerTextStyle}"
+                                ItemsSource="{Binding LanguageOptions}"
+                                ItemDisplayBinding="{Binding DisplayName}"
+                                SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                Title="{x:Static strings:AppResources.SettingsLanguage}"/>
+                        </Grid>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80*" />
+                                <ColumnDefinition Width="20*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="FullscreenBoxView" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="Transparent" IsVisible="{Binding Config.FullscreenSwitchEnabled}" />
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsFullscreen}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" IsVisible="{Binding Config.FullscreenSwitchEnabled}"/>
+                            <Switch Grid.Row="0" Grid.Column="1" x:Name="FullscreenSwitch" IsToggled="{Binding IsFullScreen, Mode=TwoWay}" Style="{StaticResource CommonSwitchTextStyle}" IsVisible="{Binding Config.FullscreenSwitchEnabled}" />
+
+                            <BoxView x:Name="PlayInternalBoxView" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="1" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsInternalPlayer}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" IsVisible="{Binding Config.InternalPlayerSwitchEnabled}"/>
+                            <Switch Grid.Row="1" Grid.Column="1" x:Name="UseInternalPlayerSwitch" IsToggled="{Binding Config.InternalPlayer, Mode=TwoWay}" Style="{StaticResource CommonSwitchTextStyle}" IsVisible="{Binding Config.InternalPlayerSwitchEnabled}" />
+
+                            <BoxView x:Name="PlayOnBackgroundBoxView" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="2" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsPlayOnBackground}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" IsVisible="{Binding Config.PlayOnBackgroundSwitchEnabled}"/>
+                            <Switch Grid.Row="2" Grid.Column="1" x:Name="PlayOnBackgroundSwitch" IsToggled="{Binding Config.PlayOnBackground, Mode=TwoWay}" Style="{StaticResource CommonSwitchTextStyle}" IsVisible="{Binding Config.PlayOnBackgroundSwitchEnabled}" />
+                        </Grid>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100*" />
+                            </Grid.ColumnDefinitions>
+                            <BoxView Grid.Row="0" Grid.Column="0" BackgroundColor="#41b3ff"/>
+                        </Grid>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80*" />
+                                <ColumnDefinition Width="20*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="{x:Static strings:AppResources.SettingsRecordFolder}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Config.OutputDirectory}" Style="{DynamicResource LabelStyle}" FontSize="{Binding FontSizeForLabel}" />
+
+                            <BoxView x:Name="WriteToSDCardBoxView" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="2" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsWriteToSDCard}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" IsVisible="{Binding Config.SDCardOptionsEnabled}"/>
+                            <Switch Grid.Row="2" Grid.Column="1" x:Name="WriteToSDCardSwitch" IsToggled="{Binding Config.WriteToSDCard, Mode=TwoWay}" Style="{StaticResource CommonSwitchTextStyle}" IsVisible="{Binding Config.SDCardOptionsEnabled}"/>
+                        </Grid>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100*" />
+                            </Grid.ColumnDefinitions>
+                            <BoxView Grid.Row="0" Grid.Column="0" BackgroundColor="#41b3ff"/>
+                        </Grid>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80*" />
+                                <ColumnDefinition Width="20*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="RemoteAccessEnabledBoxView" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsAllowRemoteAccess}" Style="{DynamicResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Switch Grid.Row="0" Grid.Column="1" x:Name="RemoteAccessSwitch" IsToggled="{Binding AllowRemoteAccessService, Mode=TwoWay}" Style="{StaticResource CommonSwitchTextStyle}" />
+                        </Grid>
+
+                        <Grid Margin="60,10,0,0" IsVisible="{Binding Config.AllowRemoteAccessService}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100*" />
+                            </Grid.ColumnDefinitions>
+
+                            <BoxView x:Name="RemoteAccessIPBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="0" Grid.Column="0" Text="IP" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Entry Grid.Row="1" Grid.Column="0" x:Name="IPEntry" Text="{Binding Config.RemoteAccessServiceIP, Mode=TwoWay}" Style="{StaticResource CommonEntryTextStyle}" Keyboard="Url" />
+
+                            <BoxView x:Name="RemoteAccessPortBoxView" Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="2" Grid.Column="0" Text="Port" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}" />
+                            <Entry Grid.Row="3" Grid.Column="0" x:Name="PortEntry" Text="{Binding Config.RemoteAccessServicePort, Mode=TwoWay}" Style="{StaticResource CommonEntryTextStyle}" Keyboard="Numeric" />
+
+                            <BoxView x:Name="RemoteAccessSecurityKeyBoxView" Grid.Row="4" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                            <Label Grid.Row="4" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsSecurityKey}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                            <Entry Grid.Row="5" Grid.Column="0" x:Name="SecurityKeyEntry" Text="{Binding Config.RemoteAccessServiceSecurityKey, Mode=TwoWay}" Style="{StaticResource CommonEntryTextStyle}" />
+
+                            <Grid Grid.Row="6" Grid.Column="0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="70*" />
+                                    <RowDefinition Height="30*" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50*" />
+                                    <ColumnDefinition Width="50*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Image Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" Source="remotetelevizor.png" Aspect="AspectFit" VerticalOptions="Start">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnRemoteTelevizorLabelTapped" NumberOfTapsRequired="1" />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                                <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.SettingsRemoteAppHint}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForText}"/>
+                                <Label Grid.Row="1" Grid.Column="0" Text="Remote Televizor" Style="{StaticResource LinkStyle}" FontSize="{Binding FontSizeForText}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnRemoteTelevizorLabelTapped" NumberOfTapsRequired="1" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+
+                            </Grid>
+                        </Grid>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+            </ScrollView>
+
+        </ContentView>
+
+    </ContentPage.Content>
+</ContentPage>

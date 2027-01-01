@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Online Televizor</value>
+  </data>
+  <data name="CommonOK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="CommonCancelAction" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="CommonStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="CommonQuit" xml:space="preserve">
+    <value>Quit</value>
+  </data>
+  <data name="DialogConfirmTitle" xml:space="preserve">
+    <value>Confirmation</value>
+  </data>
+  <data name="DialogInfoTitle" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="DialogSelectTitle" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="ToolbarHelp" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="ToolbarFilter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="ToolbarQuality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="ToolbarMenu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="MenuPlay" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="MenuPlayInPreview" xml:space="preserve">
+    <value>Play in preview</value>
+  </data>
+  <data name="MenuPlayInFullscreen" xml:space="preserve">
+    <value>Play in fullscreen</value>
+  </data>
+  <data name="MenuCast" xml:space="preserve">
+    <value>Cast ..</value>
+  </data>
+  <data name="MenuStopCast" xml:space="preserve">
+    <value>Stop casting</value>
+  </data>
+  <data name="MenuOpenLink" xml:space="preserve">
+    <value>Open link</value>
+  </data>
+  <data name="MenuChangeAudioTrack" xml:space="preserve">
+    <value>Change audio track</value>
+  </data>
+  <data name="MenuSubtitles" xml:space="preserve">
+    <value>Subtitles</value>
+  </data>
+  <data name="MenuAddToFav" xml:space="preserve">
+    <value>Add to favorites</value>
+  </data>
+  <data name="MenuRemoveFromFav" xml:space="preserve">
+    <value>Remove from favorites</value>
+  </data>
+  <data name="MenuRecordToFile" xml:space="preserve">
+    <value>Record to file ..</value>
+  </data>
+  <data name="MenuStopRecord" xml:space="preserve">
+    <value>Stop recording</value>
+  </data>
+  <data name="MenuSetTimer" xml:space="preserve">
+    <value>Set sleep timer ..</value>
+  </data>
+  <data name="MenuCancelTimer" xml:space="preserve">
+    <value>Cancel sleep timer ..</value>
+  </data>
+  <data name="MenuExitApp" xml:space="preserve">
+    <value>Exit application</value>
+  </data>
+  <data name="ConfirmCancelTimer" xml:space="preserve">
+    <value>Cancel sleep timer?</value>
+  </data>
+  <data name="ConfirmExitApp" xml:space="preserve">
+    <value>Exit application?</value>
+  </data>
+  <data name="ErrorInsufficientSpace" xml:space="preserve">
+    <value>Insufficient free space</value>
+  </data>
+  <data name="SelectAudioTrackTitle" xml:space="preserve">
+    <value>Select audio track</value>
+  </data>
+  <data name="ToastAddedToFav" xml:space="preserve">
+    <value>{0} - added to favorites</value>
+  </data>
+  <data name="ToastRemovedFromFav" xml:space="preserve">
+    <value>{0} - removed from favorites</value>
+  </data>
+  <data name="RecordRequires1GB" xml:space="preserve">
+    <value>Recording is not possible, at least 1 GB of free space is required</value>
+  </data>
+  <data name="RecordSaveFolder" xml:space="preserve">
+    <value>File will be saved to folder {0}</value>
+  </data>
+  <data name="RecordBackgroundWarning" xml:space="preserve">
+    <value>Warning: background playback is disabled in settings, playback will stop after leaving the app!</value>
+  </data>
+  <data name="RecordStartConfirm" xml:space="preserve">
+    <value>Start recording channel {0}?</value>
+  </data>
+  <data name="ToastRecordStarted" xml:space="preserve">
+    <value>Recording started</value>
+  </data>
+  <data name="ToastRecordStopped" xml:space="preserve">
+    <value>Recording stopped</value>
+  </data>
+  <data name="StatusUpdatingChannels" xml:space="preserve">
+    <value>Updating channels...</value>
+  </data>
+  <data name="StatusIPTVUnavailable" xml:space="preserve">
+    <value>IPTV is unavailable</value>
+  </data>
+  <data name="StatusConnectionError" xml:space="preserve">
+    <value>Connection error</value>
+  </data>
+  <data name="StatusEmptyCredentials" xml:space="preserve">
+    <value>Credentials not filled in</value>
+  </data>
+  <data name="StatusLoginError" xml:space="preserve">
+    <value>IPTV login error</value>
+  </data>
+  <data name="StatusUserLoggedIn" xml:space="preserve">
+    <value>User logged in</value>
+  </data>
+  <data name="StatusInvalidCredentials" xml:space="preserve">
+    <value>Invalid credentials</value>
+  </data>
+  <data name="StatusBadPin" xml:space="preserve">
+    <value>Invalid PIN</value>
+  </data>
+  <data name="StatusNoChannels" xml:space="preserve">
+    <value>{0}No channels available</value>
+  </data>
+  <data name="StatusFilteredChannels" xml:space="preserve">
+    <value>{0}Showing {1} of {2} channels</value>
+  </data>
+  <data name="StatusLoaded1Channel" xml:space="preserve">
+    <value>{0}Loaded 1 channel</value>
+  </data>
+  <data name="StatusLoadedFewChannels" xml:space="preserve">
+    <value>{0}Loaded {1} channels</value>
+  </data>
+  <data name="StatusLoadedManyChannels" xml:space="preserve">
+    <value>{0}Loaded {1} channels</value>
+  </data>
+  <data name="EmptyCredentialsTitle" xml:space="preserve">
+    <value>Credentials not filled in</value>
+  </data>
+  <data name="EmptyCredentialsMessage" xml:space="preserve">
+    <value>To watch live TV, you must be a SledovaniTV or Kuki user and fill in the corresponding credentials in settings.</value>
+  </data>
+  <data name="GoToSettings" xml:space="preserve">
+    <value>Go to settings</value>
+  </data>
+  <data name="ToastRemoteStarted" xml:space="preserve">
+    <value>Remote control started</value>
+  </data>
+  <data name="ToastNoAudioTrack" xml:space="preserve">
+    <value>No audio track found</value>
+  </data>
+  <data name="ToastAudioTrackSelected" xml:space="preserve">
+    <value>Audio track selected: {0}</value>
+  </data>
+  <data name="ToastPressAgainToExit" xml:space="preserve">
+    <value>Press again to exit</value>
+  </data>
+  <data name="ToastNoStreamAvailable" xml:space="preserve">
+    <value>Stream is offline</value>
+  </data>
+  <data name="ShareLinkTitle" xml:space="preserve">
+    <value>Share link</value>
+  </data>
+  <data name="CastPageTitle" xml:space="preserve">
+    <value>Cast to device</value>
+  </data>
+  <data name="CastAvailableDevices" xml:space="preserve">
+    <value>Available devices:</value>
+  </data>
+  <data name="CastSearchingDevices" xml:space="preserve">
+    <value>Searching for available devices ...</value>
+  </data>
+  <data name="ToastCastStopped" xml:space="preserve">
+    <value>Casting stopped</value>
+  </data>
+  <data name="ConfirmCastToDevice" xml:space="preserve">
+    <value>Cast {0} to device &quot;{1}&quot;?</value>
+  </data>
+  <data name="ToastCastStarted" xml:space="preserve">
+    <value>Started casting {0} to device &quot;{1}&quot;</value>
+  </data>
+  <data name="FilterPageTitle" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="FilterOnlyFavorites" xml:space="preserve">
+    <value>Favorites only</value>
+  </data>
+  <data name="FilterTvRadio" xml:space="preserve">
+    <value>TV/Radio</value>
+  </data>
+  <data name="FilterGroup" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="FilterName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="FilterNamePlaceholder" xml:space="preserve">
+    <value>Enter channel name or part of it</value>
+  </data>
+  <data name="FilterClearAll" xml:space="preserve">
+    <value>Clear all filters</value>
+  </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="QualitiesPageTitle" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="TimerPageTitle" xml:space="preserve">
+    <value>Timer</value>
+  </data>
+  <data name="TimerDisabled" xml:space="preserve">
+    <value>Timer disabled</value>
+  </data>
+  <data name="TimerShutdownInMinutes" xml:space="preserve">
+    <value>Turn off in {0} minutes</value>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsActiveIPTV" xml:space="preserve">
+    <value>Active IPTV</value>
+  </data>
+  <data name="SettingsSledovaniTVCredentials" xml:space="preserve">
+    <value>SledovaniTV credentials</value>
+  </data>
+  <data name="SettingsUsernameEmail" xml:space="preserve">
+    <value>Username (email)</value>
+  </data>
+  <data name="SettingsUsernamePlaceholder" xml:space="preserve">
+    <value>Enter username</value>
+  </data>
+  <data name="SettingsPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="SettingsPasswordPlaceholder" xml:space="preserve">
+    <value>Enter password</value>
+  </data>
+  <data name="SettingsShowAdultChannels" xml:space="preserve">
+    <value>Show adult channels</value>
+  </data>
+  <data name="SettingsParentalPIN" xml:space="preserve">
+    <value>Parental lock (PIN)</value>
+  </data>
+  <data name="SettingsParentalPINPlaceholder" xml:space="preserve">
+    <value>Enter PIN</value>
+  </data>
+  <data name="SettingsShowPairedDevice" xml:space="preserve">
+    <value>Show paired device info</value>
+  </data>
+  <data name="SettingsDeviceId" xml:space="preserve">
+    <value>Device ID</value>
+  </data>
+  <data name="SettingsDeviceIdPlaceholder" xml:space="preserve">
+    <value>Device ID</value>
+  </data>
+  <data name="SettingsDevicePasswordPlaceholder" xml:space="preserve">
+    <value>Device password</value>
+  </data>
+  <data name="SettingsDeviceIdNote" xml:space="preserve">
+    <value>Device ID and password can be found in web browser cookies.</value>
+  </data>
+  <data name="SettingsDeactivateDevice" xml:space="preserve">
+    <value>Deactivate device</value>
+  </data>
+  <data name="SettingsFreeTVNote" xml:space="preserve">
+    <value>Free-TV loads a publicly available list of free TV channels from the Free-TV/IPTV project.</value>
+  </data>
+  <data name="SettingsIPTVOrgHeader" xml:space="preserve">
+    <value>iptv-org settings</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlLabel" xml:space="preserve">
+    <value>Playlist URL (M3U)</value>
+  </data>
+  <data name="SettingsIPTVOrgUrlNote" xml:space="preserve">
+    <value>Leave empty for the default global playlist (https://iptv-org.github.io/iptv/index.m3u) or enter a country/category playlist URL (e.g. https://iptv-org.github.io/iptv/countries/cz.m3u).</value>
+  </data>
+  <data name="SettingsKukiCredentials" xml:space="preserve">
+    <value>KUKI credentials</value>
+  </data>
+  <data name="SettingsKukiSN" xml:space="preserve">
+    <value>Device S/N</value>
+  </data>
+  <data name="SettingsKukiSNPlaceholder" xml:space="preserve">
+    <value>Enter mobile device S/N</value>
+  </data>
+  <data name="SettingsKukiSNNote" xml:space="preserve">
+    <value>Device S/N can be found in the Kuki mobile app settings (Settings/Device info/Serial number) or in web browser cookies. Example: kuki2.0_BWACfndNJcJ6fF8Eb0IYbT8v8QRqaLjoY3x1GI1MLJlWWyl4s7UrKSjg</value>
+  </data>
+  <data name="SettingsO2TVCredentials" xml:space="preserve">
+    <value>O2 TV credentials</value>
+  </data>
+  <data name="SettingsAutoPlay" xml:space="preserve">
+    <value>Auto-play on startup</value>
+  </data>
+  <data name="SettingsAutoPlayTitle" xml:space="preserve">
+    <value>Channel on startup</value>
+  </data>
+  <data name="SettingsAutoPlayNone" xml:space="preserve">
+    <value>Do not start any channel</value>
+  </data>
+  <data name="SettingsAutoPlayLast" xml:space="preserve">
+    <value>Last selected channel</value>
+  </data>
+  <data name="SettingsFontSize" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="FontSizeNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="FontSizeIncreased" xml:space="preserve">
+    <value>Larger</value>
+  </data>
+  <data name="FontSizeLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="FontSizeLargePlus" xml:space="preserve">
+    <value>Large +</value>
+  </data>
+  <data name="FontSizeHuge" xml:space="preserve">
+    <value>Huge</value>
+  </data>
+  <data name="FontSizeHugePlus" xml:space="preserve">
+    <value>Huge +</value>
+  </data>
+  <data name="SettingsFullscreen" xml:space="preserve">
+    <value>Fullscreen</value>
+  </data>
+  <data name="SettingsInternalPlayer" xml:space="preserve">
+    <value>Internal player</value>
+  </data>
+  <data name="SettingsPlayOnBackground" xml:space="preserve">
+    <value>Run in background</value>
+  </data>
+  <data name="SettingsRecordFolder" xml:space="preserve">
+    <value>Recording folder:</value>
+  </data>
+  <data name="SettingsWriteToSDCard" xml:space="preserve">
+    <value>Record to SD card</value>
+  </data>
+  <data name="SettingsAllowRemoteAccess" xml:space="preserve">
+    <value>Allow remote control</value>
+  </data>
+  <data name="SettingsIP" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="SettingsPort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="SettingsSecurityKey" xml:space="preserve">
+    <value>Security key</value>
+  </data>
+  <data name="SettingsRemoteAppHint" xml:space="preserve">
+    <value>For remote control, use the app</value>
+  </data>
+  <data name="ConfirmDeactivateDevice" xml:space="preserve">
+    <value>Are you sure you want to deactivate this device? It will be activated as a new device on next login.</value>
+  </data>
+  <data name="ConfirmBatteryOptimization" xml:space="preserve">
+    <value>When running in the background, you must ensure the app is not terminated by battery optimization. Go to settings?</value>
+  </data>
+  <data name="ConfirmRestartAfterSettings" xml:space="preserve">
+    <value>Settings changes will take full effect after restart. Exit application?</value>
+  </data>
+  <data name="ErrorPortRequired" xml:space="preserve">
+    <value>Port must be filled in</value>
+  </data>
+  <data name="ErrorInvalidPort" xml:space="preserve">
+    <value>Invalid port number</value>
+  </data>
+  <data name="ErrorIPEmpty" xml:space="preserve">
+    <value>IP address cannot be empty</value>
+  </data>
+  <data name="WarningPairedCredentials" xml:space="preserve">
+    <value>Edit paired device credentials only if you really know what you are doing. Changing them may deactivate the device! Although the device can be reactivated, the number of new activations per month is limited.</value>
+  </data>
+  <data name="HelpPageTitle" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="HelpGesturesHeader" xml:space="preserve">
+    <value>Playback gestures</value>
+  </data>
+  <data name="HelpGesturesNote" xml:space="preserve">
+    <value>- gestures usable on video or video preview</value>
+  </data>
+  <data name="HelpSingleTap" xml:space="preserve">
+    <value>Single tap</value>
+  </data>
+  <data name="HelpSingleTapDesc" xml:space="preserve">
+    <value>Show title of currently playing program</value>
+  </data>
+  <data name="HelpNextTap" xml:space="preserve">
+    <value>Next tap</value>
+  </data>
+  <data name="HelpNextTapDesc" xml:space="preserve">
+    <value>Show title of next program</value>
+  </data>
+  <data name="HelpLongPress" xml:space="preserve">
+    <value>Long press</value>
+  </data>
+  <data name="HelpLongPressDesc" xml:space="preserve">
+    <value>Show menu</value>
+  </data>
+  <data name="HelpDoubleTap" xml:space="preserve">
+    <value>Double tap</value>
+  </data>
+  <data name="HelpDoubleTapDesc" xml:space="preserve">
+    <value>Toggle between preview and fullscreen</value>
+  </data>
+  <data name="HelpSwipeRight" xml:space="preserve">
+    <value>Swipe right</value>
+  </data>
+  <data name="HelpSwipeRightDesc1" xml:space="preserve">
+    <value>Fullscreen - video to preview</value>
+  </data>
+  <data name="HelpSwipeRightDesc2" xml:space="preserve">
+    <value>Preview - Stop</value>
+  </data>
+  <data name="HelpSwipeLeft" xml:space="preserve">
+    <value>Swipe left</value>
+  </data>
+  <data name="HelpSwipeUp" xml:space="preserve">
+    <value>Swipe up</value>
+  </data>
+  <data name="HelpSwipeUpDesc" xml:space="preserve">
+    <value>Previous channel</value>
+  </data>
+  <data name="HelpSwipeDown" xml:space="preserve">
+    <value>Swipe down</value>
+  </data>
+  <data name="HelpSwipeDownDesc" xml:space="preserve">
+    <value>Next channel</value>
+  </data>
+  <data name="HelpKeysHeader" xml:space="preserve">
+    <value>Keys</value>
+  </data>
+  <data name="HelpKeysNav" xml:space="preserve">
+    <value>Change selected channel, app navigation</value>
+  </data>
+  <data name="HelpKeysNavDesc1" xml:space="preserve">
+    <value>Down/Up, R1/L1, W/S, NumPad2/NumPad8</value>
+  </data>
+  <data name="HelpKeysNavDesc2" xml:space="preserve">
+    <value>Left/Right, A/D, B/F, NumPad4/NumPad6, Brackets, F2/F3, ⏮ ⏭</value>
+  </data>
+  <data name="HelpKeysJump10" xml:space="preserve">
+    <value>Next/previous channel (by 10 positions)</value>
+  </data>
+  <data name="HelpKeysJump10Desc" xml:space="preserve">
+    <value>PageUp/PageDown, ⏪ ⏩</value>
+  </data>
+  <data name="HelpKeysFirstLast" xml:space="preserve">
+    <value>First/last channel</value>
+  </data>
+  <data name="HelpKeysFirstLastDesc" xml:space="preserve">
+    <value>Home/End</value>
+  </data>
+  <data name="HelpKeysPlay" xml:space="preserve">
+    <value>Play selected channel</value>
+  </data>
+  <data name="HelpKeysPlayDesc" xml:space="preserve">
+    <value>OK, Enter, Space, Media Play, R2, NumPad5, Start, F6, Caps lock, Comma, Semicolon, Tilde</value>
+  </data>
+  <data name="HelpKeysMenu" xml:space="preserve">
+    <value>Show menu</value>
+  </data>
+  <data name="HelpKeysMenuDesc1" xml:space="preserve">
+    <value>Long press OK/Enter/Space/Media Play/R2/NumPad5/Start/F6/Caps lock/Comma/Semicolon/Tilde</value>
+  </data>
+  <data name="HelpKeysMenuDesc2" xml:space="preserve">
+    <value>Guide, Info, L2, I, G, F1,F8, Menu, Tab, NumPad+, Equals, Slash, Insert</value>
+  </data>
+  <data name="HelpKeysNumber" xml:space="preserve">
+    <value>Play channel by number</value>
+  </data>
+  <data name="HelpKeysStop" xml:space="preserve">
+    <value>Stop/back</value>
+  </data>
+  <data name="HelpKeysStopDesc" xml:space="preserve">
+    <value>F4,F7, Escape, Back, Media Pause/Stop/Close, NumPad-, Delete, button X/Select, Left alt, Period, Apostrophe</value>
+  </data>
+  <data name="HelpKeysRefresh" xml:space="preserve">
+    <value>Refresh loaded channels</value>
+  </data>
+  <data name="HelpKeysRefreshDesc" xml:space="preserve">
+    <value>F5, F10, NumPad0, Green button</value>
+  </data>
+  <data name="HelpKeysProgramInfo" xml:space="preserve">
+    <value>Show current or next program title during playback</value>
+  </data>
+  <data name="HelpKeysPrevChannel" xml:space="preserve">
+    <value>Play previous channel during playback</value>
+  </data>
+  <data name="HelpKeysPrevChannelDesc" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="HelpKeysRecord" xml:space="preserve">
+    <value>Start/stop recording</value>
+  </data>
+  <data name="HelpKeysRecordDesc" xml:space="preserve">
+    <value>Red button, F9, R, Record</value>
+  </data>
+  <data name="HelpKeysAudio" xml:space="preserve">
+    <value>Change audio track</value>
+  </data>
+  <data name="HelpKeysAudioDesc" xml:space="preserve">
+    <value>Blue button, F12, K, Left shift</value>
+  </data>
+  <data name="HelpKeysFav" xml:space="preserve">
+    <value>Add to/remove from favorites</value>
+  </data>
+  <data name="HelpKeysFavDesc" xml:space="preserve">
+    <value>Yellow button, F11, L</value>
+  </data>
+  <data name="ToastConfigLoaded" xml:space="preserve">
+    <value>Configuration loaded from file</value>
+  </data>
+  <data name="NotificationRecording" xml:space="preserve">
+    <value>Recording in progress</value>
+  </data>
+  <data name="ToastSDPermissionDenied" xml:space="preserve">
+    <value>Permission to write to SD card was denied.</value>
+  </data>
+  <data name="NotificationStopRecording" xml:space="preserve">
+    <value>Stop recording</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="MenuGoToChannelNumber" xml:space="preserve">
+    <value>Go to channel number..</value>
+  </data>
+  <data name="PromptEnterChannelNumber" xml:space="preserve">
+    <value>Enter channel number (1–{0}):</value>
+  </data>
+  <data name="ErrorInvalidChannelNumber" xml:space="preserve">
+    <value>Please enter a valid channel number between 1 and {0}.</value>
+  </data>
+  <data name="SettingsSledovaniTVNote" xml:space="preserve">
+    <value>SledovaniTV is czech IPTV commercial provider</value>
+  </data>
+  <data name="SettingsKukiNote" xml:space="preserve">
+    <value>Kuki is czech IPTV commercial provider</value>
+  </data>
+  <data name="SettingsCesnetIcecastNote" xml:space="preserve">
+    <value>icecast2 play.cz</value>
+  </data>
+  <data name="SettingsCzechStreamsNote" xml:space="preserve">
+    <value>Selection of czech radios available on https://www.petrjanousek.net/iradio/stations.json.</value>
+  </data>
+  <data name="AboutPageTitle" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="AboutDonate" xml:space="preserve">
+    <value>Donate</value>
+  </data>
+  <data name="BillingNotSupported" xml:space="preserve">
+    <value>Billing system is not supported on this device</value>
+  </data>
+  <data name="BillingConnectionFailed" xml:space="preserve">
+    <value>Connection to billing failed</value>
+  </data>
+  <data name="BillingThankYou" xml:space="preserve">
+    <value>Thank you!</value>
+  </data>
+  <data name="BillingPaymentPending" xml:space="preserve">
+    <value>Payment is being processed.</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Live TV and radio player for Android and Windows.</value>
+  </data>
+</root>

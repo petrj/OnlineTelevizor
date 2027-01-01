@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:OnlineTelevizor.Resources.Strings"
+             x:Class="OnlineTelevizor.Views.FilterPage"
+             BackgroundColor="Black"
+             Title="{x:Static strings:AppResources.FilterPageTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <Style x:Key="PageBackgroundStyle" TargetType="ScrollView">
+                <Setter Property="BackgroundColor" Value="Black"/>
+            </Style>
+
+            <Style x:Key="CaptionLabelStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="#41b3ff"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="CommonEntryTextStyle" TargetType="Entry">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="PlaceholderColor" Value="Gray"/>
+                <Setter Property="HorizontalTextAlignment" Value="End"/>
+                <Setter Property="BackgroundColor" Value="#222222"/>
+                <Setter Property="Margin" Value="3,3,3,3"/>
+            </Style>
+
+            <Style x:Key="CommonPickerTextStyle" TargetType="Picker">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="HorizontalTextAlignment" Value="End"/>
+                <Setter Property="BackgroundColor" Value="#222222"/>
+                <Setter Property="Margin" Value="3,3,3,3"/>
+            </Style>
+
+            <Style x:Key="CommonSwitchTextStyle" TargetType="Switch">
+                <Setter Property="HorizontalOptions" Value="End"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+
+        <ScrollView Style="{StaticResource PageBackgroundStyle}" x:Name="MainScrollView">
+
+            <StackLayout x:Name="MainStackLayout" Margin="10,10,10,20">
+
+                <Grid Margin="0,0,0,0" RowDefinitions="Auto" ColumnDefinitions="80*,20*">
+                    <BoxView x:Name="FavouriteBoxView" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="Transparent"/>
+                    <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.FilterOnlyFavorites}" Style="{DynamicResource CaptionLabelStyle}" FontSize="{Binding FontSizeForLabel}" />
+                    <Switch Grid.Row="0" Grid.Column="1" x:Name="FavouriteSwitch" IsToggled="{Binding ShowOnlyFavouriteChannels, Mode=TwoWay}" Style="{StaticResource CommonSwitchTextStyle}" />
+                </Grid>
+
+                <Grid Margin="0,10,0,0" RowDefinitions="Auto,Auto" ColumnDefinitions="*">
+                    <BoxView x:Name="TypeBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                    <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.FilterTvRadio}" Style="{DynamicResource CaptionLabelStyle}" FontSize="{Binding FontSizeForLabel}" />
+                    <Picker Grid.Row="1"
+                            Grid.Column="0"
+                            x:Name="TypePicker"
+                            FontSize="{Binding FontSizeForPicker}"
+                            SelectedItem="{Binding SelectedTypeItem, Mode=TwoWay}"
+                            Style="{StaticResource CommonPickerTextStyle}"
+                            ItemsSource="{Binding Types}"
+                            ItemDisplayBinding="{Binding GUIName}"
+                            Title="{x:Static strings:AppResources.FilterTvRadio}"/>
+                </Grid>
+
+                <Grid Margin="0,10,0,0" RowDefinitions="Auto,Auto" ColumnDefinitions="*">
+                    <BoxView x:Name="GroupBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                    <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.FilterGroup}" Style="{DynamicResource CaptionLabelStyle}" FontSize="{Binding FontSizeForLabel}" />
+                    <Picker Grid.Row="1"
+                            Grid.Column="0"
+                            x:Name="GroupPicker"
+                            FontSize="{Binding FontSizeForPicker}"
+                            SelectedItem="{Binding SelectedGroupItem, Mode=TwoWay}"
+                            Style="{StaticResource CommonPickerTextStyle}"
+                            ItemsSource="{Binding Groups}"
+                            ItemDisplayBinding="{Binding GUIName}"
+                            Title="{x:Static strings:AppResources.FilterGroup}"/>
+                </Grid>
+
+                <Grid Margin="0,10,0,0" RowDefinitions="Auto,Auto" ColumnDefinitions="*">
+                    <BoxView x:Name="NameBoxView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BackgroundColor="Transparent"/>
+                    <Label Grid.Row="0" Grid.Column="0" x:Name="ChannelNameLabel" Text="{x:Static strings:AppResources.FilterName}" Style="{DynamicResource CaptionLabelStyle}" FontSize="{Binding FontSizeForLabel}"/>
+                    <Entry Grid.Row="1" Grid.Column="0" x:Name="ChannelNameEntry" Text="{Binding ChannelNameFilter, Mode=TwoWay}" Placeholder="{x:Static strings:AppResources.FilterNamePlaceholder}" PlaceholderColor="Gray" Style="{StaticResource CommonEntryTextStyle}" FontSize="{Binding FontSizeForEntry}"/>
+                </Grid>
+
+                <Grid Margin="0,10,0,0" RowDefinitions="Auto" ColumnDefinitions="50*,50*">
+                    <ActivityIndicator Grid.Row="0" Grid.Column="0" IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Color="White" />
+                    <Button Grid.Row="0" Grid.Column="1" x:Name="ClearButton"
+                            Text="{x:Static strings:AppResources.FilterClearAll}"
+                            Command="{Binding ClearFilterCommand}"
+                            BackgroundColor="#005996"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="{Binding FontSizeForEntry}"
+                            Margin="0,8,0,0"
+                            Padding="24,12"
+                            HorizontalOptions="End" />
+                </Grid>
+
+            </StackLayout>
+
+        </ScrollView>
+
+    </ContentPage.Content>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="ToolbarItemRefresh" Text="{x:Static strings:AppResources.CommonRefresh}" Command="{Binding RefreshCommand}" IconImageSource="{Binding RefreshIcon}"/>
+    </ContentPage.ToolbarItems>
+
+</ContentPage>

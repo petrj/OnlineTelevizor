@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:OnlineTelevizor.Resources.Strings"
+             x:Class="OnlineTelevizor.Views.HelpPage"
+             Title="{x:Static strings:AppResources.HelpPageTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <Style x:Key="PageBackgroundStyle" TargetType="ScrollView">
+                <Setter Property="BackgroundColor" Value="Black"/>
+            </Style>
+
+            <Style x:Key="CaptionStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="#41b3ff"/>
+                <Setter Property="VerticalTextAlignment" Value="Start"/>
+                <Setter Property="Margin" Value="20,0,0,5"/>
+            </Style>
+
+            <Style x:Key="TextStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="VerticalTextAlignment" Value="Start"/>
+                <Setter Property="Margin" Value="30,0,0,5"/>
+            </Style>
+
+            <Style x:Key="NoteStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="VerticalTextAlignment" Value="Start"/>
+                <Setter Property="Margin" Value="10,0,0,0"/>
+            </Style>
+
+            <Style x:Key="GroupCaptionStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="#41b3ff"/>
+                <Setter Property="Margin" Value="0,20,0,20"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+
+        <ScrollView x:Name="mainSCrollView" Style="{StaticResource PageBackgroundStyle}">
+
+            <StackLayout>
+
+                <StackLayout Margin="10,10,10,0">
+
+                    <Label Text="{x:Static strings:AppResources.HelpGesturesHeader}" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForGroupCaption}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpGesturesNote}" Style="{StaticResource NoteStyle}" FontSize="{Binding FontSizeForNote}"/>
+
+                    <Grid Margin="0,10,0,0"
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                          ColumnDefinitions="30*,70*">
+
+                        <Label Grid.Row="0" Grid.Column="0" Text="{x:Static strings:AppResources.HelpSingleTap}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{x:Static strings:AppResources.HelpSingleTapDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="{x:Static strings:AppResources.HelpNextTap}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{x:Static strings:AppResources.HelpNextTapDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="{x:Static strings:AppResources.HelpLongPress}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="{x:Static strings:AppResources.HelpLongPressDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="{x:Static strings:AppResources.HelpDoubleTap}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                        <Label Grid.Row="3" Grid.Column="1" Text="{x:Static strings:AppResources.HelpDoubleTapDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="{x:Static strings:AppResources.HelpSwipeRight}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                        <Label Grid.Row="4" Grid.Column="1" Text="{x:Static strings:AppResources.HelpSwipeRightDesc1}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+                        <Label Grid.Row="5" Grid.Column="1" Text="{x:Static strings:AppResources.HelpSwipeRightDesc2}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Label Grid.Row="6" Grid.Column="0" Text="{x:Static strings:AppResources.HelpSwipeLeft}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                        <Label Grid.Row="6" Grid.Column="1" Text="{x:Static strings:AppResources.CommonStop}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Label Grid.Row="7" Grid.Column="0" Text="{x:Static strings:AppResources.HelpSwipeUp}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                        <Label Grid.Row="7" Grid.Column="1" Text="{x:Static strings:AppResources.HelpSwipeUpDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                        <Label Grid.Row="8" Grid.Column="0" Text="{x:Static strings:AppResources.HelpSwipeDown}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                        <Label Grid.Row="8" Grid.Column="1" Text="{x:Static strings:AppResources.HelpSwipeDownDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    </Grid>
+
+                </StackLayout>
+
+                <StackLayout Margin="10,10,10,20">
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysHeader}" Style="{StaticResource GroupCaptionStyle}" FontSize="{Binding FontSizeForGroupCaption}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysNav}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysNavDesc1}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysNavDesc2}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysJump10}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysJump10Desc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysFirstLast}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysFirstLastDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysPlay}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysPlayDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysMenu}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysMenuDesc1}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysMenuDesc2}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysNumber}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="0,1,2,3,4,5,6,7,8,9" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysStop}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysStopDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysRefresh}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysRefreshDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysProgramInfo}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysMenuDesc2}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysPrevChannel}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysPrevChannelDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysRecord}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysRecordDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysAudio}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysAudioDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                    <Label Text="{x:Static strings:AppResources.HelpKeysFav}" Style="{StaticResource CaptionStyle}" FontSize="{Binding FontSizeForCaption}"/>
+                    <Label Text="{x:Static strings:AppResources.HelpKeysFavDesc}" Style="{StaticResource TextStyle}" FontSize="{Binding FontSizeForText}"/>
+
+                </StackLayout>
+
+            </StackLayout>
+
+        </ScrollView>
+
+    </ContentPage.Content>
+</ContentPage>

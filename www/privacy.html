@@ -1,64 +1,80 @@
 <!DOCTYPE html>
 <html lang="cs">
-  <head>
-    <title>Online Televizor</title>
-    <meta charset="utf-8">
-    <meta name="description" content="Online Televizor - zásady ochrany soukromí">
-    <meta name="keywords" content="OnlineTelevizor,Zásady ochrany soukromí">
-    <meta name="author" content="Petr Janoušek">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-	<link rel="stylesheet" type="text/css" href="files/styles.css" />
-	<link rel="shortcut icon" href="files/Icon.png"/>
-  </head>
-  <body style="margin-left:10px;margin-right:10px;">
+<head>
+  <meta charset="utf-8" />
+  <title>Zásady ochrany soukromí — Online Televizor</title>
+  <meta name="description" content="Online Televizor — zásady ochrany soukromí" />
+  <meta name="keywords" content="OnlineTelevizor, Zásady ochrany soukromí" />
+  <meta name="author" content="Petr Janoušek" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="files/styles.css" />
+  <link rel="shortcut icon" href="files/Icon.png" />
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-185QLG2QRM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-185QLG2QRM');
+  </script>
+</head>
+<body>
 
-    <header>
-        
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-185QLG2QRM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="files/Icon.png" alt="Online Televizor" />
+        <span>Online Televizor</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Zpět na úvod</a>
+        <a href="privacy2.html" class="lang-switch">
+          <img src="files/en.gif" alt="English" />
+          <span>EN</span>
+        </a>
+      </div>
+    </div>
+  </nav>
 
-  gtag('config', 'G-185QLG2QRM');
-</script>
-		
-      <h1 style="text-align:center;">Zásady ochrany soukromí aplikace Online Televizor</h1>      
-    </header>	
-		
-<br/>
-<br/>
-<br/>
-    
-    <div class="gdprDiv">Aplikace pro Android Online Televizor považuje soukromí jejích uživatelů za extrémně důležité. 
-Veškeré zpracovávané údaje jsou považovány za přísně důvěrné a je s nimi nakládáno v souladu se zákonem.</div>
+  <main class="container">
+    <article class="prose-card">
+      <h1>Zásady ochrany soukromí aplikace Online Televizor</h1>
+      <p>
+        Aplikace pro Android Online Televizor považuje soukromí svých uživatelů za extrémně důležité.
+        Veškeré zpracovávané údaje jsou považovány za přísně důvěrné a je s nimi nakládáno v souladu se zákonem.
+      </p>
 
-<h3>K čemu aplikace slouží?</h3>
+      <h2>K čemu aplikace slouží?</h2>
+      <p>
+        Aplikace slouží pro příjem TV a rádia v mobilním telefonu nebo jiném zařízení s Androidem (tablet, TV).
+        Uživatel má možnost právě probíhající stream také nahrávat; nahrávky jsou určeny pouze pro vlastní potřebu
+        a autor aplikace nenese žádnou odpovědnost za porušení autorských práv.
+      </p>
 
-<div class="gdprDiv">Aplikace slouží pro příjem TV a rádia v mobilním telefonu nebo jiném zařízení s Androidem (tablet, TV).  
-<br/>Uživatel má možnost právě probíhající stream také nahrávat, nahrávky jsou určeny pouze pro vlastní potřebu, autor aplikace nenese žádnou odpovědnost za porušení autorských práv.</div>
+      <h2>Jaké údaje jsou shromažďovány?</h2>
+      <p>
+        Aplikace uchovává pouze takové údaje, které jsou nutné k přístupu k API podporovaných IPTV (SledovaniTV, Kuki)
+        případně uživatelskou URL adresu M3U playlistu. Tyto údaje nejsou nikam přenášeny a nemá k nim přístup ani autor aplikace.
+      </p>
 
-<h3>Jaké údaje jsou shromažďovány?</h3>
+      <h2>Jaká oprávnění aplikace vyžaduje?</h2>
+      <ul>
+        <li>Úplný přístup k síti</li>
+        <li>Požadavek na ignorování optimalizace využití baterie</li>
+        <li>Přístup k fakturační službě Google Play</li>
+      </ul>
+    </article>
+  </main>
 
-<div class="gdprDiv">Aplikace uchovává pouze takové údaje, které jsou nutné přístupu k API podporovaným IPTV (SledovaniTV, Kuki). 
-Tyto údaje nejsou nikam přenášeny a nemá k nim přístup ani autor aplikace.</div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="index.html">Online Televizor</a>
+        <a href="https://github.com/petrj/onlineTelevizor" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <a href="mailto:petrjanousek.net@gmail.com">Petr Janoušek</a>
+    </div>
+  </footer>
 
-
-<h3>Jaká oprávnění aplikace vyžaduje?</h3>
-
-			<div>
-				 <div class="wrapDiv">				
-					 <ul>
-						<li>Úplný přístup k síti</li>
-						<li>Požadavek na ignorování optimalizace využití baterie</li>
-						<li>Přístup k fakturační službě Google Play</li>
-					 </ul>						
-				 </div>
-			</div>
-		<br/>
-		<br/>   
-
-	
-  </body>
+</body>
 </html>

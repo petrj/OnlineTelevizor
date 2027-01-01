@@ -1,0 +1,202 @@
+﻿using LoggerService;
+using OnlineTelevizor.Models;
+using OnlineTelevizor.Services;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.Maui.Controls;
+using Microsoft.Maui.Devices;
+
+namespace OnlineTelevizor.ViewModels
+{
+    public class BaseViewModel : BaseNotifableObject
+    {
+        protected ILoggingService _loggingService;
+        protected IDialogService _dialogService;
+
+        public const string LongPressPrefix = "LongPress:";
+
+        public const string MSG_UriMessage = "LaunchUriMessage";
+        public const string MSG_EnableFullScreen = "EnableFullScreen";
+        public const string MSG_DisableFullScreen = "DisableFullScreen";
+        public const string MSG_PlayInternal = "PlayInternal";
+        public const string MSG_PlayInternalNotification = "PlayInternalNotification";
+        public const string MSG_UpdateInternalNotification = "UpdateInternalNotification";
+        public const string MSG_StopPlayInternalNotification = "StopPlayInternalNotification";
+        public const string MSG_StopPlayInternalNotificationAndQuit = "StopPlayInternalNotificationAndQuit";
+        public const string MSG_KeyAction = "KeyAction";
+        public const string MSG_RemoteKeyAction = "RemoteKeyAction";
+        public const string MSG_ShowRenderers = "ShowRenderers";
+        public const string MSG_ShowTimer = "ShowTimer";
+        public const string MSG_CastingStarted = "CastingStarted";
+        public const string MSG_CastingStopped = "CastingStopped";
+        public const string MSG_StopCasting = "StopCasting";
+        public const string MSG_StopPlay = "StopPlay";
+        public const string MSG_PlayInPreview = "PlayInPreview";
+        public const string MSG_ToastMessage = "ShowToastMessage";
+        public const string MSG_ShareUrl = "Sdílet odkaz";
+        public const string MSG_ShowConfiguration = "ShowConfiguration";
+        public const string MSG_StartCastNotification = "StartCastNotification";
+        public const string MSG_StopCastNotification = "StopCastNotification";
+        public const string MSG_RecordNotificationMessage = "RecordNotification";
+        public const string MSG_UpdateRecordNotificationMessage = "UpdateRecordNotification";
+        public const string MSG_StopRecordNotificationMessage = "StopRecordNotification";
+        public const string MSG_StopRecord = "StopRecord";
+        public const string MSG_ToggleAudioStream = "ToggleAudioStream";
+        public const string MSG_ToggleAudioStreamId = "ToggleAudioStreamId";
+        public const string MSG_ToggleSubtitles = "ToggleSubtitles";
+        public const string MSG_CheckBatterySettings = "CheckBatterySettings";
+        public const string MSG_RequestBatterySettings = "RequestBatterySettings";
+        public const string MSG_SetBatterySettings = "SetBatterySettings ";
+        public const string MSG_DisableDispatchKeyEvent = "DisableDispatchKeyEvent";
+        public const string MSG_EnableDispatchKeyEvent = "EnableDispatchKeyEvent";
+        public const string MSG_RequestSDCardPermissions = "RequestSDCardPermissions";
+        public const string MSG_SDCardPermissionsGranted = "SDCardPermissionsGranted";
+        public const string MSG_RefreshGUI = "RefreshGUI";
+
+        public IOnlineTelevizorConfiguration Config { get; set; }
+
+        bool isBusy = false;
+
+        private ChannelItem _playingChannel = null;
+
+        public BaseViewModel(ILoggingService loggingService, IOnlineTelevizorConfiguration config, IDialogService dialogService)
+        {
+            _loggingService = loggingService;
+            _dialogService = dialogService;
+            Config = config;
+        }
+
+        public static string DeviceFriendlyName
+        {
+            get
+            {
+                return $"{DeviceInfo.Manufacturer} {DeviceInfo.Model}";
+            }
+        }
+
+        public static int GetScaledSize(IOnlineTelevizorConfiguration Config, int normalSize)
+        {
+            switch (Config.AppFontSize)
+            {
+                case AppFontSizeEnum.AboveNormal:
+                    return Convert.ToInt32(Math.Round(normalSize * 1.12));
+                case AppFontSizeEnum.Big:
+                    return Convert.ToInt32(Math.Round(normalSize * 1.25));
+                case AppFontSizeEnum.Bigger:
+                    return Convert.ToInt32(Math.Round(normalSize * 1.5));
+                case AppFontSizeEnum.VeryBig:
+                    return Convert.ToInt32(Math.Round(normalSize * 1.75));
+                case AppFontSizeEnum.Huge:
+                    return Convert.ToInt32(Math.Round(normalSize * 2.0));
+                default: return normalSize;
+            }
+        }
+
+        public int GetScaledSize(int normalSize)
+        {
+            return GetScaledSize(Config, normalSize);
+        }
+
+        public bool IsBusy
+        {
+            get { return isBusy; }
+            set
+            {
+                SetProperty(ref isBusy, value);
+            }
+        }
+
+        string title = string.Empty;
+        public string Title
+        {
+            get { return title; }
+            set { SetProperty(ref title, value); }
+        }
+
+        public ChannelItem PlayingChannel
+        {
+            get { return _playingChannel; }
+            set
+            {
+                _playingChannel = value;
+
+                OnPropertyChanged(nameof(PlayingChannelFavIcon));
+                OnPropertyChanged(nameof(PlayingChannelLogoIcon));
+                OnPropertyChanged(nameof(PlayingChannelName));
+            }
+        }
+
+        public string PlayingChannelFavIcon
+        {
+            get => PlayingChannel?.IsFav == true ? "fav_filled.svg" : "fav_outline.svg";
+        }
+
+        public string PlayingChannelName
+        {
+            get
+            {
+                return PlayingChannel?.Name ?? String.Empty;
+            }
+        }
+
+        public string PlayingChannelLogoIcon
+        {
+            get
+            {
+                if (PlayingChannel == null)
+                    return String.Empty;
+
+                return string.IsNullOrEmpty(PlayingChannel.LogoUrl)
+                    ? (string.Equals(PlayingChannel.Type, "radio", StringComparison.OrdinalIgnoreCase) ? "radio.png" : "tv.png")
+                    : PlayingChannel.LogoUrl;
+            }
+        }
+
+public async Task Play(ChannelItem channel)
+        {
+            try
+            {
+                if (Config.InternalPlayer)
+                {
+                    AppMessenger.Send(BaseViewModel.MSG_PlayInternal, channel, this);
+                }
+                else
+                {
+                    AppMessenger.Send(BaseViewModel.MSG_UriMessage, channel.Url, this);
+                }
+            }
+            catch (Exception ex)
+            {
+                _loggingService.Error(ex, "PlayStream general error");
+
+                await _dialogService.Information(ex.ToString());
+            }
+        }
+
+        public bool EmptyCredentials
+        {
+            get
+            {
+                if (Config.TVApi == TVAPIEnum.FreeTV || Config.TVApi == TVAPIEnum.IPTVOrg || Config.TVApi == TVAPIEnum.CesnetIcecast || Config.TVApi == TVAPIEnum.CzechStreams)
+                    return false;
+
+                if (Config.TVApi == TVAPIEnum.SledovaniTV &&
+                    String.IsNullOrEmpty(Config.Username) &&
+                    String.IsNullOrEmpty(Config.Password))
+                    return true;
+
+                if (Config.TVApi == TVAPIEnum.KUKI &&
+                    String.IsNullOrEmpty(Config.KUKIsn))
+                    return true;
+
+                if (Config.TVApi == TVAPIEnum.O2TV &&
+                    String.IsNullOrEmpty(Config.O2TVUsername) &&
+                    String.IsNullOrEmpty(Config.O2TVPassword))
+                    return true;
+
+                return false;
+            }
+        }
+    }
+}
